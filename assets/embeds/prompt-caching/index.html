@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<!--
+  The key that a visitor types is sent to Amazon Bedrock and to no other host.
+  This policy makes the browser enforce that: no script, style or request can
+  come from or go to another origin. Add a host to connect-src only if it is a
+  Bedrock runtime endpoint that the Region list in lab.js also offers.
+-->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'none';
+  script-src 'self';
+  style-src 'self';
+  connect-src https://bedrock-runtime.us-east-1.amazonaws.com https://bedrock-runtime.us-east-2.amazonaws.com https://bedrock-runtime.us-west-2.amazonaws.com;
+  base-uri 'none';
+  form-action 'none';
+  require-trusted-types-for 'script';
+">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run two prompt caching experiments against Amazon Bedrock from your browser and see which tokens are read from the cache, written to it, or neither.">
+<title>Prompt caching lab</title>
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="lab.js"></script>
+</head>
+<body>
+<main>
+  <h1>Prompt caching lab</h1>
+  <p class="lede">Send real requests to Claude via Bedrock and visualise how tokens are spent.</p>
+
+  <section aria-labelledby="setup-heading">
+    <h2 id="setup-heading">Setup</h2>
+    <div class="fields">
+      <label>Bedrock API key
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="AWS_BEARER_TOKEN_BEDROCK">
+      </label>
+      <label>Region
+        <select id="region"></select>
+      </label>
+      <label>Model ID
+        <input id="model-id" type="text" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <p class="note">The key stays in this field and is not stored by this page.</p>
+    <details>
+      <summary>System prompt that every request shares</summary>
+      <textarea id="system-prompt" rows="14" spellcheck="false" aria-label="System prompt"></textarea>
+    </details>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Experiments">
+    <button type="button" role="tab" id="tab-shared" aria-controls="panel-shared" aria-selected="true">Multiple threads over time</button>
+    <button type="button" role="tab" id="tab-thread" aria-controls="panel-thread" aria-selected="false" tabindex="-1">Requests against the same thread</button>
+  </div>
+
+  <div class="legend">
+    <span><i class="swatch read"></i>Read from cache</span>
+    <span><i class="swatch write"></i>Written to cache</span>
+    <span><i class="swatch uncached"></i>Not cached</span>
+    <span><i class="swatch output"></i>Output</span>
+    <span><i class="marker"></i>Cache breakpoint</span>
+  </div>
+
+  <section id="panel-shared" role="tabpanel" aria-labelledby="tab-shared">
+    <p>Ten separate threads share the system prompt. Each has a cache breakpoint at the end of the system prompt. The page sends them in two batches and waits between the batches until the 5-minute cache entry has expired.</p>
+    <p><strong>Expect the first thread of the second batch to be mostly cache writes, and the threads after it to be cache reads again.</strong></p>
+    <div class="fields">
+      <label>Threads per batch
+        <input id="shared-batch-size" type="number" min="1" max="5" value="5">
+      </label>
+      <label>Wait between batches (seconds)
+        <input id="shared-wait" type="number" min="0" max="900" value="315">
+      </label>
+      <label class="check"><input id="shared-warm-first" type="checkbox" checked> Send the first thread of a batch alone, then the others</label>
+      <label class="check"><input id="shared-user-breakpoint" type="checkbox" checked> Also set a breakpoint on the user message</label>
+    </div>
+    <div class="actions">
+      <button id="shared-run" class="primary" type="button">Run</button>
+      <button id="shared-stop" type="button" disabled>Stop</button>
+      <button id="shared-export" type="button" disabled>Export JSON</button>
+      <span id="shared-status" class="status" role="status"></span>
+    </div>
+    <div id="shared-results" class="results"></div>
+  </section>
+
+  <section id="panel-thread" role="tabpanel" aria-labelledby="tab-thread" hidden>
+    <p>The same six-request thread runs twice, side by side. Each request has a cache breakpoint at the end of the system prompt and at the end of the newest user message.</p>
+    <div class="compare">
+      <div>
+        <h3>Left: history sent back unchanged</h3>
+        <p>Each request is the request before it, plus the answer and the next question.</p>
+        <pre>request 2:  system, "Question 1", answer 1, "Question 2"
+request 3:  system, "Question 1", answer 1, "Question 2", answer 2, "Question 3"</pre>
+        <p>Request 3 starts with the exact text of request 2. Expect each request to read all of the request before it from the cache and to write only the new turn.</p>
+      </div>
+      <div>
+        <h3>Right: time on the newest message only</h3>
+        <p>The newest user message starts with the current time. The next request sends that message again without the time.</p>
+        <pre>request 2:  system, "Question 1", answer 1, "[10:00:05] Question 2"
+request 3:  system, "Question 1", answer 1, "Question 2", answer 2, "[10:00:09] Question 3"</pre>
+        <p>No request ever writes the history in the form that the next request sends. Expect each request to read only the system prompt and to write the full thread again.</p>
+      </div>
+    </div>
+    <p class="note">The right run also asks the API to drop a reasoning block that no longer matches the history, because the API can otherwise reject the request. The response lists each dropped block in <code>input_transformations</code>.</p>
+    <div class="actions">
+      <button id="thread-run" class="primary" type="button">Run</button>
+      <button id="thread-stop" type="button" disabled>Stop</button>
+      <button id="thread-export" type="button" disabled>Export JSON</button>
+      <span id="thread-status" class="status" role="status"></span>
+    </div>
+    <div id="thread-results" class="results columns"></div>
+  </section>
+
+  <details class="reading">
+    <summary>Notes</summary>
+    <ul class="notes">
+      <li>Select a row to see the full request and response.</li>
+      <li>The top bar has one segment per <code>usage</code> field: <code>cache_read_input_tokens</code>, <code>cache_creation_input_tokens</code>, <code>input_tokens</code> and <code>output_tokens</code>. The number in a segment is the token count. Hover a segment for the field name.</li>
+      <li>The length of a segment is the square root of its token count, so small counts stay visible. A segment with 100 times the tokens is 10 times as long.</li>
+      <li>The bottom bar shows the parts of the prompt that those tokens belong to. A cache read is always the start of the prompt, up to a point where an earlier request set a breakpoint. A cache write is what follows, up to the last breakpoint of this request.</li>
+      <li>The API reports totals, not a count for each part. The page works out a part's size from the difference between two totals when it can. A part marked ≈ is an estimate: a real total for several parts, split by character count.</li>
+      <li>Each run starts with a new random run ID at the top of the system prompt, so a run never reads the cache of an earlier run.</li>
+    </ul>
+  </details>
+</main>
+</body>
+</html>

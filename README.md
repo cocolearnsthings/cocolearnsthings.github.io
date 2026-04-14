@@ -9,7 +9,12 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |-- archetypes/       # Templates used when scaffolding new content (`hugo new content ...`)
 |-- assets/
 |   |-- css/custom.css     # Site styles (series tiles, Coco image, `#half` post images, embedded HTML files)
-|   |-- embeds/            # Standalone HTML files that posts show with the `embed` shortcode. Hugo rejects HTML files in content/.
+|   |-- embeds/            # Standalone HTML files, or folders with an HTML file and the files it loads, that posts show with the `embed` shortcode. Hugo rejects HTML files in content/.
+|   |   |-- prompt-caching/    # Prompt caching lab: a page that calls Amazon Bedrock from the browser with the visitor's own key
+|   |   |   |-- index.html         # Page text and the Content-Security-Policy that limits requests to Bedrock
+|   |   |   |-- lab.js             # The two experiments, the Bedrock request and the usage bars
+|   |   |   |-- lab.css            # Lab styles
+|   |   |   |-- system-prompt.js   # Default shared system prompt (a fictional bookshop)
 |   |-- images/            # Source images (full-size avatar)
 |-- content/
 |   |-- _index.md     # Home page: title and README box text
@@ -31,7 +36,7 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |   |   |-- posts.html         # Writings list: a series folder is one entry with its posts nested below it
 |   |   |-- user-profile.html  # Profile sidebar (bio, GitHub link) and main column
 |   |-- _shortcodes/
-|   |   |-- embed.html         # `{{< embed src="demo.html" title="..." height="900" >}}`: an HTML file from assets/embeds/ in an iframe
+|   |   |-- embed.html         # `{{< embed src="demo.html" title="..." height="900" >}}`: an HTML file from assets/embeds/ in an iframe. `src="demo/index.html"` also serves the other files of that folder
 |-- libs/             # Code, environments and results behind the posts. One uv project per post or series. Hugo does not build it.
 |   |-- README.md          # Index of projects and how to add one
 |   |-- math-and-gpus/     # GEMM benchmarks for the Math and GPUs series (H100, Linux x86_64)
