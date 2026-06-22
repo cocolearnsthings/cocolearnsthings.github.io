@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handy Numbers About Files for the Back of the Napkin</title>
+<meta name="description" content="Rough sizes for Word documents, PowerPoint decks, JPEGs, PNGs and video, with the napkin maths and sources behind each one.">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1d5a8e;
+    --paper: #ffffff;
+    --wash: rgba(29, 90, 142, 0.10);
+    --rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6'%3E%3Cpath d='M0 3 Q15 0.5 30 3 T60 3 T90 3 T120 3' fill='none' stroke='%231d5a8e' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #9fcaf0;
+    --paper: #0e1924;
+    --wash: rgba(159, 202, 240, 0.13);
+    --rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6'%3E%3Cpath d='M0 3 Q15 0.5 30 3 T60 3 T90 3 T120 3' fill='none' stroke='%239fcaf0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ink: #9fcaf0;
+      --paper: #0e1924;
+      --wash: rgba(159, 202, 240, 0.13);
+      --rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6'%3E%3Cpath d='M0 3 Q15 0.5 30 3 T60 3 T90 3 T120 3' fill='none' stroke='%239fcaf0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 28px 22px 60px; }
+  a { color: inherit; text-decoration-style: wavy; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  p { margin: 0.7em 0; }
+
+  /* Sketched outline: two wobbly strokes that do not quite agree, like a pen gone round twice. */
+  .box { position: relative; padding: 16px 20px; }
+  .box::before, .box::after {
+    content: ""; position: absolute; pointer-events: none;
+    border: 2.4px solid var(--ink); border-radius: 3px;
+  }
+  .box::before { inset: 0; filter: url(#wobble-a); }
+  .box::after { inset: -2px 2px 2px -2px; opacity: 0.6; transform: rotate(-0.25deg); filter: url(#wobble-b); border-width: 1.6px; }
+
+  /* Header, as in a wireframe: logo, a box in the corner, a strip of nav cells. */
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .logo { display: flex; align-items: center; gap: 14px; font-size: 30px; letter-spacing: 2px; text-transform: uppercase; }
+  .logo .box { padding: 6px 10px; line-height: 1; }
+  .logo svg { display: block; width: 44px; height: 34px; }
+  #theme { font: inherit; font-size: 17px; color: inherit; background: none; border: 0; cursor: pointer; padding: 4px 16px; }
+  nav { display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 26px; padding: 0; }
+  nav a { text-align: center; padding: 8px 4px; text-decoration: none; border-left: 2px solid var(--ink); }
+  nav a:first-child { border-left: 0; }
+  nav a:hover { background: var(--wash); }
+
+  h1 { font-size: 44px; line-height: 1.1; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 10px; }
+  h2 { font-size: 32px; text-transform: uppercase; letter-spacing: 1.5px; margin: 54px 0 14px; padding-bottom: 12px; background: var(--rule) repeat-x left bottom; scroll-margin-top: 16px; }
+  h3 { font-size: 24px; text-transform: uppercase; letter-spacing: 1px; margin: 30px 0 6px; }
+  .hero { padding: 26px 30px; }
+
+  /* The napkin: one card per file type. */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; margin-top: 20px; }
+  .card { text-align: center; padding: 18px 16px; }
+  .card svg { width: 54px; height: 54px; }
+  .card h3 { margin: 4px 0 2px; font-size: 21px; }
+  .card .big { font-size: 23px; line-height: 1.2; margin: 6px 0; }
+  .card .small { font-size: 17px; line-height: 1.35; }
+
+  /* A table reads like a block of notes: one box, one rule under the headings, no rule between rows. */
+  .notes { margin: 16px 0; padding: 12px 22px 14px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 24px 4px 0; }
+  th:last-child, td:last-child { padding-right: 0; }
+  th { text-transform: uppercase; letter-spacing: 1px; font-size: 18px; padding-bottom: 12px; background: var(--rule) repeat-x left bottom; }
+  tbody tr:first-child td { padding-top: 10px; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  code { font: inherit; background: var(--wash); padding: 0 5px; border-radius: 3px; }
+
+  /* Napkin maths: a sum written out line by line. */
+  .sum { display: inline-grid; grid-template-columns: auto auto; column-gap: 34px; row-gap: 4px; margin: 12px 0; padding: 14px 22px; }
+  .sum .total { border-top: 2px solid var(--ink); padding-top: 4px; }
+  .one-line { display: inline-block; font-size: 26px; padding: 10px 24px; margin: 8px 0; }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 18px 0; }
+  .flow .box { padding: 10px 16px; text-align: center; line-height: 1.25; }
+  .flow .box small { display: block; font-size: 16px; }
+  .flow .op { font-size: 19px; text-align: center; line-height: 1.1; }
+  .flow .op b { display: block; font-size: 30px; line-height: 0.8; }
+  .flow .answer { background: var(--wash); font-size: 24px; }
+
+  figure { margin: 22px 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 17px; margin-top: 6px; }
+  svg text { fill: var(--ink); font-family: inherit; font-weight: 700; }
+  .ink { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 1.3; }
+  .faint { opacity: 0.55; stroke-dasharray: 6 5; }
+  .hatch-line { stroke: var(--ink); stroke-width: 1.5; }
+
+  .wrapper { padding: 14px 18px 18px; margin: 18px 0; max-width: 560px; }
+  .wrapper .box { margin-top: 10px; background: var(--wash); }
+
+  footer { margin-top: 60px; text-align: center; padding: 10px; font-size: 17px; }
+
+  /* Inside a post: the site already shows the title and the intro, and owns the light and dark switch. */
+  .embedded body { background: transparent; }
+  .embedded main { padding: 8px 8px 24px; }
+  .embedded header, .embedded .hero { display: none; }
+
+  @media (max-width: 640px) {
+    body { font-size: 18px; }
+    h1 { font-size: 32px; }
+    nav a { font-size: 15px; padding: 8px 0; }
+    .logo span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared pen: the wobble filters and the hatching used by every sketch on the page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wobble-a" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter>
+    <filter id="wobble-b" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="11"/>
+      <feDisplacementMap in="SourceGraphic" scale="6"/>
+    </filter>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)">
+      <line class="hatch-line" x1="0" y1="3.5" x2="7" y2="3.5"/>
+    </pattern>
+  </defs>
+</svg>
+
+<main>
+
+<header>
+  <div class="logo">
+    <div class="box">
+      <svg viewBox="0 0 44 34" aria-hidden="true"><g class="ink" filter="url(#wobble-a)">
+        <path d="M6 4 H28 L38 13 V30 H6 Z"/><path d="M28 4 V13 H38"/><path class="thin" d="M12 18 H32 M12 24 H27"/>
+      </g></svg>
+    </div>
+    <span>Napkin</span>
+  </div>
+  <div class="box" style="padding:0"><button id="theme" type="button" aria-label="Switch between light and dark">light / dark</button></div>
+</header>
+
+<nav class="box" aria-label="Sections">
+  <a href="#word">Word</a>
+  <a href="#powerpoint">PowerPoint</a>
+  <a href="#jpeg">JPEG</a>
+  <a href="#png">PNG</a>
+  <a href="#video">Video</a>
+</nav>
+
+<section class="box hero">
+  <h1>Handy numbers about files for the back of the napkin</h1>
+  <p>I've had to do a few rough estimates based on file sizes lately, and these numbers have come in handy for the back of the napkin.</p>
+  <p>Of course, load and traffic that reflect your actual workload will always give better results. These are for when you don't have that yet.</p>
+</section>
+
+<h2 id="napkin">The napkin</h2>
+
+<div class="cards">
+  <div class="box card">
+    <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ink" filter="url(#wobble-a)"><circle cx="27" cy="27" r="23"/><path class="thin" d="M18 16 H31 L37 22 V39 H18 Z M22 26 H33 M22 31 H33 M22 35 H29"/></g></svg>
+    <h3>Word document</h3>
+    <div class="big">80 – 200 KB</div>
+    <div class="small">typically, when mostly text. In the MBs if bloated with photos or charts.</div>
+  </div>
+  <div class="box card">
+    <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ink" filter="url(#wobble-a)"><circle cx="27" cy="27" r="23"/><path class="thin" d="M14 18 H40 V34 H14 Z M27 34 V40 M21 40 H33 M19 30 L24 25 L29 28 L35 22"/></g></svg>
+    <h3>PowerPoint deck</h3>
+    <div class="big">800 KB – 2 MB</div>
+    <div class="small">typical. Could be a few hundred MB or more if images and videos are included. Embedded fonts may add a few hundred KB or more per font.</div>
+  </div>
+  <div class="box card">
+    <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ink" filter="url(#wobble-a)"><circle cx="27" cy="27" r="23"/><path class="thin" d="M14 17 H40 V37 H14 Z M14 33 L22 26 L28 31 L33 27 L40 33"/><circle class="thin" cx="33" cy="22" r="2.5"/></g></svg>
+    <h3>JPEG, 1080p</h3>
+    <div class="big">~ 500 KB</div>
+    <div class="small">at about 2 bits per pixel.</div>
+  </div>
+  <div class="box card">
+    <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ink" filter="url(#wobble-a)"><circle cx="27" cy="27" r="23"/><path class="thin" d="M15 17 H39 V37 H15 Z M15 23 H39 M23 23 V37 M27 28 H35 M27 32 H33"/></g></svg>
+    <h3>PNG, 1080p</h3>
+    <div class="big">1 MB flat UI<br>2.5 – 4 MB photo</div>
+    <div class="small">lossless, so it depends on the picture.</div>
+  </div>
+  <div class="box card">
+    <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ink" filter="url(#wobble-a)"><circle cx="27" cy="27" r="23"/><path class="thin" d="M15 18 H39 V36 H15 Z M24 22 V32 L33 27 Z"/></g></svg>
+    <h3>Video, 1080p at 30 fps</h3>
+    <div class="big">60 MB / min H.264<br>30 MB / min H.265</div>
+    <div class="small">at 8 Mbps, YouTube's recommended bitrate.</div>
+  </div>
+</div>
+
+<h2 id="word">Word documents</h2>
+
+<p>Text is tiny. A few real <code>.docx</code> files to anchor that:</p>
+
+<div class="box notes">
+<table>
+  <thead><tr><th>Document</th><th class="num">Size</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>15 pages, 4,500 words, plain text</td><td class="num">20 KB</td><td><a href="https://forum.literatureandlatte.com/t/file-size-of-compiled-docx/153068">one writer's manuscript</a></td></tr>
+    <tr><td>3 pages, formatted report</td><td class="num">22 KB</td><td><a href="https://sample-files.com/documents/docx/">published test document</a></td></tr>
+    <tr><td>50 pages, contents and styles</td><td class="num">66 KB</td><td><a href="https://sample-files.com/documents/docx/">published test document</a></td></tr>
+    <tr><td>100 pages, text</td><td class="num">about 150 KB</td><td><a href="https://www.wps.com/office-quick-solution/others/calculate-how-many-word-pages-fit-on-a-16-gb-flash-drive/">an estimate</a>, not a measurement</td></tr>
+    <tr><td>6 pages with images</td><td class="num">10.7 MB</td><td><a href="https://sample-files.com/documents/docx/">published test document</a></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Long documents work out to about 1.3 to 1.5 KB per page, which is where 280 KB for 200 pages comes from. Short ones carry a fixed overhead for styles and settings, so 10 pages lands at 20 to 60 KB.</p>
+
+<p>Two collections of real documents give the typical size:</p>
+<ul>
+  <li><a href="https://digitalcorpora.org/corpora/file-corpora/files/">Govdocs1</a>, files collected from US government websites around 2009: across 76,616 <code>.doc</code> files the median is 79 KB and the 95th percentile is 1.4 MB. The mean is 0.4 MB, five times the median, because a few huge files drag it up. These figures come from a <a href="https://huggingface.co/datasets/Battam/agentic-env-index/blob/24415ef5191d6d4e200b8db6e444f2872b79cb94/cards/govdocs1-files.yaml">per-extension index of the corpus</a>. The mean is total bytes divided by file count.</li>
+  <li><a href="https://arxiv.org/abs/2201.08154">NapierOne</a>, files collected from gov.uk: across 5,000 <code>.docx</code> files the mean is 303 KB and the largest is 14.6 MB (Table 5 of the paper).</li>
+</ul>
+
+<p>So 80 to 200 KB is a fair typical range for a document that is mostly text: it runs from the median of real documents up to a long one with no images.</p>
+
+<h2 id="powerpoint">PowerPoint decks</h2>
+
+<div class="box notes">
+<table>
+  <thead><tr><th></th><th>Govdocs1</th><th>NapierOne</th></tr></thead>
+  <tbody>
+    <tr><td>Files</td><td>49,701 <code>.ppt</code></td><td>4,215 <code>.pptx</code></td></tr>
+    <tr><td>Median</td><td>0.8 MB</td><td>not reported</td></tr>
+    <tr><td>Mean</td><td>2.6 MB</td><td>2.6 MB</td></tr>
+    <tr><td>95th percentile</td><td>9.8 MB</td><td>not reported</td></tr>
+    <tr><td>Largest</td><td>424 MB</td><td>118 MB</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Text-heavy decks with a handful of images: I'd expect 800 KB to a couple of MB.</p>
+<p>The tail end vary largely depending on videos and media which are included.</p>
+<p>Some PPTX include embedded font files. Font files vary a lot. These are the sizes of the <code>.ttf</code> files in <code>/System/Library/Fonts/Supplemental</code> on my Mac:</p>
+
+<div class="box sum">
+  <span>Trebuchet MS</span><span>139 KB</span>
+  <span>Verdana</span><span>186 KB</span>
+  <span>Georgia</span><span>380 KB</span>
+  <span>Arial</span><span>773 KB</span>
+  <span>Times New Roman</span><span>825 KB</span>
+</div>
+
+<h2 id="jpeg">JPEGs</h2>
+
+<p>Can be estimated using approx 1 to 2 bits per pixel, depending on how hard you compress and if the photo lends to compression well. Uncompressed is 24 bits per pixel.</p>
+
+<figure>
+  <svg viewBox="0 0 660 232" role="img" aria-label="Bits stored per pixel. Uncompressed is 24. A PNG photo is 10 to 16. A PNG of a flat UI is up to about 4. A JPEG is 1 to 2.">
+    <text x="0" y="16" font-size="17">BITS PER PIXEL</text>
+    <g font-size="18">
+      <text x="0" y="60">Uncompressed</text>
+      <text x="0" y="110">PNG, photo</text>
+      <text x="0" y="160">PNG, flat UI</text>
+      <text x="0" y="210">JPEG</text>
+      <text x="606" y="60">24</text>
+      <text x="456" y="110">10 to 16</text>
+      <text x="234" y="160">up to about 4</text>
+      <text x="198" y="210">1 to 2</text>
+    </g>
+    <!-- 18 units per bit, bars start at x = 150 -->
+    <g filter="url(#wobble-a)">
+      <rect x="150" y="38" width="432" height="30" fill="url(#hatch)" opacity="0.45"/>
+      <rect class="ink" x="150" y="38" width="432" height="30"/>
+      <path class="ink thin" d="M168 38V68M186 38V68M204 38V68M222 38V68M240 38V68M258 38V68M276 38V68M294 38V68M312 38V68M330 38V68M348 38V68M366 38V68M384 38V68M402 38V68M420 38V68M438 38V68M456 38V68M474 38V68M492 38V68M510 38V68M528 38V68M546 38V68M564 38V68"/>
+
+      <rect x="150" y="88" width="180" height="30" fill="url(#hatch)"/>
+      <rect class="ink" x="150" y="88" width="180" height="30"/>
+      <rect class="ink faint" x="330" y="88" width="108" height="30"/>
+
+      <rect x="150" y="138" width="72" height="30" fill="url(#hatch)"/>
+      <rect class="ink" x="150" y="138" width="72" height="30"/>
+
+      <rect x="150" y="188" width="18" height="30" fill="url(#hatch)"/>
+      <rect class="ink" x="150" y="188" width="18" height="30"/>
+      <rect class="ink faint" x="168" y="188" width="18" height="30"/>
+    </g>
+  </svg>
+  <figcaption>What compression leaves behind for each pixel. The dashed part is the range.</figcaption>
+</figure>
+
+<p><a href="https://en.wikipedia.org/wiki/JPEG">Wikipedia's JPEG article</a> has the reference points: 10:1 compression is typical, which is 2.4 bits per pixel. Its sample image is 15:1 at quality 50 (1.6 bits per pixel), and it puts quality 25 at about 1 bit per pixel.</p>
+
+<p>Taking 2 bits per pixel for a good-quality photo:</p>
+
+<div class="flow">
+  <div class="box">1080 × 1920<small>one 1080p picture</small></div>
+  <div class="op"><b>→</b></div>
+  <div class="box">≈ 2 million<small>pixels</small></div>
+  <div class="op">× 2 bits<b>→</b></div>
+  <div class="box">4 million<small>bits</small></div>
+  <div class="op">÷ 8<b>→</b></div>
+  <div class="box answer">≈ 500 KB</div>
+</div>
+
+<h2 id="png">PNGs</h2>
+
+<p>PNG compression is lossless, so the size depends on what is in the picture.</p>
+
+<div class="box sum">
+  <span>flat UI, diagrams</span><span>up to about 4 bits per pixel</span>
+  <span>photos</span><span>10 to 16 bits per pixel</span>
+</div>
+
+<p>A <a href="https://arxiv.org/abs/2108.02557">2021 comparison of lossless image formats</a> measured both: PNG averaged 11.5 bits per pixel on 14 photos and 4.6 on 10 illustrations.</p>
+
+<p>For a 1080p photo saved as a PNG:</p>
+
+<div class="flow">
+  <div class="box">1080 × 1920<small>one 1080p picture</small></div>
+  <div class="op"><b>→</b></div>
+  <div class="box">≈ 2 million<small>pixels</small></div>
+  <div class="op">× 10 to 16 bits<b>→</b></div>
+  <div class="box">20 to 33 million<small>bits</small></div>
+  <div class="op">÷ 8<b>→</b></div>
+  <div class="box answer">≈ 2.5 to 4 MB</div>
+</div>
+
+<p>A flat screenshot at 4 bits per pixel is about 1 MB at the same resolution.</p>
+
+<h2 id="video">Video</h2>
+
+<p>A video file has two layers.</p>
+
+<div class="box wrapper">
+  Container: <code>.mp4</code> or QuickTime's <code>.mov</code>. The wrapper. It sets the file layout and is small.
+  <div class="box">Codec: H.264 or H.265. The compression inside. This matters much more when estimating size.</div>
+</div>
+
+<p>If you know the bitrate, the size is one line:</p>
+
+<div class="box one-line">MB = Mbps × seconds ÷ 8</div>
+<p>(Mbps is Mega bits per second)</p>
+
+<p>If you don't know the bitrate, you can estimate it:</p>
+
+<div class="box sum">
+  <span>pixels per second</span><span>= width × height × frame rate</span>
+  <span>bitrate</span><span>= pixels per second × bits per pixel</span>
+</div>
+
+<h3>H.264</h3>
+
+<p>Plays on everything. YouTube <a href="https://support.google.com/youtube/answer/1722171?hl=en">recommends 8 Mbps</a> for 1080p uploads at 30 fps.</p>
+
+<figure>
+  <svg viewBox="0 0 660 140" role="img" aria-label="One second of video is 30 frames. At 8 megabits per second, each frame gets about 0.27 megabits on average.">
+    <g filter="url(#wobble-a)">
+      <rect class="ink" x="4" y="22" width="652" height="56"/>
+      <g class="ink thin">
+        <path d="M25.7 22V78M47.5 22V78M69.2 22V78M90.9 22V78M112.7 22V78M134.4 22V78M156.1 22V78M177.9 22V78M199.6 22V78M221.3 22V78M243.1 22V78M264.8 22V78M286.5 22V78M308.3 22V78M330 22V78M351.7 22V78M373.5 22V78M395.2 22V78M416.9 22V78M438.7 22V78M460.4 22V78M482.1 22V78M503.9 22V78M525.6 22V78M547.3 22V78M569.1 22V78M590.8 22V78M612.5 22V78M634.3 22V78"/>
+      </g>
+      <rect x="4" y="22" width="21.7" height="56" fill="url(#hatch)"/>
+      <path class="ink" d="M4 92 V102 H656 V92"/>
+    </g>
+    <text x="4" y="14" font-size="18">↓ one frame ≈ 0.27 Mb</text>
+    <text x="330" y="130" font-size="18" text-anchor="middle">30 frames = one second = 8 Mb</text>
+  </svg>
+  <figcaption>The bitrate is a budget for each second. Divide it by the frame rate for the average frame.</figcaption>
+</figure>
+
+<div class="flow">
+  <div class="box">8 Mbps<small>the bitrate</small></div>
+  <div class="op">÷ 30 fps<b>→</b></div>
+  <div class="box">≈ 0.27 Mb<small>per frame</small></div>
+  <div class="op">× 30 × 60 ÷ 8<b>→</b></div>
+  <div class="box answer">≈ 60 MB per minute</div>
+</div>
+
+<p>That works out to about 0.13 bits per pixel. Published rules of thumb for H.264 range from <a href="https://streaminglearningcenter.com/encoding/what_is_data_rate_bits_per_pixel.html">0.1 to 0.2</a> depending on how much motion there is, so treat 60 MB as the middle of a wide range.</p>
+
+<h3>H.265</h3>
+
+<p>The <a href="https://www.semanticscholar.org/paper/Comparison-of-the-Coding-Efficiency-of-Video-Coding-Ohm-Sullivan/cdc979b5f02898494fdc219fafb27eddf3ad7e56">2012 comparison of the two standards</a> found H.265 needs roughly half the bitrate for the same perceived quality.</p>
+
+<div class="flow">
+  <div class="box">60 MB<small>H.264</small></div>
+  <div class="op">÷ 2<b>→</b></div>
+  <div class="box answer">≈ 30 MB per minute<small>1080p, 30 fps</small></div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 660 132" role="img" aria-label="Megabytes per minute at 1080p and 30 frames per second, at 8 megabits per second: H.264 is 60, H.265 is 30.">
+    <text x="0" y="16" font-size="17">MB PER MINUTE, 1080P AT 30 FPS</text>
+    <g font-size="18">
+      <text x="0" y="60">H.264</text>
+      <text x="0" y="110">H.265</text>
+      <text x="380" y="60">60</text>
+      <text x="260" y="110">30</text>
+    </g>
+    <!-- 4 units per MB, bars start at x = 130 -->
+    <g filter="url(#wobble-a)">
+      <rect x="130" y="38" width="240" height="30" fill="url(#hatch)"/>
+      <rect class="ink" x="130" y="38" width="240" height="30"/>
+      <rect x="130" y="88" width="120" height="30" fill="url(#hatch)"/>
+      <rect class="ink" x="130" y="88" width="120" height="30"/>
+    </g>
+  </svg>
+  <figcaption>Same picture quality, about half the bytes.</figcaption>
+</figure>
+
+<p>One catch: footage straight off a phone is about double these numbers, because the phone encodes in real time and spends more bits. An iPhone 12 Pro Max <a href="https://www.phonearena.com/news/8K-vs-4K-vs-1080p-video-resolution-difference_id132509">measured</a> 117 MB per minute in H.264 and 62 MB in H.265 at 1080p and 30 fps. The halving still holds.</p>
+
+<footer class="box">Rough numbers, for the back of a napkin. Measure your own workload when you can.</footer>
+
+</main>
+
+<script>
+  const site = window.parent === window ? null : window.parent.document.documentElement;
+  if (site) {
+    const root = document.documentElement;
+    const followSite = () => { root.dataset.theme = site.getAttribute("data-color-mode") === "dark" ? "dark" : "light"; };
+    root.classList.add("embedded");
+    followSite();
+    new MutationObserver(followSite).observe(site, { attributes: true, attributeFilter: ["data-color-mode"] });
+  }
+
+  document.getElementById("theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    const isDark = root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = isDark ? "light" : "dark";
+  });
+</script>
+</body>
+</html>
