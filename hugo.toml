@@ -19,7 +19,7 @@ paginate = 10
 
   [params.homeInfoParams]
     Title = "Hi, I'm Steph."
-    Content = "Documenting things I learn."
+    Content = "This is my blog documenting bits and pieces of the things I learn."
 
 [markup]
   [markup.highlight]
