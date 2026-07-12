@@ -1,0 +1,36 @@
+baseURL = 'https://cocoshu693.github.io/cocolearnsthings/'
+locale = 'en-us'
+title = 'Coco Learns Things'
+theme = 'PaperMod'
+
+paginate = 10
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[params]
+  defaultTheme = 'auto'
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+
+  [params.homeInfoParams]
+    Title = "Hi, I'm Steph."
+    Content = "Documenting things I learn."
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+
+[[menu.main]]
+  name = 'Posts'
+  url = '/posts/'
+  weight = 10
+
+[[menu.main]]
+  name = 'Search'
+  url = '/search/'
+  weight = 20
