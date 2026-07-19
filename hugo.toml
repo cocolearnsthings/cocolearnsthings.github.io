@@ -2,6 +2,7 @@ baseURL = 'https://cocoshu693.github.io/cocolearnsthings/'
 locale = 'en-us'
 title = 'Coco Learns Things'
 theme = 'PaperMod'
+enableGitInfo = true
 
 paginate = 10
 

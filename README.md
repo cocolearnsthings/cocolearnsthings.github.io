@@ -6,18 +6,18 @@ A blog built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.c
 
 ```
 .
-├── archetypes/       # Templates used when scaffolding new content (`hugo new content ...`)
-├── assets/           # Files processed by Hugo's pipeline (e.g. Sass, bundled JS)
-├── content/
-│   ├── posts/        # Blog posts — write your writing here
-│   └── search.md      # Search page (provided by PaperMod)
-├── data/             # Structured data files (YAML/JSON/TOML) available to templates
-├── i18n/             # Translation strings
-├── layouts/          # Custom template overrides for the theme
-├── static/           # Files copied as-is to the site root (images, favicon, etc.)
-├── themes/PaperMod/  # PaperMod theme (git submodule)
-├── hugo.toml         # Site configuration
-└── .github/workflows/hugo.yml  # CI workflow that builds and deploys to GitHub Pages
+|-- archetypes/       # Templates used when scaffolding new content (`hugo new content ...`)
+|-- assets/           # Files processed by Hugo's pipeline (e.g. Sass, bundled JS)
+|-- content/
+|   |-- posts/        # Blog posts — write your writing here
+|   |-- search.md      # Search page (provided by PaperMod)
+|-- data/             # Structured data files (YAML/JSON/TOML) available to templates
+|-- i18n/             # Translation strings
+|-- layouts/          # Custom template overrides for the theme
+|-- static/           # Files copied as-is to the site root (images, favicon, etc.)
+|-- themes/PaperMod/  # PaperMod theme (git submodule)
+|-- hugo.toml         # Site configuration
+|-- .github/workflows/hugo.yml  # CI workflow that builds and deploys to GitHub Pages
 ```
 
 ## Local dev

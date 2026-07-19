@@ -1,7 +1,7 @@
 +++
-date = '2026-07-12T16:24:06+10:00'
+date = '2026-07-12T13:24:06+10:00'
 draft = false
-title = 'Hello World'
+title = 'Hello World after Agents'
 +++
 
-This is my first post on my new Hugo blog.
+After spending the last three years building and chasing the agentic dream, I'm taking a detour back into the model world.
