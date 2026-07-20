@@ -15,6 +15,10 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |   |   |   |-- lab.js             # The two experiments, the Bedrock request and the usage bars
 |   |   |   |-- lab.css            # Lab styles
 |   |   |   |-- system-prompt.js   # Default shared system prompt (a fictional bookshop)
+|   |   |-- can-i-run-this-model/   # GPU calculator: does a model fit on an Nvidia GPU, and how fast can it decode
+|   |   |   |-- index.html         # Page, styles and the sums. It reads gpu_specs.csv each time it loads
+|   |   |   |-- gpu_specs.csv      # Published GPU specs, one line per compute figure, with a source for each
+|   |   |   |-- atkinson-hyperlegible-mono-*.woff2   # Page font (regular and bold), with its licence in atkinson-hyperlegible-mono-OFL.txt
 |   |-- images/            # Source images (full-size avatar)
 |-- content/
 |   |-- _index.md     # Home page: title and README box text

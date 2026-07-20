@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Does a model fit on a GPU, and how fast can it decode? Napkin maths from parameter count, precision, context length and batch size.">
+<title>Can I run this model?</title>
+<base target="_blank">
+<!-- The look mirrors panr's hugo-theme-terminal (https://github.com/panr/hugo-theme-terminal): its colours, square corners, monospace type and striped title bar. -->
+<style>
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("atkinson-hyperlegible-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  font-weight: 700;
+  font-display: swap;
+  src: url("atkinson-hyperlegible-mono-700.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #1a170f;
+  --text: #eceae5;
+  --muted: #b5b1a6;
+  --line: #45413a;
+  --accent: #eec35e;
+  /* Sky blue and vermillion of the Okabe-Ito palette. People with red-green or blue-yellow colour blindness can tell them apart. Do not replace them with a green and red pair. */
+  --fits: #56b4e9;
+  --too-big: #d55e00;
+  --font: "Atkinson Hyperlegible Mono", Menlo, Monaco, Consolas, "Ubuntu Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 var(--font);
+}
+
+main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+
+.title { display: flex; margin: 0 0 24px; font-size: 16px; }
+.title span { padding: 4px 12px; background: var(--accent); color: var(--bg); }
+.title::after {
+  content: "";
+  flex: 1;
+  margin-left: 8px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 2px, transparent 2px 10px);
+}
+
+p { margin: 0 0 16px; max-width: 76ch; letter-spacing: 0.02em; }
+a { color: var(--accent); }
+code, pre { font-family: var(--font); font-size: 14px; }
+.footnote { margin-top: 16px; color: var(--muted); font-size: 14px; }
+.error { color: var(--too-big); overflow-wrap: anywhere; }
+
+.fields { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+.fields label { display: grid; gap: 4px; font-size: 14px; letter-spacing: 0.02em; }
+input, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 0;
+  padding: 4px 8px;
+  min-height: 36px;
+  width: 200px;
+}
+input:hover, select:hover { border-color: var(--accent); }
+select {
+  appearance: none;
+  padding-right: 32px;
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23eec35e' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center / 12px 8px;
+}
+
+#summary:not(.error)::before { content: "> "; color: var(--accent); }
+
+.tabs { display: flex; gap: 24px; margin: 24px 0; border-bottom: 1px solid var(--line); }
+.tabs button {
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+table { width: 100%; border-collapse: collapse; }
+thead th { font-size: 13px; font-weight: 400; color: var(--accent); vertical-align: bottom; }
+thead tr { border-bottom: 3px dotted var(--accent); }
+tbody tr { border-top: 1px solid var(--line); }
+tbody tr:hover { background: #26221a; }
+
+.results { margin-top: 24px; }
+.results th, .results td { padding: 8px 0 8px 16px; text-align: right; vertical-align: baseline; font-variant-numeric: tabular-nums; }
+.results th:first-child, .results td:first-child { padding-left: 0; }
+.results th:first-child, .results th:nth-child(2), .results td:nth-child(2), .results .sums td { text-align: left; }
+.results tr.group:hover, .results tr.sums:hover { background: none; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); }
+h2 { margin: 32px 0 16px; padding-bottom: 12px; font-size: 18px; color: var(--accent); border-bottom: 3px dotted var(--accent); }
+h3 { margin: 24px 0 8px; font-size: 16px; }
+.references { margin: 0; padding-left: 20px; max-width: 76ch; font-size: 14px; }
+.references li { margin-bottom: 4px; }
+.specs { font-size: 13px; white-space: nowrap; }
+.specs th, .specs td { padding: 4px 12px; text-align: left; color: var(--muted); }
+.specs .used { color: var(--text); }
+.specs thead .used { color: var(--accent); font-weight: 700; }
+.specs thead th { color: var(--muted); }
+.specs th:nth-child(2), .specs td:nth-child(2) { position: sticky; left: 0; background: var(--bg); border-right: 1px solid var(--line); }
+.group th { padding-top: 32px; color: var(--accent); }
+.gpu th { white-space: nowrap; }
+.gpu button {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.gpu button:hover { color: var(--accent); }
+.caret { display: inline-block; width: 20px; color: var(--accent); font-weight: 400; }
+.unknown { color: var(--muted); }
+.fits { color: var(--fits); }
+.too-big { color: var(--too-big); }
+.status { font-weight: 700; white-space: nowrap; }
+
+tr.sums { border-top: 0; }
+.sums td { padding: 0 0 16px; }
+.sums pre {
+  margin: 0 0 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  line-height: 1.6;
+}
+.sums p { font-size: 14px; color: var(--muted); margin: 0; }
+
+.notes { margin-top: 32px; padding-top: 16px; border-top: 3px dotted var(--accent); }
+.notes summary { cursor: pointer; color: var(--accent); }
+.notes p { margin: 16px 0 0; color: var(--muted); }
+
+@media (max-width: 640px) {
+  main { padding: 24px 12px; }
+  .results, .results thead, .results tbody { display: block; }
+  .results tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4px; }
+  .results th, .results td { padding-left: 0; font-size: 13px; }
+  .results thead th { font-size: 12px; }
+  .results tr > :first-child { grid-column: 1 / -1; padding-bottom: 0; }
+  .gpu td:nth-child(2) { padding-left: 20px; }
+  .gpu th { white-space: normal; }
+  .fields label, input, select { width: 100%; }
+  .specs th:nth-child(2), .specs td:nth-child(2) { position: static; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="title"><span>Can I run this model?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-calculator" aria-controls="panel-calculator" aria-selected="true">Calculator</button>
+    <button type="button" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false" tabindex="-1">GPU specs</button>
+  </div>
+
+  <section id="panel-calculator" role="tabpanel" aria-labelledby="tab-calculator">
+  <form id="model" class="fields">
+    <label>Parameters (million)
+      <input name="millions" type="number" min="0" step="any" value="8000" required>
+    </label>
+    <label>Precision
+      <select name="precision"></select>
+    </label>
+    <label>Context length (tokens)
+      <input name="context" type="number" min="1" step="1" value="1000" required>
+    </label>
+    <label>Batch size (sequences)
+      <input name="batch" type="number" min="1" step="1" value="1" required>
+    </label>
+  </form>
+
+  <p id="summary" role="status"></p>
+
+  <table class="results">
+    <thead>
+      <tr>
+        <th scope="col">GPU</th>
+        <th scope="col">Fits</th>
+        <th scope="col">Memory left (GB)</th>
+        <th scope="col">Tokens/s *</th>
+      </tr>
+    </thead>
+    <tbody id="results"></tbody>
+  </table>
+  <p class="footnote">* The fastest that one GPU can decode with no inference tricks: no KV cache, one precision, weights only.</p>
+
+  <details class="notes">
+    <summary>Notes</summary>
+    <p>One decode step makes one new token for each sequence. With no cache, each step reads all the weights once and pushes every token of the context through them, at 2 FLOPs per parameter per token.</p>
+    <p>Tokens/s is an upper bound for this naive setup. A real run is slower than it, and a real serving stack with a KV cache is faster.</p>
+    <p>Select a GPU to see its sums. The crossover in them is the number of tokens per step (batch size × context length) where compute takes over from memory as the limit.</p>
+    <p>The specs come from <a href="gpu_specs.csv">gpu_specs.csv</a>. Compute is the figure at the chosen precision that does not assume sparsity. A GPU with no such figure in the file gets no tokens/s figure. int8 and int4 use the FP8 and FP4 figures, because the file has no integer figures. 1 GB is 10⁹ bytes.</p>
+  </details>
+  </section>
+
+  <section id="panel-specs" role="tabpanel" aria-labelledby="tab-specs" hidden>
+    <p>Every line of <a href="gpu_specs.csv">gpu_specs.csv</a>, one line for each compute figure. <strong>The calculator reads the bright columns, and skips a line whose <code>compute_sparsity</code> is sparse.</strong></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="GPU specs table">
+      <table class="specs">
+        <thead id="specs-head"></thead>
+        <tbody id="specs-body"></tbody>
+      </table>
+    </div>
+
+    <h2>References</h2>
+    <p>The pages were read in July 2026. <code>nvidia</code> in a source column is a figure from an Nvidia page, <code>nvidia_derived</code> is worked out from one, and <code>secondary</code> is from another site.</p>
+
+    <h3>Nvidia pages</h3>
+    <ul class="references">
+      <li>Rubin: <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">Vera Rubin NVL72</a></li>
+      <li>B300: <a href="https://www.nvidia.com/en-us/data-center/hgx/">HGX</a> (totals for 8 GPUs), <a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/">GB300 NVL72</a> (memory bandwidth), <a href="https://www.nvidia.com/en-us/data-center/dgx-b300/">DGX B300</a> (system power)</li>
+      <li>B200: <a href="https://www.nvidia.com/en-us/data-center/dgx-b200/">DGX B200</a> (totals for 8 GPUs), <a href="https://www.nvidia.com/en-us/data-center/hgx/">HGX</a> (compute)</li>
+      <li>H200 SXM and NVL: <a href="https://www.nvidia.com/en-us/data-center/h200/">H200</a></li>
+      <li>H100 SXM and NVL: <a href="https://www.nvidia.com/en-us/data-center/h100/">H100</a></li>
+      <li>RTX PRO Blackwell Server Edition: <a href="https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/">RTX PRO 6000</a>, <a href="https://www.nvidia.com/en-us/data-center/rtx-pro-4500-blackwell-server-edition/">RTX PRO 4500</a></li>
+      <li>L40S: <a href="https://www.nvidia.com/en-us/data-center/l40s/">L40S</a></li>
+      <li>L4: <a href="https://www.nvidia.com/en-us/data-center/l4/">L4</a></li>
+      <li>GeForce RTX 50: <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/">compare page</a> (memory bandwidth), <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/">RTX 5090</a>, <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/">RTX 5080</a>, <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/">RTX 5070 family</a>, <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/">RTX 5060 family</a>, <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5050/">RTX 5050</a></li>
+    </ul>
+
+    <h3>Dense compute worked out as half of a sparse figure</h3>
+    <ul class="references">
+      <li>Hopper: <a href="https://www.MEGWARE.com/fileadmin/user_upload/LandingPage%20NVIDIA/nvidia-h100-datasheet.pdf">H100 datasheet</a> (partner-hosted copy), <a href="https://dam-cdn.nvd.orangelogic.com/AssetLink/tkno03fa645gb7f33w60rf200d330420.pdf">GH200 datasheet</a></li>
+      <li>L4: <a href="https://www.nvidia.com/en-us/data-center/l4/">L4</a> footnote, <a href="https://lenovopress.lenovo.com/lp1717-thinksystem-nvidia-l4-24gb-pcie-gen4-passive-gpu">Lenovo product guide</a></li>
+      <li>RTX PRO server cards: <a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/">RTX PRO 6000 workstation card</a> footnote, <a href="https://www.storagereview.com/review/nvidia-rtx-pro-4500-blackwell-server-edition-review">StorageReview</a></li>
+    </ul>
+
+    <h3>Secondary sources</h3>
+    <ul class="references">
+      <li>Power per GPU for Rubin, B300 and B200: <a href="https://en.wikipedia.org/wiki/Hopper_(microarchitecture)">Wikipedia</a>, <a href="https://flopper.io/gpus">Flopper</a>, <a href="https://intuitionlabs.ai/articles/nvidia-data-center-gpu-specs">IntuitionLabs</a></li>
+      <li>H100 memory type: <a href="https://intuitionlabs.ai/articles/nvidia-data-center-gpu-specs">IntuitionLabs</a>, Wikipedia</li>
+      <li>GeForce FP32 compute: <a href="https://en.wikipedia.org/wiki/GeForce_RTX_50_series">Wikipedia</a></li>
+      <li>Figures that disagree with Nvidia's tables: <a href="https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/">Nvidia developer blog</a> (Rubin), <a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/">GB200 NVL72</a> and <a href="https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)">Wikipedia</a> (B200 memory), <a href="https://inferencex.semianalysis.com/gpu-specs">SemiAnalysis</a> (B300 memory, NVLink), <a href="https://flopper.io/gpu/nvidia-rtx-pro-6000-blackwell">Flopper</a> (RTX PRO 6000 compute)</li>
+    </ul>
+  </section>
+</main>
+
+<script type="module">
+const SPECS_URL = 'gpu_specs.csv';
+
+/**
+ * Precisions that the calculator offers. `columns` are the values of
+ * `compute_precision` in the specs file that give the compute figure, in
+ * order of preference. The first one is also the name of the precision.
+ */
+const PRECISIONS = [
+  { label: 'FP64', columns: ['FP64'], bytesPerParameter: 8 },
+  { label: 'FP32', columns: ['FP32'], bytesPerParameter: 4 },
+  { label: 'FP16 / bfloat16', columns: ['FP16'], bytesPerParameter: 2 },
+  { label: 'FP8 / int8', columns: ['FP8'], bytesPerParameter: 1 },
+  { label: 'FP4 / int4', columns: ['FP4', 'NVFP4'], bytesPerParameter: 0.5 },
+];
+const DEFAULT_PRECISION = 'FP16';
+
+const form = document.getElementById('model');
+const summary = document.getElementById('summary');
+const results = document.getElementById('results');
+const openRows = new Set();
+
+form.precision.append(...PRECISIONS.map(({ label, columns }) => new Option(label, columns[0])));
+form.precision.value = DEFAULT_PRECISION;
+form.addEventListener('submit', (event) => event.preventDefault());
+
+let gpus;
+try {
+  const specs = parseCsv(await fetchSpecs());
+  gpus = parseGpus(specs);
+  renderSpecs(specs);
+} catch (error) {
+  showError(error.message);
+  throw error;
+}
+form.addEventListener('input', render);
+render();
+setUpTabs();
+
+/** Draws one row for each GPU from the current form values. */
+function render() {
+  results.replaceChildren();
+  let model;
+  try {
+    model = readModel();
+  } catch (error) {
+    showError(error.message);
+    return;
+  }
+  const weightsGb = (model.parameters * model.precision.bytesPerParameter) / 1e9;
+  summary.className = '';
+  summary.replaceChildren(
+    element('strong', {}, `The model needs about ${gb(weightsGb)} GB of memory for its weights.`),
+  );
+
+  let segment;
+  for (const gpu of gpus) {
+    if (gpu.segment !== segment) {
+      segment = gpu.segment;
+      results.append(element('tr', { className: 'group' }, element('th', { colSpan: 4, scope: 'colgroup' }, segmentLabel(segment))));
+    }
+    results.append(...gpuRows(model, gpu, estimate(model, gpu)));
+  }
+}
+
+/**
+ * The napkin maths for one model on one GPU. Times are in milliseconds.
+ * `compute`, `computeMs`, `stepMs`, `ceiling` and `crossover` are null when
+ * the specs file has no compute figure for the GPU at the model's precision.
+ */
+function estimate(model, gpu) {
+  const { parameters, context, batch, precision } = model;
+  const weightsGb = (parameters * precision.bytesPerParameter) / 1e9;
+  const compute = precision.columns.map((column) => gpu.compute.get(column)).find(Boolean) ?? null;
+  const memoryMs = (weightsGb / gpu.bandwidthGbPerS) * 1e3;
+  const computeMs = compute && (batch * context * 2 * parameters) / (compute.tflops * 1e12) * 1e3;
+  const stepMs = compute && Math.max(memoryMs, computeMs);
+  return {
+    weightsGb,
+    memoryLeftGb: gpu.memoryGb - weightsGb,
+    memoryMs,
+    compute,
+    computeMs,
+    stepMs,
+    ceiling: compute && batch / (stepMs / 1e3),
+    crossover: compute && (precision.bytesPerParameter * compute.tflops * 1e12) / (2 * gpu.bandwidthGbPerS * 1e9),
+  };
+}
+
+/** Table rows for one GPU: the result row and, when the row is open, the sums behind it. */
+function gpuRows(model, gpu, result) {
+  const open = openRows.has(gpu.name);
+  const toggle = element('button', { type: 'button', ariaExpanded: String(open) },
+    element('span', { className: 'caret', ariaHidden: 'true' }, open ? '▾' : '▸'), gpu.name);
+  toggle.dataset.gpu = gpu.name;
+  toggle.addEventListener('click', () => {
+    if (!openRows.delete(gpu.name)) openRows.add(gpu.name);
+    render();
+    [...results.querySelectorAll('button')].find((button) => button.dataset.gpu === gpu.name).focus();
+  });
+
+  const fits = result.memoryLeftGb >= 0;
+  const cells = [
+    element('th', { scope: 'row' }, toggle),
+    element('td', { className: `status ${fits ? 'fits' : 'too-big'}` }, fits ? 'fits' : 'too big'),
+    element('td', { className: fits ? 'fits' : 'too-big' }, gb(result.memoryLeftGb)),
+  ];
+  if (!fits) {
+    cells.push(element('td', {}));
+  } else if (!result.compute) {
+    cells.push(element('td', { className: 'unknown' }, `No ${model.precision.columns[0]} figure`));
+  } else {
+    cells.push(element('td', {}, rate(result.ceiling)));
+  }
+  const rows = [element('tr', { className: 'gpu' }, ...cells)];
+  if (open) {
+    rows.push(element('tr', { className: 'sums' }, element('td', { colSpan: 4 },
+      element('pre', {}, sums(model, gpu, result)),
+      element('p', {}, sources(model, gpu, result)),
+    )));
+  }
+  return rows;
+}
+
+/** The sums for one GPU as aligned text, in the order of the worked example. */
+function sums(model, gpu, result) {
+  const { context, batch, precision } = model;
+  const parameters = `${count(model.parameters / 1e6)}e6`;
+  const lines = [
+    ['memory required', '=', `${parameters} × ${precision.bytesPerParameter} bytes`, '=', `${gb(result.weightsGb)} GB`],
+    ['memory left', '=', `${gb(gpu.memoryGb)} − ${gb(result.weightsGb)}`, '=', `${gb(result.memoryLeftGb)} GB`],
+    ['time_memory', '=', `${gb(result.weightsGb)} GB ÷ ${count(gpu.bandwidthGbPerS)} GB/s`, '=', `${ms(result.memoryMs)} ms`],
+  ];
+  if (result.compute) {
+    const tflops = count(result.compute.tflops);
+    lines.push(
+      ['time_compute', '=', `${count(batch)} × ${count(context)} × 2 × ${parameters} ÷ ${tflops}e12`, '=', `${ms(result.computeMs)} ms`],
+      ['tokens/s', '≤', `${count(batch)} ÷ ${ms(result.stepMs)} ms`, '≈', rate(result.ceiling)],
+      ['crossover', '=', `${precision.bytesPerParameter} × ${tflops}e12 ÷ (2 × ${count(gpu.bandwidthGbPerS)}e9)`, '≈', `${count(Math.round(result.crossover))} tokens per step`],
+    );
+  }
+  const nameWidth = Math.max(...lines.map(([name]) => name.length));
+  const sumWidth = Math.max(...lines.map(([, , sum]) => sum.length));
+  return lines
+    .map(([name, relation, sum, equals, answer]) => `${name.padEnd(nameWidth)} ${relation} ${sum.padEnd(sumWidth)} ${equals} ${answer}`)
+    .join('\n');
+}
+
+/** One sentence that says where each spec in the sums comes from. */
+function sources(model, gpu, result) {
+  const describe = (source, disputed) => {
+    const labels = { nvidia: 'Nvidia', nvidia_derived: 'derived from Nvidia figures', secondary: 'a secondary source' };
+    if (!(source in labels)) {
+      throw new Error(`${SPECS_URL}: unknown source ${JSON.stringify(source)} for ${gpu.name}; supported: ${Object.keys(labels).join(', ')}`);
+    }
+    return labels[source] + (disputed ? ', and sources disagree' : '');
+  };
+  const parts = [
+    `memory ${gb(gpu.memoryGb)} GB (${describe(gpu.memorySource, gpu.memoryDisputed)})`,
+    `memory bandwidth ${count(gpu.bandwidthGbPerS)} GB/s (${describe(gpu.bandwidthSource, gpu.bandwidthDisputed)})`,
+  ];
+  if (result.compute) {
+    const { precision, sparsity, tflops, source, disputed } = result.compute;
+    const kind = sparsity === 'dense' ? `dense ${precision}` : `${precision}, which the file does not label dense or sparse,`;
+    parts.push(`${kind} compute ${count(tflops)} TFLOPS (${describe(source, disputed)})`);
+  }
+  return `From gpu_specs.csv: ${parts.join('; ')}.`;
+}
+
+/** The model that the form describes. Throws when a field does not hold a usable number. */
+function readModel() {
+  const positive = (field, label, wholeNumber) => {
+    const value = Number(field.value);
+    if (field.value.trim() === '' || !Number.isFinite(value) || value <= 0 || (wholeNumber && !Number.isInteger(value))) {
+      throw new Error(`${label} must be a ${wholeNumber ? 'whole number of 1 or more' : 'number above 0'}; got ${JSON.stringify(field.value)}.`);
+    }
+    return value;
+  };
+  return {
+    parameters: positive(form.millions, 'Parameters', false) * 1e6,
+    context: positive(form.context, 'Context length', true),
+    batch: positive(form.batch, 'Batch size', true),
+    precision: PRECISIONS.find(({ columns }) => columns[0] === form.precision.value),
+  };
+}
+
+async function fetchSpecs() {
+  let response;
+  try {
+    response = await fetch(SPECS_URL);
+  } catch (error) {
+    throw new Error(`Cannot read ${SPECS_URL} (${error.message}). A browser does not load it from a file:// page. Serve this folder with "python3 -m http.server" and open the page from that server.`);
+  }
+  if (!response.ok) {
+    throw new Error(`Cannot read ${SPECS_URL}: HTTP ${response.status}. Put the file in the same folder as this page.`);
+  }
+  return response.text();
+}
+
+/**
+ * One entry for each GPU in the specs file, in file order. The file has one
+ * line for each compute figure, so the lines of a GPU are merged. `compute`
+ * maps a precision to the compute figure at that precision that does not
+ * assume sparsity.
+ */
+function parseGpus({ header, lines }) {
+  const records = lines.map((fields, index) => {
+    const lineNumber = index + 2;
+    const record = Object.fromEntries(header.map((column, position) => [column, fields[position]]));
+    const text = (column) => {
+      if (!(column in record)) throw new Error(`${SPECS_URL} has no column ${JSON.stringify(column)}.`);
+      return record[column];
+    };
+    const positive = (column) => {
+      const value = Number(text(column));
+      if (text(column) === '' || !Number.isFinite(value) || value <= 0) {
+        throw new Error(`${SPECS_URL} line ${lineNumber}: ${column} must be a number above 0; got ${JSON.stringify(text(column))}.`);
+      }
+      return value;
+    };
+    const flag = (column) => {
+      if (text(column) !== 'true' && text(column) !== 'false') {
+        throw new Error(`${SPECS_URL} line ${lineNumber}: ${column} must be true or false; got ${JSON.stringify(text(column))}.`);
+      }
+      return text(column) === 'true';
+    };
+    return {
+      lineNumber,
+      segment: text('segment'),
+      model: text('gpu'),
+      memoryGb: positive('memory_gb'),
+      memorySource: text('memory_source'),
+      memoryDisputed: flag('memory_disputed'),
+      bandwidthGbPerS: positive('memory_bandwidth_gb_per_s'),
+      bandwidthSource: text('memory_bandwidth_source'),
+      bandwidthDisputed: flag('memory_bandwidth_disputed'),
+      precision: text('compute_precision'),
+      sparsity: text('compute_sparsity'),
+      compute: { tflops: positive('compute_tflops'), source: text('compute_source'), disputed: flag('compute_disputed') },
+    };
+  });
+
+  const memorySizes = new Map();
+  for (const { model, memoryGb } of records) {
+    memorySizes.set(model, (memorySizes.get(model) ?? new Set()).add(memoryGb));
+  }
+  const byName = new Map();
+  for (const record of records) {
+    const { lineNumber, model, precision, sparsity, compute, ...specs } = record;
+    const name = memorySizes.get(model).size > 1 ? `${model} ${specs.memoryGb} GB` : model;
+    if (!byName.has(name)) byName.set(name, { name, ...specs, compute: new Map() });
+    const gpu = byName.get(name);
+    if (gpu.bandwidthGbPerS !== specs.bandwidthGbPerS) {
+      throw new Error(`${SPECS_URL} line ${lineNumber}: ${name} has memory bandwidth ${specs.bandwidthGbPerS}, but an earlier line has ${gpu.bandwidthGbPerS}.`);
+    }
+    if (!['dense', 'sparse', ''].includes(sparsity)) {
+      throw new Error(`${SPECS_URL} line ${lineNumber}: compute_sparsity must be dense, sparse or empty; got ${JSON.stringify(sparsity)}.`);
+    }
+    if (sparsity !== 'sparse') {
+      if (gpu.compute.has(precision)) {
+        throw new Error(`${SPECS_URL} line ${lineNumber}: ${name} has a second ${precision} figure that is not sparse.`);
+      }
+      gpu.compute.set(precision, { ...compute, precision, sparsity });
+    }
+  }
+  return [...byName.values()];
+}
+
+/** The specs file as a header and one array of fields for each line after it. */
+function parseCsv(csv) {
+  if (csv.includes('"')) {
+    throw new Error(`${SPECS_URL} has a quoted field. This page reads plain comma-separated values only.`);
+  }
+  const [header, ...lines] = csv.trim().split(/\r?\n/).map((line) => line.split(','));
+  lines.forEach((fields, index) => {
+    if (fields.length !== header.length) {
+      throw new Error(`${SPECS_URL} line ${index + 2} has ${fields.length} fields; the header has ${header.length}.`);
+    }
+  });
+  return { header, lines };
+}
+
+/** Fills the GPU specs tab with the specs file as it is, and marks the columns that the calculator reads. */
+function renderSpecs({ header, lines }) {
+  const used = new Set(['gpu', 'memory_gb', 'memory_bandwidth_gb_per_s', 'compute_precision', 'compute_tflops', 'compute_sparsity']);
+  const row = (tag, fields) => element('tr', {}, ...fields.map((field, position) =>
+    element(tag, { className: used.has(header[position]) ? 'used' : '' }, field)));
+  document.getElementById('specs-head').replaceChildren(row('th', header));
+  document.getElementById('specs-body').replaceChildren(...lines.map((fields) => row('td', fields)));
+}
+
+/** Makes the tab buttons show their panel, by click and by the left and right arrow keys. */
+function setUpTabs() {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = (selected) => {
+    for (const tab of tabs) {
+      const isSelected = tab === selected;
+      tab.ariaSelected = String(isSelected);
+      tab.tabIndex = isSelected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !isSelected;
+    }
+  };
+  tabs.forEach((tab, position) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      const next = tabs[(position + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+}
+
+function segmentLabel(segment) {
+  const labels = { data_centre: 'Data centre', consumer: 'Consumer' };
+  if (!(segment in labels)) {
+    throw new Error(`${SPECS_URL}: unknown segment ${JSON.stringify(segment)}; supported: ${Object.keys(labels).join(', ')}`);
+  }
+  return labels[segment];
+}
+
+function showError(message) {
+  summary.className = 'error';
+  summary.textContent = message;
+}
+
+function element(tag, properties, ...children) {
+  const node = Object.assign(document.createElement(tag), properties);
+  node.append(...children);
+  return node;
+}
+
+function format(value, options) {
+  return value.toLocaleString('en-AU', options).replace('-', '−');
+}
+function count(value) { return format(value, {}); }
+function gb(value) {
+  return Math.abs(value) >= 1 || value === 0
+    ? format(value, { maximumFractionDigits: 1 })
+    : format(value, { maximumSignificantDigits: 2 });
+}
+function ms(value) {
+  return value >= 0.1
+    ? format(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+    : format(value, { maximumSignificantDigits: 1 });
+}
+function rate(value) {
+  return value >= 10 ? format(value, { maximumFractionDigits: 0 }) : format(value, { maximumSignificantDigits: 2 });
+}
+</script>
+</body>
+</html>

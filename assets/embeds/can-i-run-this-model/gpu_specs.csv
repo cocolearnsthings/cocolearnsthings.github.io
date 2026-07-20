@@ -1,0 +1,68 @@
+segment,gpu,generation,memory_gb,memory_source,memory_disputed,memory_type,memory_type_source,memory_bandwidth_gb_per_s,memory_bandwidth_source,memory_bandwidth_disputed,compute_precision,compute_tflops,compute_sparsity,compute_workload,compute_source,compute_disputed,ai_tops,nvlink_supported,nvlink_generation,nvlink_bandwidth_gb_per_s,nvlink_disputed,pcie_generation,pcie_lanes,power_per_gpu_min_w,power_per_gpu_max_w,power_per_gpu_source,system_power_w,system_power_kind,system_power_gpu_count
+data_centre,Rubin,Rubin,288,nvidia,false,HBM4,nvidia,19200,nvidia,true,NVFP4,50000,sparse,inference,nvidia,false,,true,6,3000,true,,,,2300,secondary,,,
+data_centre,Rubin,Rubin,288,nvidia,false,HBM4,nvidia,19200,nvidia,true,NVFP4,35000,dense,training,nvidia,false,,true,6,3000,true,,,,2300,secondary,,,
+data_centre,Rubin,Rubin,288,nvidia,false,HBM4,nvidia,19200,nvidia,true,FP8,17500,dense,,nvidia,false,,true,6,3000,true,,,,2300,secondary,,,
+data_centre,Rubin,Rubin,288,nvidia,false,HBM4,nvidia,19200,nvidia,true,FP16,4000,dense,,nvidia,false,,true,6,3000,true,,,,2300,secondary,,,
+data_centre,Rubin,Rubin,288,nvidia,false,HBM4,nvidia,19200,nvidia,true,FP32,130,,,nvidia,false,,true,6,3000,true,,,,2300,secondary,,,
+data_centre,B300,Blackwell,262.5,nvidia_derived,true,,,8000,nvidia_derived,false,FP4,13500,dense,,nvidia_derived,false,,true,5,1800,true,,,,1100,secondary,14000,dgx_system,8
+data_centre,B300,Blackwell,262.5,nvidia_derived,true,,,8000,nvidia_derived,false,FP8,4500,dense,,nvidia_derived,false,,true,5,1800,true,,,,1100,secondary,14000,dgx_system,8
+data_centre,B300,Blackwell,262.5,nvidia_derived,true,,,8000,nvidia_derived,false,FP16,2250,dense,,nvidia_derived,false,,true,5,1800,true,,,,1100,secondary,14000,dgx_system,8
+data_centre,B300,Blackwell,262.5,nvidia_derived,true,,,8000,nvidia_derived,false,FP32,75,,,nvidia_derived,false,,true,5,1800,true,,,,1100,secondary,14000,dgx_system,8
+data_centre,B200,Blackwell,180,nvidia_derived,true,HBM3e,nvidia,8000,nvidia_derived,false,FP4,9000,dense,,nvidia_derived,false,,true,5,1800,true,,,,1000,secondary,14300,dgx_system_max,8
+data_centre,B200,Blackwell,180,nvidia_derived,true,HBM3e,nvidia,8000,nvidia_derived,false,FP8,4500,dense,,nvidia_derived,false,,true,5,1800,true,,,,1000,secondary,14300,dgx_system_max,8
+data_centre,B200,Blackwell,180,nvidia_derived,true,HBM3e,nvidia,8000,nvidia_derived,false,FP16,2250,dense,,nvidia_derived,false,,true,5,1800,true,,,,1000,secondary,14300,dgx_system_max,8
+data_centre,B200,Blackwell,180,nvidia_derived,true,HBM3e,nvidia,8000,nvidia_derived,false,FP32,75,,,nvidia_derived,false,,true,5,1800,true,,,,1000,secondary,14300,dgx_system_max,8
+data_centre,H200 SXM,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP8,3958,sparse,,nvidia,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H200 SXM,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP8,1979,dense,,nvidia_derived,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H200 SXM,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP16,1979,sparse,,nvidia,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H200 SXM,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP16,989.5,dense,,nvidia_derived,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H200 SXM,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP32,67,,,nvidia,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H200 SXM,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP64,34,,,nvidia,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H200 NVL,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP8,3341,sparse,,nvidia,false,,true,,900,false,5,,,600,nvidia,,,
+data_centre,H200 NVL,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP8,1670.5,dense,,nvidia_derived,false,,true,,900,false,5,,,600,nvidia,,,
+data_centre,H200 NVL,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP16,1671,sparse,,nvidia,false,,true,,900,false,5,,,600,nvidia,,,
+data_centre,H200 NVL,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP16,835.5,dense,,nvidia_derived,false,,true,,900,false,5,,,600,nvidia,,,
+data_centre,H200 NVL,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP32,60,,,nvidia,false,,true,,900,false,5,,,600,nvidia,,,
+data_centre,H200 NVL,Hopper,141,nvidia,false,HBM3e,nvidia,4800,nvidia,false,FP64,30,,,nvidia,false,,true,,900,false,5,,,600,nvidia,,,
+data_centre,H100 SXM,Hopper,80,nvidia,false,HBM3,secondary,3350,nvidia,false,FP8,3958,sparse,,nvidia,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H100 SXM,Hopper,80,nvidia,false,HBM3,secondary,3350,nvidia,false,FP8,1979,dense,,nvidia_derived,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H100 SXM,Hopper,80,nvidia,false,HBM3,secondary,3350,nvidia,false,FP16,1979,sparse,,nvidia,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H100 SXM,Hopper,80,nvidia,false,HBM3,secondary,3350,nvidia,false,FP16,989.5,dense,,nvidia_derived,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H100 SXM,Hopper,80,nvidia,false,HBM3,secondary,3350,nvidia,false,FP32,67,,,nvidia,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H100 SXM,Hopper,80,nvidia,false,HBM3,secondary,3350,nvidia,false,FP64,34,,,nvidia,false,,true,,900,true,5,,,700,nvidia,,,
+data_centre,H100 NVL,Hopper,94,nvidia,false,,,3900,nvidia,false,FP8,3341,sparse,,nvidia,false,,true,,600,false,5,,350,400,nvidia,,,
+data_centre,H100 NVL,Hopper,94,nvidia,false,,,3900,nvidia,false,FP8,1670.5,dense,,nvidia_derived,false,,true,,600,false,5,,350,400,nvidia,,,
+data_centre,H100 NVL,Hopper,94,nvidia,false,,,3900,nvidia,false,FP16,1671,sparse,,nvidia,false,,true,,600,false,5,,350,400,nvidia,,,
+data_centre,H100 NVL,Hopper,94,nvidia,false,,,3900,nvidia,false,FP16,835.5,dense,,nvidia_derived,false,,true,,600,false,5,,350,400,nvidia,,,
+data_centre,H100 NVL,Hopper,94,nvidia,false,,,3900,nvidia,false,FP32,60,,,nvidia,false,,true,,600,false,5,,350,400,nvidia,,,
+data_centre,H100 NVL,Hopper,94,nvidia,false,,,3900,nvidia,false,FP64,30,,,nvidia,false,,true,,600,false,5,,350,400,nvidia,,,
+data_centre,RTX PRO 6000 Blackwell Server Edition,Blackwell,96,nvidia,false,GDDR7,nvidia,1597,nvidia,false,FP4,4000,sparse,,nvidia,false,,,,,,5,,,600,nvidia,,,
+data_centre,RTX PRO 6000 Blackwell Server Edition,Blackwell,96,nvidia,false,GDDR7,nvidia,1597,nvidia,false,FP4,2000,dense,,nvidia_derived,false,,,,,,5,,,600,nvidia,,,
+data_centre,RTX PRO 6000 Blackwell Server Edition,Blackwell,96,nvidia,false,GDDR7,nvidia,1597,nvidia,false,FP8,2000,sparse,,nvidia,false,,,,,,5,,,600,nvidia,,,
+data_centre,RTX PRO 6000 Blackwell Server Edition,Blackwell,96,nvidia,false,GDDR7,nvidia,1597,nvidia,false,FP8,1000,dense,,nvidia_derived,false,,,,,,5,,,600,nvidia,,,
+data_centre,RTX PRO 6000 Blackwell Server Edition,Blackwell,96,nvidia,false,GDDR7,nvidia,1597,nvidia,false,FP16,1000,sparse,,nvidia,false,,,,,,5,,,600,nvidia,,,
+data_centre,RTX PRO 6000 Blackwell Server Edition,Blackwell,96,nvidia,false,GDDR7,nvidia,1597,nvidia,false,FP16,500,dense,,nvidia_derived,false,,,,,,5,,,600,nvidia,,,
+data_centre,RTX PRO 6000 Blackwell Server Edition,Blackwell,96,nvidia,false,GDDR7,nvidia,1597,nvidia,false,FP32,120,,,nvidia,false,,,,,,5,,,600,nvidia,,,
+data_centre,RTX PRO 4500 Blackwell Server Edition,Blackwell,32,nvidia,false,GDDR7,nvidia,800,nvidia,false,FP4,1600,sparse,,nvidia,false,,,,,,5,16,,165,nvidia,,,
+data_centre,RTX PRO 4500 Blackwell Server Edition,Blackwell,32,nvidia,false,GDDR7,nvidia,800,nvidia,false,FP4,800,dense,,nvidia_derived,false,,,,,,5,16,,165,nvidia,,,
+data_centre,RTX PRO 4500 Blackwell Server Edition,Blackwell,32,nvidia,false,GDDR7,nvidia,800,nvidia,false,FP8,811,sparse,,nvidia,false,,,,,,5,16,,165,nvidia,,,
+data_centre,RTX PRO 4500 Blackwell Server Edition,Blackwell,32,nvidia,false,GDDR7,nvidia,800,nvidia,false,FP8,405.5,dense,,nvidia_derived,false,,,,,,5,16,,165,nvidia,,,
+data_centre,RTX PRO 4500 Blackwell Server Edition,Blackwell,32,nvidia,false,GDDR7,nvidia,800,nvidia,false,FP16,406,sparse,,nvidia,false,,,,,,5,16,,165,nvidia,,,
+data_centre,RTX PRO 4500 Blackwell Server Edition,Blackwell,32,nvidia,false,GDDR7,nvidia,800,nvidia,false,FP16,203,dense,,nvidia_derived,false,,,,,,5,16,,165,nvidia,,,
+data_centre,RTX PRO 4500 Blackwell Server Edition,Blackwell,32,nvidia,false,GDDR7,nvidia,800,nvidia,false,FP32,51,,,nvidia,false,,,,,,5,16,,165,nvidia,,,
+data_centre,L40S,Ada,48,nvidia,false,GDDR6,nvidia,864,nvidia,false,FP8,733,dense,,nvidia,false,,false,,,,4,16,,350,nvidia,,,
+data_centre,L40S,Ada,48,nvidia,false,GDDR6,nvidia,864,nvidia,false,FP16,362.05,dense,,nvidia,false,,false,,,,4,16,,350,nvidia,,,
+data_centre,L40S,Ada,48,nvidia,false,GDDR6,nvidia,864,nvidia,false,FP32,91.6,,,nvidia,false,,false,,,,4,16,,350,nvidia,,,
+data_centre,L4,Ada,24,nvidia,false,,,300,nvidia,false,FP8,485,sparse,,nvidia,false,,,,,,4,16,,72,nvidia,,,
+data_centre,L4,Ada,24,nvidia,false,,,300,nvidia,false,FP8,242.5,dense,,nvidia_derived,false,,,,,,4,16,,72,nvidia,,,
+data_centre,L4,Ada,24,nvidia,false,,,300,nvidia,false,FP16,242,sparse,,nvidia,false,,,,,,4,16,,72,nvidia,,,
+data_centre,L4,Ada,24,nvidia,false,,,300,nvidia,false,FP16,121,dense,,nvidia_derived,false,,,,,,4,16,,72,nvidia,,,
+data_centre,L4,Ada,24,nvidia,false,,,300,nvidia,false,FP32,30.3,,,nvidia,false,,,,,,4,16,,72,nvidia,,,
+consumer,RTX 5090,Blackwell,32,nvidia,false,GDDR7,nvidia,1792,nvidia,false,FP32,104.8,,,secondary,false,3352,false,,,,5,,,575,nvidia,1000,required_psu,1
+consumer,RTX 5080,Blackwell,16,nvidia,false,GDDR7,nvidia,960,nvidia,false,FP32,56.3,,,secondary,false,1801,false,,,,5,,,360,nvidia,850,required_psu,1
+consumer,RTX 5070 Ti,Blackwell,16,nvidia,false,GDDR7,nvidia,896,nvidia,false,FP32,43.9,,,secondary,false,1406,false,,,,5,,,300,nvidia,750,required_psu,1
+consumer,RTX 5070,Blackwell,12,nvidia,false,GDDR7,nvidia,672,nvidia,false,FP32,30.9,,,secondary,false,988,false,,,,5,,,250,nvidia,650,required_psu,1
+consumer,RTX 5060 Ti,Blackwell,16,nvidia,false,GDDR7,nvidia,448,nvidia,false,FP32,23.7,,,secondary,false,759,false,,,,5,,,180,nvidia,600,required_psu,1
+consumer,RTX 5060 Ti,Blackwell,8,nvidia,false,GDDR7,nvidia,448,nvidia,false,FP32,23.7,,,secondary,false,759,false,,,,5,,,180,nvidia,600,required_psu,1
+consumer,RTX 5060,Blackwell,8,nvidia,false,GDDR7,nvidia,448,nvidia,false,FP32,19.2,,,secondary,false,614,false,,,,5,,,145,nvidia,550,required_psu,1
+consumer,RTX 5050,Blackwell,8,nvidia,false,GDDR6,nvidia,320,nvidia,false,FP32,13.2,,,secondary,false,421,false,,,,5,,,130,nvidia,550,required_psu,1
