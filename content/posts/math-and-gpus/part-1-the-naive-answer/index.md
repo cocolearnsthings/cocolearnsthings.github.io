@@ -106,31 +106,8 @@ Imitating the most common scenario with matmuls: nothing stays cached on GPU L2 
 
 As expected. The second form does a whole extra matmul, and it takes about twice as long.
 
-## Does the theory agree?
+## Past our assumptions
 
-At N = 8192:
+Assuming m=n=k and that m is large covers one case, but it's not the only shape we see in the wild.
 
-| | Model | Measured |
-|---|---|---|
-| `sum`: add (memory bound) + GEMM (compute bound) | 130 µs + 1,629 µs = 1.76 ms | 1.68 ms |
-| `two`: 2 GEMMs (compute bound) + add (memory bound) | 3,258 µs + 130 µs = 3.39 ms | 3.34 ms |
-
-The model is within 5% at N = 8192 and N = 16384. For big square matrices, both versions spend almost all their time in compute-bound GEMMs, so the answer is just "count the FLOPs". The add in `A @ (B + C)` is a small memory-bound tax on top: 7% of the time at N = 8192, 3% at N = 16384.
-
-## So when does the extra matmul stop mattering?
-
-The model makes one more prediction. Hold k = n large and shrink m (in LoRA terms, m is the number of tokens).
-
-- `sum` always pays 6kn bytes for the add, plus one GEMM.
-- `two` pays for two GEMMs, but its add is only on the small m × n outputs.
-
-Once m is above the ridge (about 220), the GEMMs are compute bound:
-
-```text
-time(sum) ≈ 6kn / BW + 2mkn / F
-time(two) ≈ 4mkn / F
-```
-
-They are equal at **m = 3F / BW ≈ 650**, and this does not depend on k or n. Below about 220, the GEMMs become memory bound. Each one costs about the bytes of its weight matrix, so `two` reads B and C once each. `sum` reads them, writes B + C and reads it again, which is twice the bytes.
-
-So the extra matmul is free, and even wins, when m is small. That's Part 2: what the fused kernels and compilers do with this, and what happens across different m, k and n.
+We'll explore these cases next.
