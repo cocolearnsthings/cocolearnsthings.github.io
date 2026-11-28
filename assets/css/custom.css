@@ -1,0 +1,58 @@
+/* Site styles. layouts/_partials/extended_head.html loads this file after the theme CSS, with a fingerprint in the URL. */
+
+/* static/images/coco.png is 128px so that it stays sharp at 2x pixel density. */
+.markdown-body img[src$="/coco.png"] {
+    width: 64px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* Writings list: posts of a series as one row of tiles. The row scrolls sideways when the tiles do not fit. */
+.series-label {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.series-tiles {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 6px 0 8px;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+}
+
+.series-tile {
+    flex: 0 0 auto;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--color-bg-tertiary);
+    font-size: 13px;
+    line-height: 1.4;
+    transition: background-color 0.15s, transform 0.15s;
+}
+
+.series-tile:hover {
+    background: color-mix(in srgb, var(--color-bg-tertiary), var(--color-text-primary) 8%);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.series-tile-part {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+}
+
+.series-tile-title {
+    color: var(--color-text-link);
+}
+
+.series-tile:hover .series-tile-title {
+    text-decoration: underline;
+}

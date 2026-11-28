@@ -1,9 +1,11 @@
-{{- /* Override of the github-style partial: lists posts in subsections; filter reset goes to posts/. */ -}}
+{{- /*
+  Override of the github-style partial. A subfolder of posts/ with an _index.md
+  is a series: the list shows it as one entry, with links to its posts
+  nested below it.
+  The tag filter reset link goes to posts/.
+*/ -}}
 {{ define "posts" }}
-{{- /* Section pages list posts in subsections too (for example a series folder under posts/). */ -}}
-{{ $pages := .Pages }}
-{{ if .IsSection }}{{ $pages = .RegularPagesRecursive }}{{ end }}
-{{ $paginator := .Paginate $pages }}
+{{ $paginator := .Paginate .Pages.ByDate.Reverse }}
 <div>
   <div class="position-relative">
     <div>
@@ -46,6 +48,22 @@
                 {{ .Summary | safeHTML }}
               </div>
             </div>
+
+            {{ if .IsSection }}
+            {{ $parts := .RegularPagesRecursive.ByDate }}
+            {{ if not $parts }}
+            {{ errorf "series %q has no published parts; add a part or move the series to drafts/" .File.Path }}
+            {{ end }}
+            <div class="series-label">Series · {{ len $parts }} {{ cond (eq (len $parts) 1) "part" "parts" }}</div>
+            <div class="series-tiles">
+              {{ range $i, $part := $parts }}
+              <a class="series-tile" href="{{ $part.Permalink }}">
+                <span class="series-tile-part">Part {{ add $i 1 }}</span>
+                <span class="series-tile-title">{{ $part.Title }} →</span>
+              </a>
+              {{ end }}
+            </div>
+            {{ end }}
 
             <div class="f6 text-gray mt-2">
               {{ with .Params.tags }}

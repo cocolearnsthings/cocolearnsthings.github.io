@@ -1,0 +1,15 @@
+{{- /*
+  Override of the github-style list layout. A section inside posts/ (a series,
+  for example posts/math-and-gpus/_index.md) renders like an article. Other
+  list pages render the profile and the posts list.
+*/ -}}
+{{ define "content" }}
+<div class="application-main">
+  {{ if and .IsSection (not .Parent.IsHome) }}
+  {{ partial "post.html" . }}
+  {{ else }}
+  {{ partial "user-profile.html" . }}
+  {{ partial "posts.html" . }}
+  {{ end }}
+</div>
+{{ end }}

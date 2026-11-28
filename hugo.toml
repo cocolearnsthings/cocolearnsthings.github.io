@@ -13,7 +13,6 @@ enableGitInfo = true
   avatar = '/images/avatar.png'
   favicon = '/favicon.png'
   lastmod = true
-  custom_css = ['css/custom.css']
 
 [markup]
   [markup.highlight]

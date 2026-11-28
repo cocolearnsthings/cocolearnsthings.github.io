@@ -7,29 +7,41 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 ```
 .
 |-- archetypes/       # Templates used when scaffolding new content (`hugo new content ...`)
-|-- assets/images/    # Source images (full-size avatar)
+|-- assets/
+|   |-- css/custom.css     # Site styles (series tiles, Coco image)
+|   |-- images/            # Source images (full-size avatar)
 |-- content/
 |   |-- _index.md     # Home page: title and README box text
 |   |-- about.md      # About page (`layout = "about"`)
 |   |-- posts/        # Blog posts. Write your writing here. Shown in the Writings tab.
 |-- layouts/          # Overrides of github-style templates
 |   |-- about.html    # About page: profile sidebar with the page content in the main column
+|   |-- list.html     # List pages; a series folder inside posts/ renders like an article
 |   |-- _partials/
 |   |   |-- about-body.html    # About page content box
+|   |   |-- extended_head.html # Loads assets/css/custom.css with a fingerprinted URL
 |   |   |-- header.html        # Top bar with the site title as text
 |   |   |-- menus.html         # Desktop tabs: Overview, Writings, About
 |   |   |-- mobile-menus.html  # Mobile tabs: Overview, Writings, About
 |   |   |-- overview.html      # Home: README box and post calendar graph, no post list
-|   |   |-- posts.html         # Writings list, including posts in subfolders such as a series
+|   |   |-- posts.html         # Writings list: a series folder is one entry with its posts nested below it
 |   |   |-- user-profile.html  # Profile sidebar and main column
 |-- static/           # Files copied as-is to the site root
 |   |-- images/avatar.png  # 520px avatar for the profile sidebar
+|   |-- images/coco.png    # 128px picture of Coco for the About page
+|-- scripts/setup.sh  # One-time setup for a clone: theme submodule and commit identity
 |-- themes/github-style/   # github-style theme (git submodule)
 |-- hugo.toml         # Site configuration (author, bio and avatar are in [params])
 |-- .github/workflows/hugo.yml  # CI workflow that builds and deploys to GitHub Pages
 ```
 
 ## Local dev
+
+Run the setup script once after cloning:
+
+```bash
+scripts/setup.sh
+```
 
 Install Hugo (extended version):
 
@@ -54,6 +66,17 @@ The theme hard-codes the `post` section. This site uses `posts`. The overrides i
 `layouts/_partials/` change this. When you update the theme (`git -C themes/github-style pull`),
 compare each override with the theme file of the same name in
 `themes/github-style/layouts/partials/` and copy the upstream changes across.
+
+## Writing a series
+
+1. Make a folder under `content/posts/`, for example `content/posts/math-and-gpus/`.
+2. Add `_index.md` to the folder with the main article: title, date and text.
+   Do not name it `index.md`. Hugo then treats the parts as files of one article, and their pages disappear.
+   Writings shows the main article as one entry. Its page renders like a normal article.
+3. Put `<!--more-->` after the intro paragraph in `_index.md`. Writings shows only the text above it.
+   Without it, relative links in the intro go to the wrong page on the Writings page.
+4. Add each part as a folder with an `index.md`, for example `part-1-the-naive-answer/index.md`.
+   Writings shows the part titles as links under the main article, oldest first. It does not show their text.
 
 ## Writing a new post
 
