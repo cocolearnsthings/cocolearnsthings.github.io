@@ -9,6 +9,7 @@ enableGitInfo = true
 
 [params]
   author = 'Steph'
+  github = 'cocolearnsthings'
   description = 'Senior Machine Learning Engineer at Canva'
   avatar = '/images/avatar.png'
   favicon = '/favicon.png'

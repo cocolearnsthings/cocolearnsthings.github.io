@@ -25,28 +25,23 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |   |   |-- mobile-menus.html  # Mobile tabs: Overview, Writings, About
 |   |   |-- overview.html      # Home: README box and post calendar graph, no post list
 |   |   |-- posts.html         # Writings list: a series folder is one entry with its posts nested below it
-|   |   |-- user-profile.html  # Profile sidebar and main column
+|   |   |-- user-profile.html  # Profile sidebar (bio, GitHub link) and main column
 |-- static/           # Files copied as-is to the site root
 |   |-- images/avatar.png  # 520px avatar for the profile sidebar
 |   |-- images/coco.png    # 128px picture of Coco for the About page
-|-- scripts/setup.sh  # One-time setup for a clone: theme submodule and commit identity
+|-- AGENTS.md         # Rules for coding agents and anyone editing the blog: development and post writing
+|-- scripts/setup.sh  # One-time setup for a clone: Hugo, theme submodule and commit identity
 |-- themes/github-style/   # github-style theme (git submodule)
-|-- hugo.toml         # Site configuration (author, bio and avatar are in [params])
+|-- hugo.toml         # Site configuration (author, bio, avatar and GitHub user are in [params])
 |-- .github/workflows/hugo.yml  # CI workflow that builds and deploys to GitHub Pages
 ```
 
 ## Local dev
 
-Run the setup script once after cloning:
+Run the setup script once after cloning. It installs Hugo with Homebrew, pulls the theme and sets the commit identity:
 
 ```bash
 scripts/setup.sh
-```
-
-Install Hugo (extended version):
-
-```bash
-brew install hugo
 ```
 
 Run the dev server:
