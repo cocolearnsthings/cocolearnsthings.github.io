@@ -10,3 +10,7 @@ I enjoy doing things that are hard, and figuring out things that I don't underst
 ---
 
 ![Illustration of Coco, a Jack Russell terrier](/images/coco.png) btw, this is coco!
+
+---
+
+Agents build the site, writing and opinions are always my own :)

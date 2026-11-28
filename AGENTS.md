@@ -13,7 +13,8 @@ branch names start with `qqsteph/`. Its Python, test and API-key rules do not ap
   Commit as `Steph Huang <qinglinghuang0728@gmail.com>`.
   Run `scripts/setup.sh` to set this identity when the repo has none. Do not change an identity that is already set.
 - Commit only when asked. Pushing to `main` deploys the site, so push only when asked.
-- Stage only the files named in the request. Check `git status` before and after.
+- Stage the files that are relevant to the task. Check `git status` before and after.
+  Ask about any other changed or untracked file before you commit it.
 - For a preview, run `hugo server -D` in the background and give the URL. Stop it when the task is done.
 
 ## Developing the blog
