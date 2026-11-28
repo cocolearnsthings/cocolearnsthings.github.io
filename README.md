@@ -20,6 +20,7 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |   |   |-- menus.html         # Desktop tabs: Overview, Writings, About
 |   |   |-- mobile-menus.html  # Mobile tabs: Overview, Writings, About
 |   |   |-- overview.html      # Home: README box and post calendar graph, no post list
+|   |   |-- posts.html         # Writings list, including posts in subfolders such as a series
 |   |   |-- user-profile.html  # Profile sidebar and main column
 |-- static/           # Files copied as-is to the site root
 |   |-- images/avatar.png  # 520px avatar for the profile sidebar
