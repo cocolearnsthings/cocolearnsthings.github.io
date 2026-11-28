@@ -1,0 +1,28 @@
+{{- /* Home page: intro from content/_index.md, a photo grid, then the latest posts. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+
+<div class="post-content md-content">{{ .Content }}</div>
+
+{{- with .Resources.Match "photos/*" }}
+<div class="photo-grid">
+  {{- range . }}
+  {{- $img := .Fill "600x600 Center" }}
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .Title }}" loading="lazy">
+  {{- end }}
+</div>
+{{- end }}
+
+<h2 class="home-section-title">Recent posts</h2>
+{{- range first 3 (where site.RegularPages "Section" "posts") }}
+<article class="post-entry">
+  <header class="entry-header"><h2 class="entry-hint-parent">{{ .Title }}</h2></header>
+  <div class="entry-content"><p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p></div>
+  <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
+  <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+</article>
+{{- end }}
+<a class="home-all-posts" href="{{ "posts/" | relURL }}">All posts →</a>
+{{- end }}

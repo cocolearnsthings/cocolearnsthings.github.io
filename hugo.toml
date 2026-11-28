@@ -1,13 +1,10 @@
-baseURL = 'https://cocoshu693.github.io/cocolearnsthings/'
+baseURL = 'https://cocolearnsthings.github.io/'
 locale = 'en-us'
 title = 'Coco Learns Things'
 theme = 'PaperMod'
 enableGitInfo = true
 
 paginate = 10
-
-[outputs]
-  home = ['HTML', 'RSS', 'JSON']
 
 [params]
   defaultTheme = 'auto'
@@ -18,9 +15,8 @@ paginate = 10
   ShowCodeCopyButtons = true
   ShowToc = true
 
-  [params.homeInfoParams]
-    Title = "Hi, I'm Steph."
-    Content = "This is my blog documenting bits and pieces of the things I learn."
+  [params.assets]
+    favicon = 'favicon.png'
 
 [markup]
   [markup.highlight]
@@ -30,8 +26,3 @@ paginate = 10
   name = 'Posts'
   url = '/posts/'
   weight = 10
-
-[[menu.main]]
-  name = 'Search'
-  url = '/search/'
-  weight = 20
