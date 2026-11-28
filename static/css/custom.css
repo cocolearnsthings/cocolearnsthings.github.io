@@ -1,0 +1,8 @@
+/* Site styles. The github-style theme loads this file after its own CSS (params.custom_css in hugo.toml). */
+
+/* static/images/coco.png is 128px so that it stays sharp at 2x pixel density. */
+.markdown-body img[src$="/coco.png"] {
+    width: 64px;
+    vertical-align: middle;
+    margin-right: 8px;
+}

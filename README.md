@@ -1,26 +1,30 @@
 # cocolearnsthings
 
-A blog built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme, deployed to GitHub Pages via GitHub Actions.
+A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://github.com/MeiK2333/github-style) theme, deployed to GitHub Pages via GitHub Actions.
 
 ## Directory breakdown
 
 ```
 .
 |-- archetypes/       # Templates used when scaffolding new content (`hugo new content ...`)
-|-- assets/
-|   |-- css/extended/custom.css  # Site styles; PaperMod loads them after its own CSS
-|   |-- images/       # Images for templates to resize with `resources.Get`
+|-- assets/images/    # Source images (full-size avatar)
 |-- content/
-|   |-- _index.md     # Home page intro
-|   |-- photos/       # Images shown in the home page photo grid
-|   |-- posts/        # Blog posts — write your writing here
-|-- data/             # Structured data files (YAML/JSON/TOML) available to templates
-|-- i18n/             # Translation strings
-|-- layouts/          # Custom template overrides for the theme
-|   |-- home.html     # Home page: intro, photo grid, 3 latest posts
-|-- static/           # Files copied as-is to the site root (images, favicon, etc.)
-|-- themes/PaperMod/  # PaperMod theme (git submodule)
-|-- hugo.toml         # Site configuration
+|   |-- _index.md     # Home page: title and README box text
+|   |-- about.md      # About page (`layout = "about"`)
+|   |-- posts/        # Blog posts. Write your writing here. Shown in the Writings tab.
+|-- layouts/          # Overrides of github-style templates
+|   |-- about.html    # About page: profile sidebar with the page content in the main column
+|   |-- _partials/
+|   |   |-- about-body.html    # About page content box
+|   |   |-- header.html        # Top bar with the site title as text
+|   |   |-- menus.html         # Desktop tabs: Overview, Writings, About
+|   |   |-- mobile-menus.html  # Mobile tabs: Overview, Writings, About
+|   |   |-- overview.html      # Home: README box and post calendar graph, no post list
+|   |   |-- user-profile.html  # Profile sidebar and main column
+|-- static/           # Files copied as-is to the site root
+|   |-- images/avatar.png  # 520px avatar for the profile sidebar
+|-- themes/github-style/   # github-style theme (git submodule)
+|-- hugo.toml         # Site configuration (author, bio and avatar are in [params])
 |-- .github/workflows/hugo.yml  # CI workflow that builds and deploys to GitHub Pages
 ```
 
@@ -42,6 +46,13 @@ Then open **http://localhost:1313/**.
 
 - `-D` includes draft posts — omit it to preview only what would actually be published
 - The server live-reloads as you edit files under `content/`
+
+## Theme overrides
+
+The theme hard-codes the `post` section. This site uses `posts`. The overrides in
+`layouts/_partials/` change this. When you update the theme (`git -C themes/github-style pull`),
+compare each override with the theme file of the same name in
+`themes/github-style/layouts/partials/` and copy the upstream changes across.
 
 ## Writing a new post
 

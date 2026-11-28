@@ -1,28 +1,20 @@
 baseURL = 'https://cocolearnsthings.github.io/'
 locale = 'en-us'
-title = 'Coco Learns Things'
-theme = 'PaperMod'
+title = 'cocolearnsthings'
+theme = 'github-style'
 enableGitInfo = true
 
-paginate = 10
+[pagination]
+  pagerSize = 10
 
 [params]
-  defaultTheme = 'auto'
-  ShowReadingTime = true
-  ShowShareButtons = false
-  ShowPostNavLinks = true
-  ShowBreadCrumbs = true
-  ShowCodeCopyButtons = true
-  ShowToc = true
-
-  [params.assets]
-    favicon = 'favicon.png'
+  author = 'Steph'
+  description = 'Senior Machine Learning Engineer at Canva'
+  avatar = '/images/avatar.png'
+  favicon = '/favicon.png'
+  lastmod = true
+  custom_css = ['css/custom.css']
 
 [markup]
   [markup.highlight]
     noClasses = false
-
-[[menu.main]]
-  name = 'Posts'
-  url = '/posts/'
-  weight = 10

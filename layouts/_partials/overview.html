@@ -1,0 +1,53 @@
+{{- /*
+  Override of the github-style partial. The home page shows the README box
+  (content/_index.md) and the post calendar graph. It does not list posts.
+*/ -}}
+{{ define "overview" }}
+<div class="Box mt-4">
+  <div class="Box-body p-4">
+    <div class="text-mono text-small mb-3">README<span class="text-gray-light">.md</span></div>
+    <article class="markdown-body entry-content container-lg f5">
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+      <p>
+        <a href="{{ "posts/" | relURL }}">Writings</a> ·
+        <a href="{{ "about/" | relURL }}">About</a>
+      </p>
+    </article>
+  </div>
+</div>
+
+{{ $section := where .Site.RegularPages "Section" "posts" }}
+<div class="mt-4 position-relative" id="contributions" data='[{{ range $index, $elem := $section }}
+{
+  "title": "{{ .Title }}",
+  "link": "{{ .Permalink }}",
+  "publishDate": "{{ .PublishDate.Format "2006-01-02 15:04:05" }}"
+}{{ if ne $index (sub (len $section) 1) }},{{ end }}
+{{ end }}]'>
+  <h2 class="f4 text-normal mb-2" id="posts-count"></h2>
+  <div class="border py-2 graph-before-activity-overview">
+    <div class="js-calendar-graph mx-md-2 mx-3 d-flex flex-column flex-items-end flex-xl-items-center overflow-hidden pt-1 graph-canvas calendar-graph height-full text-center">
+      <svg width="828" height="128" class="js-calendar-graph-svg">
+        <g transform="translate(10, 20)" id="graph-svg"></g>
+      </svg>
+    </div>
+    <div class="contrib-footer clearfix mt-1 mx-3 px-3 pb-1">
+      <div class="contrib-legend text-gray">
+        Less
+        <ul class="legend">
+          <li style="background-color: var(--color-calendar-graph-day-bg)"></li>
+          <li style="background-color: var(--color-calendar-graph-day-L1-bg)"></li>
+          <li style="background-color: var(--color-calendar-graph-day-L2-bg)"></li>
+          <li style="background-color: var(--color-calendar-graph-day-L3-bg)"></li>
+          <li style="background-color: var(--color-calendar-graph-day-L4-bg)"></li>
+        </ul>
+        More
+      </div>
+    </div>
+  </div>
+  {{- /* js/github-style.js writes into #year-list and #posts-activity and fails if they are missing. Keep them hidden. */ -}}
+  <div hidden><ul id="year-list"></ul><div id="posts-activity"></div></div>
+</div>
+<div id="svg-tip" class="svg-tip svg-tip-one-line" style="pointer-events: none; display: none;"></div>
+{{ end }}
