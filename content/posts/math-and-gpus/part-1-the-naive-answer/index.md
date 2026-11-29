@@ -1,6 +1,6 @@
 +++
 date = '2026-08-08T12:00:00+11:00'
-title = 'LoRAs, Multiplication Distributivity and GPUs, Part 1'
+title = 'LoRAs, torch operations and GPU roofline, Part 1'
 +++
 
 I did some work on LoRAs earlier in the year, and while deploying the models, a GPU optimisation question came to mind. 
@@ -108,6 +108,6 @@ As expected. The second form does a whole extra matmul, and it takes about twice
 
 ## Past our assumptions
 
-Assuming m=n=k and that m is large covers one case, but it's not the only shape we see in the wild.
+Assuming every operation is a kernel, m=n=k and that m is large is a pretty big bag of assumptions.
 
-We'll explore these cases next.
+In parts two and three, we'll dig into these more..

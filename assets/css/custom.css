@@ -7,6 +7,12 @@
     margin-right: 8px;
 }
 
+/* A post image with "#half" at the end of its URL, as in ![alt](plot.png#half), is half the width of the text column. */
+.markdown-body img[src$="#half"] {
+    width: 50%;
+    min-width: min(100%, 360px);
+}
+
 /* Writings list: posts of a series as one row of tiles. The row scrolls sideways when the tiles do not fit. */
 .series-label {
     margin-top: 12px;
@@ -55,4 +61,11 @@
 
 .series-tile:hover .series-tile-title {
     text-decoration: underline;
+}
+
+/* An HTML file embedded in a post with the `embed` shortcode. The shortcode sets the height. */
+.markdown-body iframe.post-embed {
+    display: block;
+    width: 100%;
+    border: 0;
 }

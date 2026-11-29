@@ -1,0 +1,13 @@
+{{- /* Embeds an HTML file from assets/embeds/ in an iframe that grows to the height of its content: {{< embed src="demo.html" title="What it shows" height="900" >}}. The height in px applies until the file has loaded. */ -}}
+{{- $src := .Get "src" -}}
+{{- $title := .Get "title" -}}
+{{- $height := .Get "height" -}}
+{{- if not (and $src $title $height) -}}
+  {{- errorf "embed: src, title and height are all required; got src=%q title=%q height=%q at %s" $src $title $height .Position -}}
+{{- end -}}
+{{- $file := resources.Get (printf "embeds/%s" $src) -}}
+{{- if not $file -}}
+  {{- errorf "embed: no file assets/embeds/%s (used at %s)" $src .Position -}}
+{{- end -}}
+<iframe class="post-embed" src="{{ $file.RelPermalink }}" title="{{ $title }}" style="height: {{ $height }}px;" scrolling="no"
+        onload="const frame = this, body = frame.contentDocument.body; new ResizeObserver(() => { frame.style.height = body.scrollHeight + 'px'; }).observe(body);"></iframe>

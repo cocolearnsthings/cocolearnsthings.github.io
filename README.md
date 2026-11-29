@@ -8,7 +8,8 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 .
 |-- archetypes/       # Templates used when scaffolding new content (`hugo new content ...`)
 |-- assets/
-|   |-- css/custom.css     # Site styles (series tiles, Coco image)
+|   |-- css/custom.css     # Site styles (series tiles, Coco image, `#half` post images, embedded HTML files)
+|   |-- embeds/            # Standalone HTML files that posts show with the `embed` shortcode. Hugo rejects HTML files in content/.
 |   |-- images/            # Source images (full-size avatar)
 |-- content/
 |   |-- _index.md     # Home page: title and README box text
@@ -26,6 +27,8 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |   |   |-- overview.html      # Home: README box and post calendar graph, no post list
 |   |   |-- posts.html         # Writings list: a series folder is one entry with its posts nested below it
 |   |   |-- user-profile.html  # Profile sidebar (bio, GitHub link) and main column
+|   |-- _shortcodes/
+|   |   |-- embed.html         # `{{< embed src="demo.html" title="..." height="900" >}}`: an HTML file from assets/embeds/ in an iframe
 |-- libs/             # Code, environments and results behind the posts. One uv project per post or series. Hugo does not build it.
 |   |-- README.md          # Index of projects and how to add one
 |   |-- math-and-gpus/     # GEMM benchmarks for the Math and GPUs series (H100, Linux x86_64)
@@ -75,6 +78,9 @@ compare each override with the theme file of the same name in
    Without it, relative links in the intro go to the wrong page on the Writings page.
 4. Add each part as a folder with an `index.md`, for example `part-1-the-naive-answer/index.md`.
    Writings shows the part titles as links under the main article, oldest first. It does not show their text.
+5. A companion page of a part (for example `part-2-variants/index.md`, the code behind Part 2) is also a folder with an `index.md`.
+   Put `[build]` with `list = 'never'` in its front matter. Hugo then builds the page, but Writings does not show it as a part.
+   Link to it from the part that it belongs to.
 
 ## Writing a new post
 
