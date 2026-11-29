@@ -1,0 +1,12 @@
+{
+  "base_commit": "1c1b8d9be0eab55cca0a3294758b0b234f9dbbfc",
+  "gpu_uuid": "GPU-c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+  "source_snapshot_sha256": {
+    "experiments/triton_panels.py": "c38d4fbe6ce93558d818527bd6ef0b8494f19a3833207f9ff475b069dc5f8d72",
+    "lib/triton_fused/src/lib/triton_fused/__init__.py": "79a5c6cc55afba949ec0511a954d127788f80487d507c1a7d7a3cbb6c27ef2c9",
+    "lib/torch_ops/src/lib/torch_ops/__init__.py": "6985c64985f5fd5fb29af75947327a7bc644baae8adf852d33900b9184a9359b",
+    "lib/core/src/lib/_variant/__init__.py": "e20adbdce84c61307e7c47b952c81d0c1163b14e90a27a9fd8d494a214e7ca96",
+    "benchmark/src/benchmark/timing.py": "594c59e278e5fecab3bd070c9bed7218da63066fe880a9f630500277c51b9d6c",
+    "benchmark/src/benchmark/sweeps.py": "e56ba135b7a6e84b4237382ba2b49baddeacb0cdcc13ddc94d62de7b2577e992"
+  }
+}

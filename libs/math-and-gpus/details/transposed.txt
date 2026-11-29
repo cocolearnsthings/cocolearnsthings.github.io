@@ -1,0 +1,174 @@
+GPU NVIDIA H100 80GB HBM3, torch 2.13.0+cu130, triton 3.7.1
+== correctness against a.float() @ (b.float() + c.float())
+m=  100 k= 2048 n= 1000 sum        (128, 128, 64, 3, 8)     max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 sum        (128, 256, 64, 3, 8)     max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 sum        (256, 128, 64, 3, 8)     max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 sum        (128, 128, 64, 4, 4)     max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 sum        (64, 128, 64, 4, 4)      max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 transposed (128, 128, 64, 3, 8)     max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 transposed (128, 256, 64, 3, 8)     max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 transposed (256, 128, 64, 3, 8)     max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 transposed (128, 128, 64, 4, 4)     max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 transposed (64, 128, 64, 4, 4)      max rel err 3.32e-03
+m= 1024 k= 1024 n= 2048 sum        (128, 128, 64, 3, 8)     max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 sum        (128, 256, 64, 3, 8)     max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 sum        (256, 128, 64, 3, 8)     max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 sum        (128, 128, 64, 4, 4)     max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 sum        (64, 128, 64, 4, 4)      max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 transposed (128, 128, 64, 3, 8)     max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 transposed (128, 256, 64, 3, 8)     max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 transposed (256, 128, 64, 3, 8)     max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 transposed (128, 128, 64, 4, 4)     max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 transposed (64, 128, 64, 4, 4)      max rel err 3.22e-03
+m= 4096 k= 4096 n= 4096 sum        (128, 128, 64, 3, 8)     max rel err 3.07e-03
+m= 4096 k= 4096 n= 4096 sum        (128, 256, 64, 3, 8)     max rel err 3.07e-03
+m= 4096 k= 4096 n= 4096 sum        (256, 128, 64, 3, 8)     max rel err 3.07e-03
+m= 4096 k= 4096 n= 4096 sum        (128, 128, 64, 4, 4)     max rel err 3.07e-03
+m= 4096 k= 4096 n= 4096 sum        (64, 128, 64, 4, 4)      max rel err 3.07e-03
+m= 4096 k= 4096 n= 4096 transposed (128, 128, 64, 3, 8)     max rel err 3.07e-03
+m= 4096 k= 4096 n= 4096 transposed (128, 256, 64, 3, 8)     max rel err 3.07e-03
+m= 4096 k= 4096 n= 4096 transposed (256, 128, 64, 3, 8)     max rel err 3.07e-03
+m= 4096 k= 4096 n= 4096 transposed (128, 128, 64, 4, 4)     max rel err 3.07e-03
+m= 4096 k= 4096 n= 4096 transposed (64, 128, 64, 4, 4)      max rel err 3.07e-03
+check passed
+N=4096 round0 plain      (128, 256, 64, 3, 8)     median     183.3 us  min     182.4  max     186.3  (30 samples)
+N=4096 round0 transposed (128, 128, 64, 3, 8)     median     783.3 us  min     777.0  max     791.3  (30 samples)
+N=4096 round0 sum        (64, 128, 64, 4, 4)      median     678.8 us  min     678.3  max     680.0  (30 samples)
+N=4096 round0 sum        (128, 128, 64, 3, 8)     median     514.6 us  min     513.8  max     516.0  (30 samples)
+N=4096 round0 transposed (128, 256, 64, 3, 8)     median    1764.7 us  min    1749.0  max    1796.9  (30 samples)
+N=4096 round0 plain      (256, 128, 64, 3, 8)     median     201.3 us  min     200.5  max     202.8  (30 samples)
+N=4096 round0 plain      (128, 128, 64, 4, 4)     median     211.9 us  min     208.7  max     214.4  (30 samples)
+N=4096 round0 sum        (256, 128, 64, 3, 8)     median     339.6 us  min     337.9  max     349.9  (30 samples)
+N=4096 round0 sum        (128, 128, 64, 4, 4)     median     485.9 us  min     484.3  max     487.5  (30 samples)
+N=4096 round0 plain      (64, 128, 64, 4, 4)      median     296.1 us  min     270.7  max     316.3  (30 samples)
+N=4096 round0 plain      (128, 128, 64, 3, 8)     median     232.7 us  min     219.2  max     237.9  (30 samples)
+N=4096 round0 transposed (64, 128, 64, 4, 4)      median    2943.3 us  min    2910.3  max    2973.8  (30 samples)
+N=4096 round0 transposed (256, 128, 64, 3, 8)     median     547.9 us  min     536.4  max     565.7  (30 samples)
+N=4096 round0 sum        (128, 256, 64, 3, 8)     median     409.4 us  min     406.6  max     428.2  (30 samples)
+N=4096 round0 transposed (128, 128, 64, 4, 4)     median    4968.8 us  min    4940.6  max    4996.6  (30 samples)
+N=4096 round1 plain      (128, 128, 64, 4, 4)     median     211.6 us  min     209.7  max     213.7  (30 samples)
+N=4096 round1 transposed (64, 128, 64, 4, 4)      median    2945.0 us  min    2923.6  max    2972.7  (30 samples)
+N=4096 round1 transposed (128, 128, 64, 3, 8)     median     787.1 us  min     781.3  max     796.1  (30 samples)
+N=4096 round1 sum        (128, 256, 64, 3, 8)     median     404.0 us  min     402.7  max     419.7  (30 samples)
+N=4096 round1 sum        (128, 128, 64, 3, 8)     median     514.7 us  min     512.8  max     516.1  (30 samples)
+N=4096 round1 plain      (128, 128, 64, 3, 8)     median     232.9 us  min     222.3  max     238.9  (30 samples)
+N=4096 round1 sum        (256, 128, 64, 3, 8)     median     333.3 us  min     331.8  max     334.4  (30 samples)
+N=4096 round1 transposed (128, 256, 64, 3, 8)     median    1771.0 us  min    1752.4  max    1796.2  (30 samples)
+N=4096 round1 transposed (256, 128, 64, 3, 8)     median     547.3 us  min     539.3  max     554.2  (30 samples)
+N=4096 round1 sum        (64, 128, 64, 4, 4)      median     680.5 us  min     680.0  max     681.2  (30 samples)
+N=4096 round1 plain      (128, 256, 64, 3, 8)     median     185.7 us  min     184.7  max     187.3  (30 samples)
+N=4096 round1 transposed (128, 128, 64, 4, 4)     median    4972.1 us  min    4950.4  max    4993.1  (30 samples)
+N=4096 round1 plain      (64, 128, 64, 4, 4)      median     293.8 us  min     259.3  max     314.7  (30 samples)
+N=4096 round1 plain      (256, 128, 64, 3, 8)     median     203.2 us  min     201.8  max     203.8  (30 samples)
+N=4096 round1 sum        (128, 128, 64, 4, 4)     median     485.8 us  min     481.2  max     489.2  (30 samples)
+N=4096 round2 plain      (128, 256, 64, 3, 8)     median     186.0 us  min     184.8  max     187.2  (30 samples)
+N=4096 round2 transposed (128, 128, 64, 4, 4)     median    4971.3 us  min    4947.5  max    5022.1  (30 samples)
+N=4096 round2 transposed (256, 128, 64, 3, 8)     median     543.8 us  min     531.8  max     549.7  (30 samples)
+N=4096 round2 plain      (128, 128, 64, 3, 8)     median     231.8 us  min     220.3  max     237.7  (30 samples)
+N=4096 round2 plain      (256, 128, 64, 3, 8)     median     204.0 us  min     201.4  max     205.1  (30 samples)
+N=4096 round2 plain      (64, 128, 64, 4, 4)      median     289.4 us  min     265.3  max     313.9  (30 samples)
+N=4096 round2 transposed (128, 256, 64, 3, 8)     median    1772.2 us  min    1763.8  max    1810.0  (30 samples)
+N=4096 round2 sum        (256, 128, 64, 3, 8)     median     336.2 us  min     334.9  max     337.9  (30 samples)
+N=4096 round2 sum        (128, 128, 64, 4, 4)     median     481.7 us  min     480.6  max     482.8  (30 samples)
+N=4096 round2 plain      (128, 128, 64, 4, 4)     median     212.0 us  min     209.3  max     215.3  (30 samples)
+N=4096 round2 transposed (128, 128, 64, 3, 8)     median     790.1 us  min     778.9  max     799.9  (30 samples)
+N=4096 round2 sum        (64, 128, 64, 4, 4)      median     681.5 us  min     680.6  max     685.3  (30 samples)
+N=4096 round2 transposed (64, 128, 64, 4, 4)      median    2946.7 us  min    2918.5  max    2977.9  (30 samples)
+N=4096 round2 sum        (128, 256, 64, 3, 8)     median     408.1 us  min     406.0  max     422.4  (30 samples)
+N=4096 round2 sum        (128, 128, 64, 3, 8)     median     516.0 us  min     513.7  max     519.7  (30 samples)
+
+== N=4096: median over 3 shuffled rounds, us [min..max] (shared memory bytes)
+(128, 128, 64, 3, 8)     plain     232.7 [    231.8..    232.9] ( 98304)  sum     514.7 [    514.6..    516.0] (131072)  transposed     787.1 [    783.3..    790.1] ( 65536)
+(128, 256, 64, 3, 8)     plain     185.7 [    183.3..    186.0] (147456)  sum     408.1 [    404.0..    409.4] (212992)  transposed    1771.0 [   1764.7..   1772.2] ( 81920)
+(256, 128, 64, 3, 8)     plain     203.2 [    201.3..    204.0] (147456)  sum     336.2 [    333.3..    339.6] (180224)  transposed     547.3 [    543.8..    547.9] (114688)
+(128, 128, 64, 4, 4)     plain     211.9 [    211.6..    212.0] (131072)  sum     485.8 [    481.7..    485.9] (180224)  transposed    4971.3 [   4968.8..   4972.1] ( 81920)
+(64, 128, 64, 4, 4)      plain     293.8 [    289.4..    296.1] ( 98304)  sum     680.5 [    678.8..    681.5] (147456)  transposed    2945.0 [   2943.3..   2946.7] ( 49152)
+N=8192 round0 plain      (128, 256, 64, 3, 8)     median    1417.7 us  min    1415.4  max    1420.3  (30 samples)
+N=8192 round0 transposed (128, 128, 64, 3, 8)     median    6061.1 us  min    6023.8  max    6133.2  (30 samples)
+N=8192 round0 sum        (64, 128, 64, 4, 4)      median    5172.0 us  min    5169.8  max    5174.8  (30 samples)
+N=8192 round0 sum        (128, 128, 64, 3, 8)     median    3996.6 us  min    3993.0  max    4002.6  (30 samples)
+N=8192 round0 transposed (128, 256, 64, 3, 8)     median   13814.7 us  min   13658.1  max   13992.4  (30 samples)
+N=8192 round0 plain      (256, 128, 64, 3, 8)     median    1551.7 us  min    1548.6  max    1554.2  (30 samples)
+N=8192 round0 plain      (128, 128, 64, 4, 4)     median    1588.4 us  min    1574.0  max    2085.6  (30 samples)
+N=8192 round0 sum        (256, 128, 64, 3, 8)     median    2579.4 us  min    2553.3  max    2715.9  (30 samples)
+N=8192 round0 sum        (128, 128, 64, 4, 4)     median    3725.3 us  min    3720.4  max    3744.7  (30 samples)
+N=8192 round0 plain      (64, 128, 64, 4, 4)      median    2672.6 us  min    2638.0  max    2735.7  (30 samples)
+N=8192 round0 plain      (128, 128, 64, 3, 8)     median    1905.4 us  min    1876.6  max    1926.0  (30 samples)
+N=8192 round0 transposed (64, 128, 64, 4, 4)      median   25225.4 us  min   25120.1  max   25399.6  (30 samples)
+N=8192 round0 transposed (256, 128, 64, 3, 8)     median    4195.6 us  min    4167.3  max    4224.6  (30 samples)
+N=8192 round0 sum        (128, 256, 64, 3, 8)     median    3050.4 us  min    3044.2  max    3068.2  (30 samples)
+N=8192 round0 transposed (128, 128, 64, 4, 4)     median   39811.4 us  min   39574.6  max   40036.7  (30 samples)
+N=8192 round1 plain      (128, 128, 64, 4, 4)     median    1585.1 us  min    1569.9  max    1601.2  (30 samples)
+N=8192 round1 transposed (64, 128, 64, 4, 4)      median   25203.6 us  min   25128.9  max   25359.8  (30 samples)
+N=8192 round1 transposed (128, 128, 64, 3, 8)     median    6059.9 us  min    6026.3  max    6088.1  (30 samples)
+N=8192 round1 sum        (128, 256, 64, 3, 8)     median    3054.5 us  min    3042.0  max    3071.9  (30 samples)
+N=8192 round1 sum        (128, 128, 64, 3, 8)     median    3996.3 us  min    3990.9  max    4003.9  (30 samples)
+N=8192 round1 plain      (128, 128, 64, 3, 8)     median    1908.9 us  min    1889.1  max    1935.8  (30 samples)
+N=8192 round1 sum        (256, 128, 64, 3, 8)     median    2594.8 us  min    2560.3  max    2647.4  (30 samples)
+N=8192 round1 transposed (128, 256, 64, 3, 8)     median   13866.7 us  min   13702.0  max   14140.9  (30 samples)
+N=8192 round1 transposed (256, 128, 64, 3, 8)     median    4187.7 us  min    4160.4  max    4282.0  (30 samples)
+N=8192 round1 sum        (64, 128, 64, 4, 4)      median    5171.5 us  min    5169.4  max    5174.2  (30 samples)
+N=8192 round1 plain      (128, 256, 64, 3, 8)     median    1424.0 us  min    1418.9  max    1428.8  (30 samples)
+N=8192 round1 transposed (128, 128, 64, 4, 4)     median   39805.4 us  min   39514.7  max   40414.4  (30 samples)
+N=8192 round1 plain      (64, 128, 64, 4, 4)      median    2677.4 us  min    2644.7  max    2718.8  (30 samples)
+N=8192 round1 plain      (256, 128, 64, 3, 8)     median    1565.5 us  min    1557.4  max    1571.8  (30 samples)
+N=8192 round1 sum        (128, 128, 64, 4, 4)     median    3731.8 us  min    3713.3  max    3811.4  (30 samples)
+N=8192 round2 plain      (128, 256, 64, 3, 8)     median    1424.2 us  min    1421.3  max    1426.8  (30 samples)
+N=8192 round2 transposed (128, 128, 64, 4, 4)     median   39751.6 us  min   39515.6  max   40111.7  (30 samples)
+N=8192 round2 transposed (256, 128, 64, 3, 8)     median    4185.2 us  min    4144.2  max    4250.7  (30 samples)
+N=8192 round2 plain      (128, 128, 64, 3, 8)     median    1907.2 us  min    1874.8  max    1927.6  (30 samples)
+N=8192 round2 plain      (256, 128, 64, 3, 8)     median    1562.8 us  min    1558.3  max    1571.3  (30 samples)
+N=8192 round2 plain      (64, 128, 64, 4, 4)      median    2696.8 us  min    2642.5  max    2730.4  (30 samples)
+N=8192 round2 transposed (128, 256, 64, 3, 8)     median   13883.9 us  min   13733.8  max   14097.9  (30 samples)
+N=8192 round2 sum        (256, 128, 64, 3, 8)     median    2545.8 us  min    2522.5  max    2557.7  (30 samples)
+N=8192 round2 sum        (128, 128, 64, 4, 4)     median    3727.2 us  min    3705.4  max    3772.2  (30 samples)
+N=8192 round2 plain      (128, 128, 64, 4, 4)     median    1585.8 us  min    1574.4  max    1607.1  (30 samples)
+N=8192 round2 transposed (128, 128, 64, 3, 8)     median    6084.5 us  min    6047.0  max    6135.8  (30 samples)
+N=8192 round2 sum        (64, 128, 64, 4, 4)      median    5171.4 us  min    5169.6  max    5173.2  (30 samples)
+N=8192 round2 transposed (64, 128, 64, 4, 4)      median   25203.1 us  min   25107.4  max   25372.4  (30 samples)
+N=8192 round2 sum        (128, 256, 64, 3, 8)     median    3059.0 us  min    3043.5  max    3073.2  (30 samples)
+N=8192 round2 sum        (128, 128, 64, 3, 8)     median    3997.8 us  min    3993.1  max    4002.7  (30 samples)
+
+== N=8192: median over 3 shuffled rounds, us [min..max] (shared memory bytes)
+(128, 128, 64, 3, 8)     plain    1907.2 [   1905.4..   1908.9] ( 98304)  sum    3996.6 [   3996.3..   3997.8] (131072)  transposed    6061.1 [   6059.9..   6084.5] ( 65536)
+(128, 256, 64, 3, 8)     plain    1424.0 [   1417.7..   1424.2] (147456)  sum    3054.5 [   3050.4..   3059.0] (212992)  transposed   13866.7 [  13814.7..  13883.9] ( 81920)
+(256, 128, 64, 3, 8)     plain    1562.8 [   1551.7..   1565.5] (147456)  sum    2579.4 [   2545.8..   2594.8] (180224)  transposed    4187.7 [   4185.2..   4195.6] (114688)
+(128, 128, 64, 4, 4)     plain    1585.8 [   1585.1..   1588.4] (131072)  sum    3727.2 [   3725.3..   3731.8] (180224)  transposed   39805.4 [  39751.6..  39811.4] ( 81920)
+(64, 128, 64, 4, 4)      plain    2677.4 [   2672.6..   2696.8] ( 98304)  sum    5171.5 [   5171.4..   5172.0] (147456)  transposed   25203.6 [  25203.1..  25225.4] ( 49152)
+
+== summary: best config of each kernel, median [min..max] us over rounds
+N= 4096 plain          185.7 [    183.3..    186.0] us  (128, 256, 64, 3, 8)
+N= 4096 sum            336.2 [    333.3..    339.6] us  (256, 128, 64, 3, 8)
+N= 4096 transposed     547.3 [    543.8..    547.9] us  (256, 128, 64, 3, 8)
+N= 4096 transposed/sum 1.628  transposed/plain 2.948  sum/plain 1.811
+N= 8192 plain         1424.0 [   1417.7..   1424.2] us  (128, 256, 64, 3, 8)
+N= 8192 sum           2579.4 [   2545.8..   2594.8] us  (256, 128, 64, 3, 8)
+N= 8192 transposed    4187.7 [   4185.2..   4195.6] us  (256, 128, 64, 3, 8)
+N= 8192 transposed/sum 1.624  transposed/plain 2.941  sum/plain 1.811
+
+== IR at the best config of each kernel for N=4096
+plain (128, 256, 64, 3, 8): shared = 147456 bytes, ttng.warp_group_dot = 1, ttg.local_alloc with a register tensor argument = 0, ttg.local_alloc total = 2, warp_group_dot_wait pendings = ['1', '0'], ttg.async_copy_global_to_local = 6, tt.trans/ttg.memdesc_trans = 0
+    %acc_87 = ttng.warp_group_dot %a_85, %b_86, %acc_70 {inputPrecision = 0 : i32, isAsync = true} : !ttg.memdesc<128x64xbf16, #shared, #smem, mutable> * !ttg.memdesc<64x256xbf16, #shared, #smem, mutable> -> tensor<128x256xf32, #mma> loc(#loc99)
+    %acc_88:3 = ttng.warp_group_dot_wait %acc_87, %a_85, %b_86 {pendings = 1 : i32} : tensor<128x256xf32, #mma>, !ttg.memdesc<128x64xbf16, #shared, #smem, mutable>, !ttg.memdesc<64x256xbf16, #shared, #smem, mutable> loc(#loc99)
+    %acc_59 = ttng.warp_group_dot_wait %acc_58#0 {pendings = 0 : i32} : tensor<128x256xf32, #mma> loc(#loc111)
+sum (256, 128, 64, 3, 8): shared = 180224 bytes, ttng.warp_group_dot = 1, ttg.local_alloc with a register tensor argument = 1, ttg.local_alloc total = 4, warp_group_dot_wait pendings = ['0'], ttg.async_copy_global_to_local = 9, tt.trans/ttg.memdesc_trans = 0
+    %b_102 = ttg.local_load %b_101 token %a_99 : !ttg.memdesc<64x128xbf16, #shared1, #smem, mutable> -> tensor<64x128xbf16, #blocked1> loc(#loc101)
+    %c_104 = ttg.local_load %c_103 token %a_99 : !ttg.memdesc<64x128xbf16, #shared1, #smem, mutable> -> tensor<64x128xbf16, #blocked1> loc(#loc102)
+    %acc_106 = ttg.local_alloc %acc_105 : (tensor<64x128xbf16, #blocked1>) -> !ttg.memdesc<64x128xbf16, #shared, #smem> loc(#loc106)
+    %acc_107 = ttng.warp_group_dot %a_100, %acc_106, %acc_77 {inputPrecision = 0 : i32, isAsync = true} : !ttg.memdesc<256x64xbf16, #shared, #smem, mutable> * !ttg.memdesc<64x128xbf16, #shared, #smem> -> tensor<256x128xf32, #mma> loc(#loc107)
+    %acc_108:3 = ttng.warp_group_dot_wait %acc_107, %a_100, %acc_106 {pendings = 0 : i32} : tensor<256x128xf32, #mma>, !ttg.memdesc<256x64xbf16, #shared, #smem, mutable>, !ttg.memdesc<64x128xbf16, #shared, #smem> loc(#loc107)
+transposed (256, 128, 64, 3, 8): shared = 114688 bytes, ttng.warp_group_dot = 2, ttg.local_alloc with a register tensor argument = 2, ttg.local_alloc total = 3, warp_group_dot_wait pendings = ['1', '1', '0'], ttg.async_copy_global_to_local = 3, tt.trans/ttg.memdesc_trans = 4
+    %acc_t_87 = ttg.memdesc_trans %a_86 {order = array<i32: 1, 0>} : !ttg.memdesc<256x64xbf16, #shared, #smem, mutable> -> !ttg.memdesc<64x256xbf16, #shared1, #smem, mutable> loc(#loc109)
+    %acc_t_89 = tt.trans %acc_t_88 {order = array<i32: 1, 0>} : tensor<64x128xbf16, #blocked1> -> tensor<128x64xbf16, #blocked2> loc(#loc111)
+    %acc_t_91 = tt.trans %acc_t_90 {order = array<i32: 0, 2, 1>} : tensor<128x2x32xbf16, #blocked3> -> tensor<128x32x2xbf16, #blocked4> loc(#loc111)
+    %acc_t_94 = ttg.local_alloc %acc_t_93 : (tensor<128x32xbf16, #linear>) -> !ttg.memdesc<128x32xbf16, #shared2, #smem> loc(#loc111)
+    %acc_t_95 = ttg.local_alloc %acc_t_92 : (tensor<128x32xbf16, #linear>) -> !ttg.memdesc<128x32xbf16, #shared2, #smem> loc(#loc111)
+    %acc_t_96 = ttg.local_load %acc_t_95 : !ttg.memdesc<128x32xbf16, #shared2, #smem> -> tensor<128x32xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>> loc(#loc111)
+    %acc_t_97 = ttg.local_load %acc_t_94 : !ttg.memdesc<128x32xbf16, #shared2, #smem> -> tensor<128x32xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>> loc(#loc111)
+    %acc_t_100 = ttng.warp_group_dot %acc_t_96, %acc_t_98, %acc_t_68 {inputPrecision = 0 : i32, isAsync = true} : tensor<128x32xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>> * !ttg.memdesc<32x256xbf16, #shared1, #smem, 64x256> -> tensor<128x256xf32, #
+    %acc_t_101:2 = ttng.warp_group_dot_wait %acc_t_100, %acc_t_98 {pendings = 1 : i32} : tensor<128x256xf32, #mma>, !ttg.memdesc<32x256xbf16, #shared1, #smem, 64x256> loc(#loc112)
+    %acc_t_102 = ttng.warp_group_dot %acc_t_97, %acc_t_99, %acc_t_101#0 {inputPrecision = 0 : i32, isAsync = true} : tensor<128x32xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>> * !ttg.memdesc<32x256xbf16, #shared1, #smem, 64x256> -> tensor<128x256xf32
+    %acc_t_103:2 = ttng.warp_group_dot_wait %acc_t_102, %acc_t_99 {pendings = 1 : i32} : tensor<128x256xf32, #mma>, !ttg.memdesc<32x256xbf16, #shared1, #smem, 64x256> loc(#loc112)
+    %acc_t_57 = ttng.warp_group_dot_wait %acc_t_56#0 {pendings = 0 : i32} : tensor<128x256xf32, #mma> loc(#loc124)
+    %1 = tt.trans %acc_t_57 {order = array<i32: 1, 0>} : tensor<128x256xf32, #mma> -> tensor<256x128xf32, #linear1> loc(#loc48)
+    wrote /home/coder/work/qhpork-prototypes/optimisations/202610_GEMM_benchmarking/review/transposed/transposed.ttgir

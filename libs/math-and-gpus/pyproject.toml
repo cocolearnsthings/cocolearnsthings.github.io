@@ -1,0 +1,36 @@
+[project]
+name = "gemm-experiments"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "gemm-benchmark",
+    "gemm-torch-ops",
+    "gemm-compiled",
+    "gemm-triton-fused",
+    "gemm-cutlass-kernels",
+    "gemm-cuda-fused",
+]
+
+[tool.uv]
+package = false
+python-preference = "only-managed"
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.workspace]
+members = ["benchmark", "lib/*"]
+
+[tool.uv.sources]
+gemm-benchmark = { workspace = true }
+gemm-core = { workspace = true }
+gemm-torch-ops = { workspace = true }
+gemm-compiled = { workspace = true }
+gemm-triton-fused = { workspace = true }
+gemm-cutlass-kernels = { workspace = true }
+gemm-cuda-fused = { workspace = true }
+gemm-cuda-toolchain = { workspace = true }
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

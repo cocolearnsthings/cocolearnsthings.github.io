@@ -1,0 +1,14 @@
+test_cpu_input_fails_before_build (__main__.InputTests.test_cpu_input_fails_before_build) ... ok
+test_empty_input_fails_before_build (__main__.InputTests.test_empty_input_fails_before_build) ... ok
+test_unknown_config_fails_before_build (__main__.InputTests.test_unknown_config_fails_before_build) ... ok
+test_all_configs_and_partial_tiles (__main__.KernelTests.test_all_configs_and_partial_tiles) ... ok
+test_cancellation_and_repeated_buffer_reuse (__main__.KernelTests.test_cancellation_and_repeated_buffer_reuse) ... ok
+test_current_stream (__main__.KernelTests.test_current_stream) ... ok
+test_native_entry_validates_inputs (__main__.KernelTests.test_native_entry_validates_inputs) ... ok
+test_prepare_selects_a_real_config_and_preserves_inputs (__main__.KernelTests.test_prepare_selects_a_real_config_and_preserves_inputs) ... ok
+test_sum_rounds_before_multiplication (__main__.KernelTests.test_sum_rounds_before_multiplication) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 70.161s
+
+OK

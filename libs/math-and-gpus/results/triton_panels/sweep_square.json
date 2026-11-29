@@ -1,0 +1,3962 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "torch": "2.13.0+cu130",
+ "triton": "3.7.1",
+ "dtype": "torch.bfloat16",
+ "allow_tf32": false,
+ "float32_matmul_precision": "highest",
+ "time": "2026-11-28T19:51:02",
+ "start_unix": 1795924072.1708305,
+ "end_unix": 1795924262.0525477,
+ "timing": {
+  "gpu": "cuda_event_cold_inputs_v2",
+  "wall": "torch_timer_blocked_autorange",
+  "wall_min_run_time_s": 0.2,
+  "num_threads": 96,
+  "conditioning": "none"
+ },
+ "rounds": 5,
+ "tolerance": 0.02,
+ "roofs": {
+  "hbm_read_tbps": 3.157321354008005,
+  "hbm_write_tbps": 3.2808047408859897,
+  "hbm_copy_tbps": 3.0162642616141953,
+  "gemm_sustained_tflops": 679.5028091334796,
+  "gemm_burst_tflops": 708.0540596510735
+ },
+ "baseline": "eager_sum_graph",
+ "rows": [
+  {
+   "sweep": "square",
+   "m": 1024,
+   "k": 1024,
+   "n": 1024,
+   "variant": "eager_sum_graph",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     0,
+     2097152,
+     1048576
+    ],
+    [
+     2147483648,
+     2097152,
+     1048576
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.013887999579310417,
+    0.013055999763309956,
+    0.013311999849975109,
+    0.013055999763309956,
+    0.013279999606311321
+   ],
+   "wall_ms_rounds": [
+    0.008744967804523184,
+    0.00855697289807722,
+    0.00846902999910526,
+    0.008715998200932518,
+    0.00861693830229342
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.008742687798803672,
+      0.008744967804523184,
+      0.008748484903480859
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 2.8985523385932096e-06
+    },
+    {
+     "times_ms": [
+      0.008560027898056433,
+      0.00855697289807722,
+      0.008556552900699899
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 1.737498678267341e-06
+    },
+    {
+     "times_ms": [
+      0.00846902999910526,
+      0.008469043002696708,
+      0.008468421100405977
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 3.1095114536635465e-07
+    },
+    {
+     "times_ms": [
+      0.008711698098341002,
+      0.008718474296620114,
+      0.008715998200932518
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 3.388099139556267e-06
+    },
+    {
+     "times_ms": [
+      0.008616247301688418,
+      0.00861693830229342,
+      0.008617090299958363
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 4.2149913497235543e-07
+    }
+   ],
+   "round_start_unix": [
+    1795924109.9586506,
+    1795924112.2867017,
+    1795924116.4887178,
+    1795924119.436232,
+    1795924124.673954
+   ],
+   "round_end_unix": [
+    1795924110.4989831,
+    1795924112.819077,
+    1795924117.0171912,
+    1795924119.9746811,
+    1795924125.2087276
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.005128031189087779,
+   "err": 0.0031897241715341806,
+   "ms": 0.013279999606311321,
+   "wall_ms": 0.00861693830229342,
+   "kernels": [
+    "void at::native::vectorized_elementwise_kernel<8, at::native",
+    "nvjet_sm90_tst_128x64_64x8_1x2_h_bz_NNT"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 1024,
+   "k": 1024,
+   "n": 1024,
+   "variant": "eager_two_graph",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     2147483648,
+     2097152,
+     1048576
+    ],
+    [
+     2147483648,
+     2097152,
+     1048576
+    ],
+    [
+     0,
+     2097152,
+     1048576
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.02006400004029274,
+    0.018799999728798866,
+    0.018912000581622124,
+    0.019039999693632126,
+    0.019007999449968338
+   ],
+   "wall_ms_rounds": [
+    0.0149197781982366,
+    0.014770305552519857,
+    0.014497717400081456,
+    0.01464803350099828,
+    0.014503129699733107
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.01491925219888799,
+      0.01492030419758521
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 5.259993486101842e-07
+    },
+    {
+     "times_ms": [
+      0.014767902001040056,
+      0.014772709103999658
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 2.4035514798010043e-06
+    },
+    {
+     "times_ms": [
+      0.01449682840029709,
+      0.014498606399865822
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 8.889997843659279e-07
+    },
+    {
+     "times_ms": [
+      0.01464860250125639,
+      0.01464746450074017
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 5.690002581093984e-07
+    },
+    {
+     "times_ms": [
+      0.014496289601083845,
+      0.014509969798382372
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 6.840098649264371e-06
+    }
+   ],
+   "round_start_unix": [
+    1795924109.31201,
+    1795924112.8190784,
+    1795924117.6252494,
+    1795924120.5464523,
+    1795924123.4328887
+   ],
+   "round_end_unix": [
+    1795924109.9586496,
+    1795924113.460382,
+    1795924118.259123,
+    1795924121.1842673,
+    1795924124.0659122
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.008288406126666814,
+   "err": 0.004404111299663782,
+   "ms": 0.019007999449968338,
+   "wall_ms": 0.01464803350099828,
+   "kernels": [
+    "nvjet_sm90_tst_128x64_64x8_1x2_h_bz_NNT",
+    "nvjet_sm90_tst_128x64_64x8_1x2_h_bz_NNT",
+    "void at::native::vectorized_elementwise_kernel<8, at::native"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 1024,
+   "k": 1024,
+   "n": 1024,
+   "variant": "triton_sum_graph",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     2147483648,
+     3145728,
+     1048576
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.017696000635623932,
+    0.017664000391960144,
+    0.017343999817967415,
+    0.017664000391960144,
+    0.017664000391960144
+   ],
+   "wall_ms_rounds": [
+    0.013730730896349996,
+    0.013740409148158507,
+    0.013729868948576042,
+    0.013738902800832873,
+    0.013698267948348074
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.013730954396305606,
+      0.013730507396394387
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 2.2349995561010217e-07
+    },
+    {
+     "times_ms": [
+      0.013733523496193811,
+      0.0137472948001232
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 6.885651964693901e-06
+    },
+    {
+     "times_ms": [
+      0.013727498397929593,
+      0.013732239499222487
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 2.3705506464473635e-06
+    },
+    {
+     "times_ms": [
+      0.013729981600772588,
+      0.013747824000893161
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 8.92120006028658e-06
+    },
+    {
+     "times_ms": [
+      0.013696445897221564,
+      0.013700089999474585
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 1.8220511265096392e-06
+    }
+   ],
+   "round_start_unix": [
+    1795924108.7032301,
+    1795924114.0946002,
+    1795924117.017192,
+    1795924121.1842723,
+    1795924124.065914
+   ],
+   "round_end_unix": [
+    1795924109.3120084,
+    1795924114.7034867,
+    1795924117.625248,
+    1795924121.7929301,
+    1795924124.673953
+   ],
+   "triton_config": "BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+   "triton_configs_skipped": [
+    "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+    "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.003160374937579036,
+   "err": 0.0031897241715341806,
+   "ms": 0.017664000391960144,
+   "wall_ms": 0.013730730896349996,
+   "kernels": [
+    "_matmul_kernel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 1024,
+   "k": 1024,
+   "n": 1024,
+   "variant": "triton_two_graph",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     4294967296,
+     3145728,
+     1048576
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.01696000061929226,
+    0.01664000004529953,
+    0.016704000532627106,
+    0.016383999958634377,
+    0.016575999557971954
+   ],
+   "wall_ms_rounds": [
+    0.012693212850717827,
+    0.012552590999985114,
+    0.012558355598594062,
+    0.01256386715103872,
+    0.01256975699798204
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.012714680301724002,
+      0.012671745399711654
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 2.1467451006173505e-05
+    },
+    {
+     "times_ms": [
+      0.012543040799209848,
+      0.01256214120076038
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 9.55020077526603e-06
+    },
+    {
+     "times_ms": [
+      0.012552125001093373,
+      0.01256458619609475
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 6.230597500688764e-06
+    },
+    {
+     "times_ms": [
+      0.01256403120351024,
+      0.012563703098567202
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 1.6405247151958177e-07
+    },
+    {
+     "times_ms": [
+      0.012568646494764834,
+      0.012570867501199246
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 1.110503217206736e-06
+    }
+   ],
+   "round_start_unix": [
+    1795924111.1619701,
+    1795924114.7034883,
+    1795924115.917108,
+    1795924119.9746885,
+    1795924122.3255906
+   ],
+   "round_end_unix": [
+    1795924111.737921,
+    1795924115.2751894,
+    1795924116.488717,
+    1795924120.5464473,
+    1795924122.8978844
+   ],
+   "triton_config": "BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+   "triton_configs_skipped": [
+    "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+    "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.006320749875158072,
+   "err": 0.0022332086227834225,
+   "ms": 0.01664000004529953,
+   "wall_ms": 0.01256386715103872,
+   "kernels": [
+    "_matmul_kernel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 1024,
+   "k": 1024,
+   "n": 1024,
+   "variant": "triton_sum_panels",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     0,
+     2097152,
+     1048576
+    ],
+    [
+     2147483648,
+     2097152,
+     1048576
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.013887999579310417,
+    0.014271999709308147,
+    0.013439999893307686,
+    0.013439999893307686,
+    0.013279999606311321
+   ],
+   "wall_ms_rounds": [
+    0.008864506299141794,
+    0.009000396099872887,
+    0.008461099897976965,
+    0.008557664998807014,
+    0.008634251600597054
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.008864506299141794,
+      0.008867409301456063,
+      0.008853540103882552
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 6.934598786756627e-06
+    },
+    {
+     "times_ms": [
+      0.009002564201364294,
+      0.009000396099872887,
+      0.008772635401692241
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.00011496439983602564
+    },
+    {
+     "times_ms": [
+      0.008463620900874956,
+      0.008461099897976965,
+      0.008460913895396516
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 1.3535027392223755e-06
+    },
+    {
+     "times_ms": [
+      0.00856247809715569,
+      0.008555990998866036,
+      0.008557664998807014
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 3.2435491448271005e-06
+    },
+    {
+     "times_ms": [
+      0.008631966600660235,
+      0.008634251600597054,
+      0.008634312602225691
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 1.1730007827283036e-06
+    }
+   ],
+   "round_start_unix": [
+    1795924108.1497178,
+    1795924111.7379339,
+    1795924118.259136,
+    1795924121.7929313,
+    1795924122.8978858
+   ],
+   "round_end_unix": [
+    1795924108.7032287,
+    1795924112.2867005,
+    1795924118.7879286,
+    1795924122.32558,
+    1795924123.4328873
+   ],
+   "backend": "Triton add + cuBLAS GEMM",
+   "panel_axis": "n",
+   "panel_size": 1024,
+   "panel_count": 1,
+   "buffer_count": 1,
+   "scratch_bytes": 2097152,
+   "cudagraphs": true,
+   "input_copies": false,
+   "intermediate_dtype": "bfloat16",
+   "rounding": "BF16(B+C) before GEMM",
+   "cost_model": "Per-kernel traffic and FLOPs; the serial roofline sum does not model overlap or L2 reuse.",
+   "model_ms": 0.005128031189087779,
+   "err": 0.0031897241715341806,
+   "ms": 0.013439999893307686,
+   "wall_ms": 0.008634251600597054,
+   "kernels": [
+    "_add_panel",
+    "nvjet_sm90_tst_128x64_64x8_1x2_h_bz_NNT"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 1024,
+   "k": 1024,
+   "n": 1024,
+   "variant": "triton_two_panels",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     2147483648,
+     2097152,
+     1048576
+    ],
+    [
+     2147483648,
+     2097152,
+     1048576
+    ],
+    [
+     0,
+     2097152,
+     1048576
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.02006400004029274,
+    0.01894400082528591,
+    0.01894400082528591,
+    0.01897599920630455,
+    0.018880000337958336
+   ],
+   "wall_ms_rounds": [
+    0.015447243151720613,
+    0.014526421498158014,
+    0.014780737797264009,
+    0.014977468800498172,
+    0.014703871397068724
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.015443440101807936,
+      0.01545104620163329
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 3.803049912673147e-06
+    },
+    {
+     "times_ms": [
+      0.014520232897484676,
+      0.014532610098831354
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 6.1886006733388705e-06
+    },
+    {
+     "times_ms": [
+      0.014771577098872512,
+      0.014789898495655507
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 9.160698391497994e-06
+    },
+    {
+     "times_ms": [
+      0.014967301103752106,
+      0.01498763649724424
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 1.0167696746064977e-05
+    },
+    {
+     "times_ms": [
+      0.014694659697124733,
+      0.014713083097012712
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 9.211699943990304e-06
+    }
+   ],
+   "round_start_unix": [
+    1795924110.498984,
+    1795924113.4603834,
+    1795924115.2752123,
+    1795924118.7879615,
+    1795924125.2087286
+   ],
+   "round_end_unix": [
+    1795924111.1619687,
+    1795924114.094599,
+    1795924115.9171066,
+    1795924119.4362242,
+    1795924125.8481233
+   ],
+   "backend": "Triton add + cuBLAS GEMM",
+   "panel_axis": "n",
+   "panel_size": 1024,
+   "panel_count": 1,
+   "buffer_count": 1,
+   "scratch_bytes": 4194304,
+   "cudagraphs": true,
+   "input_copies": false,
+   "intermediate_dtype": "bfloat16",
+   "rounding": "BF16 per product before addition",
+   "cost_model": "Per-kernel traffic and FLOPs; the serial roofline sum does not model overlap or L2 reuse.",
+   "model_ms": 0.008288406126666814,
+   "err": 0.004404111299663782,
+   "ms": 0.01894400082528591,
+   "wall_ms": 0.014780737797264009,
+   "kernels": [
+    "nvjet_sm90_tst_128x64_64x8_1x2_h_bz_NNT",
+    "nvjet_sm90_tst_128x64_64x8_1x2_h_bz_NNT",
+    "_add_panel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 2048,
+   "k": 2048,
+   "n": 2048,
+   "variant": "eager_sum_graph",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     0,
+     8388608,
+     4194304
+    ],
+    [
+     17179869184,
+     8388608,
+     4194304
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.037567999213933945,
+    0.036768000572919846,
+    0.03699199855327606,
+    0.036896001547575,
+    0.03705599904060364
+   ],
+   "wall_ms_rounds": [
+    0.0351675615995191,
+    0.03438022990012541,
+    0.03439133610227145,
+    0.03507346160477027,
+    0.03492573960102163
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.0351675615995191
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.03438022990012541
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.03439133610227145
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.03507346160477027
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.03492573960102163
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924132.2053323,
+    1795924138.2708426,
+    1795924152.4476779,
+    1795924158.3970945,
+    1795924164.7899165
+   ],
+   "round_end_unix": [
+    1795924133.1324692,
+    1795924139.1846526,
+    1795924153.361773,
+    1795924159.3178966,
+    1795924165.7093372
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.033153624506667256,
+   "err": 0.0030202011112123728,
+   "ms": 0.03699199855327606,
+   "wall_ms": 0.03492573960102163,
+   "kernels": [
+    "void at::native::vectorized_elementwise_kernel<8, at::native",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 2048,
+   "k": 2048,
+   "n": 2048,
+   "variant": "eager_two_graph",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     17179869184,
+     8388608,
+     4194304
+    ],
+    [
+     17179869184,
+     8388608,
+     4194304
+    ],
+    [
+     0,
+     8388608,
+     4194304
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.060575999319553375,
+    0.05987200140953064,
+    0.059776000678539276,
+    0.06003199890255928,
+    0.06032000109553337
+   ],
+   "wall_ms_rounds": [
+    0.06449893669923767,
+    0.06336971439886839,
+    0.06357623569783755,
+    0.06399119909619913,
+    0.0635079820989631
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.06449893669923767
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.06336971439886839
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.06357623569783755
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.06399119909619913
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.0635079820989631
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924130.6996942,
+    1795924139.1846538,
+    1795924146.9973545,
+    1795924155.544394,
+    1795924160.9222984
+   ],
+   "round_end_unix": [
+    1795924132.2053306,
+    1795924140.6852362,
+    1795924148.492205,
+    1795924157.0430496,
+    1795924162.4229386
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.05843662400729955,
+   "err": 0.004053830169141293,
+   "ms": 0.06003199890255928,
+   "wall_ms": 0.06357623569783755,
+   "kernels": [
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "void at::native::vectorized_elementwise_kernel<8, at::native"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 2048,
+   "k": 2048,
+   "n": 2048,
+   "variant": "triton_sum_graph",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     17179869184,
+     12582912,
+     4194304
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.049584001302719116,
+    0.04950400069355965,
+    0.04971199855208397,
+    0.049536000937223434,
+    0.049247998744249344
+   ],
+   "wall_ms_rounds": [
+    0.04732546480372548,
+    0.04729413720197045,
+    0.047550000500632454,
+    0.04716567709692754,
+    0.048439853702438994
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.04732546480372548
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.04729413720197045
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.047550000500632454
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.04716567709692754
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.048439853702438994
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924137.0942605,
+    1795924140.6852374,
+    1795924145.8177214,
+    1795924153.3618038,
+    1795924165.7093391
+   ],
+   "round_end_unix": [
+    1795924138.270818,
+    1795924141.8636615,
+    1795924146.9973516,
+    1795924154.541235,
+    1795924166.8959374
+   ],
+   "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+   "triton_configs_skipped": [
+    "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+    "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.02528299950063229,
+   "err": 0.0030202011112123728,
+   "ms": 0.049536000937223434,
+   "wall_ms": 0.04732546480372548,
+   "kernels": [
+    "_matmul_kernel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 2048,
+   "k": 2048,
+   "n": 2048,
+   "variant": "triton_two_graph",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     34359738368,
+     12582912,
+     4194304
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.05347200110554695,
+    0.05345600098371506,
+    0.05347200110554695,
+    0.05363199859857559,
+    0.05369599908590317
+   ],
+   "wall_ms_rounds": [
+    0.05618767379783094,
+    0.05576633979799226,
+    0.0558525345986709,
+    0.05629507609992288,
+    0.057636855001328514
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.05618767379783094
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.05576633979799226
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.0558525345986709
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.05629507609992288
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.057636855001328514
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924135.7439604,
+    1795924143.4628053,
+    1795924148.4922082,
+    1795924157.0430512,
+    1795924163.4305701
+   ],
+   "round_end_unix": [
+    1795924137.0942588,
+    1795924144.8142905,
+    1795924149.8423815,
+    1795924158.3970923,
+    1795924164.7899146
+   ],
+   "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+   "triton_configs_skipped": [
+    "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+    "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.05056599900126458,
+   "err": 0.0020475389901548624,
+   "ms": 0.05347200110554695,
+   "wall_ms": 0.05618767379783094,
+   "kernels": [
+    "_matmul_kernel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 2048,
+   "k": 2048,
+   "n": 2048,
+   "variant": "triton_sum_panels",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     0,
+     4194304,
+     2097152
+    ],
+    [
+     8589934592,
+     6291456,
+     2097152
+    ],
+    [
+     0,
+     4194304,
+     2097152
+    ],
+    [
+     8589934592,
+     6291456,
+     2097152
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.041439998894929886,
+    0.04092799872159958,
+    0.04070400074124336,
+    0.040511999279260635,
+    0.040608000010252
+   ],
+   "wall_ms_rounds": [
+    0.03912536990246736,
+    0.039081748900935055,
+    0.03903961899923161,
+    0.03914233120158315,
+    0.039496197598055005
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.03912536990246736
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.039081748900935055
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.03903961899923161
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.03914233120158315
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.039496197598055005
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924133.1324708,
+    1795924144.8142977,
+    1795924151.4425657,
+    1795924154.5412369,
+    1795924162.4229405
+   ],
+   "round_end_unix": [
+    1795924134.144406,
+    1795924145.817701,
+    1795924152.4476705,
+    1795924155.544392,
+    1795924163.4305685
+   ],
+   "backend": "Triton add + cuBLAS GEMM",
+   "panel_axis": "n",
+   "panel_size": 1024,
+   "panel_count": 2,
+   "buffer_count": 2,
+   "scratch_bytes": 8388608,
+   "cudagraphs": true,
+   "input_copies": false,
+   "intermediate_dtype": "bfloat16",
+   "rounding": "BF16(B+C) before GEMM",
+   "cost_model": "Per-kernel traffic and FLOPs; the serial roofline sum does not model overlap or L2 reuse.",
+   "model_ms": 0.033153624506667256,
+   "err": 0.0030202011112123728,
+   "ms": 0.04070400074124336,
+   "wall_ms": 0.03912536990246736,
+   "kernels": [
+    "_add_panel",
+    "nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 2048,
+   "k": 2048,
+   "n": 2048,
+   "variant": "triton_two_panels",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     8589934592,
+     6291456,
+     2097152
+    ],
+    [
+     8589934592,
+     6291456,
+     2097152
+    ],
+    [
+     0,
+     4194304,
+     2097152
+    ],
+    [
+     8589934592,
+     6291456,
+     2097152
+    ],
+    [
+     8589934592,
+     6291456,
+     2097152
+    ],
+    [
+     0,
+     4194304,
+     2097152
+    ]
+   ],
+   "samples_per_round": 300,
+   "gpu_ms_rounds": [
+    0.06563200056552887,
+    0.06537599861621857,
+    0.06547199934720993,
+    0.06598400324583054,
+    0.06543999910354614
+   ],
+   "wall_ms_rounds": [
+    0.06824772570398636,
+    0.06780407389742321,
+    0.06746023659943602,
+    0.06816223989590071,
+    0.06809688860084862
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.06824772570398636
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.06780407389742321
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.06746023659943602
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.06816223989590071
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.06809688860084862
+     ],
+     "number_per_run": 10000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924134.1444075,
+    1795924141.8636634,
+    1795924149.8423846,
+    1795924159.317898,
+    1795924166.895939
+   ],
+   "round_end_unix": [
+    1795924135.743958,
+    1795924143.462801,
+    1795924151.442564,
+    1795924160.9222863,
+    1795924168.5006716
+   ],
+   "backend": "Triton add + cuBLAS GEMM",
+   "panel_axis": "n",
+   "panel_size": 1024,
+   "panel_count": 2,
+   "buffer_count": 2,
+   "scratch_bytes": 16777216,
+   "cudagraphs": true,
+   "input_copies": false,
+   "intermediate_dtype": "bfloat16",
+   "rounding": "BF16 per product before addition",
+   "cost_model": "Per-kernel traffic and FLOPs; the serial roofline sum does not model overlap or L2 reuse.",
+   "model_ms": 0.05843662400729955,
+   "err": 0.004053830169141293,
+   "ms": 0.06547199934720993,
+   "wall_ms": 0.06809688860084862,
+   "kernels": [
+    "nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT",
+    "nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT",
+    "nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT",
+    "_add_panel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 4096,
+   "k": 4096,
+   "n": 4096,
+   "variant": "eager_sum_graph",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     137438953472,
+     33554432,
+     16777216
+    ]
+   ],
+   "samples_per_round": 283,
+   "gpu_ms_rounds": [
+    0.2099519968032837,
+    0.21055999398231506,
+    0.20979200303554535,
+    0.2104319930076599,
+    0.21040000021457672
+   ],
+   "wall_ms_rounds": [
+    0.23358163598459214,
+    0.2253518640063703,
+    0.22549479798180982,
+    0.22608972899615765,
+    0.22712348098866642
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.23358163598459214
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.2253518640063703
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.22549479798180982
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.22608972899615765
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.22712348098866642
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924172.2449992,
+    1795924178.3472815,
+    1795924184.9454715,
+    1795924188.329472,
+    1795924193.9048276
+   ],
+   "round_end_unix": [
+    1795924172.9594154,
+    1795924179.049573,
+    1795924185.6474833,
+    1795924189.035054,
+    1795924194.611971
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.2337464960291982,
+   "err": 0.0030664249788969755,
+   "ms": 0.21040000021457672,
+   "wall_ms": 0.22608972899615765,
+   "kernels": [
+    "void at::native::vectorized_elementwise_kernel<8, at::native",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 4096,
+   "k": 4096,
+   "n": 4096,
+   "variant": "eager_two_graph",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     137438953472,
+     33554432,
+     16777216
+    ],
+    [
+     137438953472,
+     33554432,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ]
+   ],
+   "samples_per_round": 156,
+   "gpu_ms_rounds": [
+    0.3877920061349869,
+    0.3863840103149414,
+    0.39000000059604645,
+    0.39771200716495514,
+    0.38657599687576294
+   ],
+   "wall_ms_rounds": [
+    0.45101840602001175,
+    0.4536545409937389,
+    0.43963241000892594,
+    0.4389320240006782,
+    0.4311870430246927
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.45101840602001175
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.4536545409937389
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.43963241000892594
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.4389320240006782
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.4311870430246927
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924175.1052399,
+    1795924177.2721303,
+    1795924182.7772396,
+    1795924191.0432334,
+    1795924192.8218124
+   ],
+   "round_end_unix": [
+    1795924176.182267,
+    1795924178.3472795,
+    1795924183.855078,
+    1795924192.119686,
+    1795924193.9048262
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.4360104920342565,
+   "err": 0.004255992826074362,
+   "ms": 0.3877920061349869,
+   "wall_ms": 0.43963241000892594,
+   "kernels": [
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "void at::native::vectorized_elementwise_kernel<8, at::native"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 4096,
+   "k": 4096,
+   "n": 4096,
+   "variant": "triton_sum_graph",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     137438953472,
+     50331648,
+     16777216
+    ]
+   ],
+   "samples_per_round": 168,
+   "gpu_ms_rounds": [
+    0.3392319977283478,
+    0.34147199988365173,
+    0.3505439907312393,
+    0.3521440029144287,
+    0.3425759971141815
+   ],
+   "wall_ms_rounds": [
+    0.3537722549517639,
+    0.35629774699918926,
+    0.3532475929823704,
+    0.35865014599403366,
+    0.3610616649966687
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.3537722549517639
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.35629774699918926
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.3532475929823704
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.35865014599403366
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.3610616649966687
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924171.3269792,
+    1795924180.806172,
+    1795924185.647485,
+    1795924190.1272917,
+    1795924195.7033207
+   ],
+   "round_end_unix": [
+    1795924172.2449977,
+    1795924181.7237692,
+    1795924186.567516,
+    1795924191.043232,
+    1795924196.6191516
+   ],
+   "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+   "triton_configs_skipped": [
+    "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+    "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.20226399600505832,
+   "err": 0.0030664249788969755,
+   "ms": 0.3425759971141815,
+   "wall_ms": 0.35629774699918926,
+   "kernels": [
+    "_matmul_kernel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 4096,
+   "k": 4096,
+   "n": 4096,
+   "variant": "triton_two_graph",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     274877906944,
+     50331648,
+     16777216
+    ]
+   ],
+   "samples_per_round": 161,
+   "gpu_ms_rounds": [
+    0.3733440041542053,
+    0.37193599343299866,
+    0.3728640079498291,
+    0.37244799733161926,
+    0.3824639916419983
+   ],
+   "wall_ms_rounds": [
+    0.42832406400702894,
+    0.4183369859820232,
+    0.42189836996840313,
+    0.42584976099897176,
+    0.427757091994863
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.42832406400702894
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.4183369859820232
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.42189836996840313
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.42584976099897176
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.427757091994863
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924172.9594169,
+    1795924179.0495746,
+    1795924181.7237809,
+    1795924187.2761266,
+    1795924196.6191533
+   ],
+   "round_end_unix": [
+    1795924174.0124137,
+    1795924180.103993,
+    1795924182.7772384,
+    1795924188.3294704,
+    1795924197.6715965
+   ],
+   "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+   "triton_configs_skipped": [
+    "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+    "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 0.40452799201011663,
+   "err": 0.0019856912549585104,
+   "ms": 0.3728640079498291,
+   "wall_ms": 0.42584976099897176,
+   "kernels": [
+    "_matmul_kernel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 4096,
+   "k": 4096,
+   "n": 4096,
+   "variant": "triton_sum_panels",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     0,
+     8388608,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     0,
+     8388608,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     0,
+     8388608,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     0,
+     8388608,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ]
+   ],
+   "samples_per_round": 289,
+   "gpu_ms_rounds": [
+    0.2078080028295517,
+    0.2064639925956726,
+    0.20652799308300018,
+    0.2070080041885376,
+    0.20745599269866943
+   ],
+   "wall_ms_rounds": [
+    0.22415362001629546,
+    0.22426898300182074,
+    0.22913087299093604,
+    0.221727769006975,
+    0.22534692398039624
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.22415362001629546
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.22426898300182074
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.22913087299093604
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.221727769006975
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.22534692398039624
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924170.62697,
+    1795924180.1039944,
+    1795924186.5675178,
+    1795924192.1196873,
+    1795924197.6715982
+   ],
+   "round_end_unix": [
+    1795924171.326978,
+    1795924180.8061705,
+    1795924187.2761135,
+    1795924192.8218029,
+    1795924198.370783
+   ],
+   "backend": "Triton add + cuBLAS GEMM",
+   "panel_axis": "n",
+   "panel_size": 1024,
+   "panel_count": 4,
+   "buffer_count": 2,
+   "scratch_bytes": 16777216,
+   "cudagraphs": true,
+   "input_copies": false,
+   "intermediate_dtype": "bfloat16",
+   "rounding": "BF16(B+C) before GEMM",
+   "cost_model": "Per-kernel traffic and FLOPs; the serial roofline sum does not model overlap or L2 reuse.",
+   "model_ms": 0.2337464960291982,
+   "err": 0.0030664249788969755,
+   "ms": 0.2070080041885376,
+   "wall_ms": 0.22426898300182074,
+   "kernels": [
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 4096,
+   "k": 4096,
+   "n": 4096,
+   "variant": "triton_two_panels",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     0,
+     8388608,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     0,
+     8388608,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     0,
+     8388608,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     34359738368,
+     20971520,
+     4194304
+    ],
+    [
+     0,
+     8388608,
+     4194304
+    ]
+   ],
+   "samples_per_round": 155,
+   "gpu_ms_rounds": [
+    0.39030399918556213,
+    0.3912000060081482,
+    0.3893119990825653,
+    0.38860800862312317,
+    0.38921600580215454
+   ],
+   "wall_ms_rounds": [
+    0.4534631170099601,
+    0.4595350429881364,
+    0.4534701560041867,
+    0.4359953230014071,
+    0.44080216297879815
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      0.4534631170099601
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.4595350429881364
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.4534701560041867
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.4359953230014071
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      0.44080216297879815
+     ],
+     "number_per_run": 1000,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924174.0124152,
+    1795924176.1822774,
+    1795924183.8550794,
+    1795924189.0350554,
+    1795924194.611972
+   ],
+   "round_end_unix": [
+    1795924175.1052377,
+    1795924177.272129,
+    1795924184.9454699,
+    1795924190.1272898,
+    1795924195.7033186
+   ],
+   "backend": "Triton add + cuBLAS GEMM",
+   "panel_axis": "n",
+   "panel_size": 1024,
+   "panel_count": 4,
+   "buffer_count": 2,
+   "scratch_bytes": 33554432,
+   "cudagraphs": true,
+   "input_copies": false,
+   "intermediate_dtype": "bfloat16",
+   "rounding": "BF16 per product before addition",
+   "cost_model": "Per-kernel traffic and FLOPs; the serial roofline sum does not model overlap or L2 reuse.",
+   "model_ms": 0.4360104920342565,
+   "err": 0.004255992826074362,
+   "ms": 0.3893119990825653,
+   "wall_ms": 0.4534631170099601,
+   "kernels": [
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 8192,
+   "k": 8192,
+   "n": 8192,
+   "variant": "eager_sum_graph",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     0,
+     134217728,
+     67108864
+    ],
+    [
+     1099511627776,
+     134217728,
+     67108864
+    ]
+   ],
+   "samples_per_round": 39,
+   "gpu_ms_rounds": [
+    1.6363840103149414,
+    1.7290879487991333,
+    1.6193599700927734,
+    1.647711992263794,
+    1.6975359916687012
+   ],
+   "wall_ms_rounds": [
+    1.7605353600811213,
+    1.7400060349609705,
+    1.7512497649295253,
+    1.7587218253174797,
+    1.735178790113423
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      1.8005414900835603,
+      1.7205292300786823
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.04000613000243913
+    },
+    {
+     "times_ms": [
+      1.7180954798823223,
+      1.7619165900396183
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.021910555078648176
+    },
+    {
+     "times_ms": [
+      1.7658006702549756,
+      1.7366988596040756
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.014550905325450133
+    },
+    {
+     "times_ms": [
+      1.75921164045576,
+      1.7582320101791993
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0004898151382804437
+    },
+    {
+     "times_ms": [
+      1.7364762199576944,
+      1.7338813602691516
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0012974298442712182
+    }
+   ],
+   "round_start_unix": [
+    1795924202.7787437,
+    1795924207.1026132,
+    1795924211.2951472,
+    1795924214.1306288,
+    1795924218.4420843
+   ],
+   "round_end_unix": [
+    1795924203.4258509,
+    1795924207.7306256,
+    1795924211.9307876,
+    1795924214.7632895,
+    1795924219.0738373
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 1.744041968137026,
+   "err": 0.0030917807016521692,
+   "ms": 1.647711992263794,
+   "wall_ms": 1.7512497649295253,
+   "kernels": [
+    "void at::native::vectorized_elementwise_kernel<8, at::native",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_NNT"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 8192,
+   "k": 8192,
+   "n": 8192,
+   "variant": "eager_two_graph",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     1099511627776,
+     134217728,
+     67108864
+    ],
+    [
+     1099511627776,
+     134217728,
+     67108864
+    ],
+    [
+     0,
+     134217728,
+     67108864
+    ]
+   ],
+   "samples_per_round": 20,
+   "gpu_ms_rounds": [
+    3.4364959001541138,
+    3.088256001472473,
+    3.3449759483337402,
+    3.3173760175704956,
+    3.3249759674072266
+   ],
+   "wall_ms_rounds": [
+    3.3252519398229197,
+    3.399857900221832,
+    3.3304103603586555,
+    3.383050750126131,
+    3.376113720005378
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      3.3252519398229197
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.399857900221832
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.3304103603586555
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.383050750126131
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.376113720005378
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924204.0331867,
+    1795924205.5134127,
+    1795924212.5415978,
+    1795924214.7632904,
+    1795924221.3414335
+   ],
+   "round_end_unix": [
+    1795924204.8242676,
+    1795924206.3113244,
+    1795924213.3345942,
+    1795924215.5588868,
+    1795924222.138248
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 3.362153936177493,
+   "err": 0.004719866905361414,
+   "ms": 3.3249759674072266,
+   "wall_ms": 3.376113720005378,
+   "kernels": [
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_NNT",
+    "void at::native::vectorized_elementwise_kernel<8, at::native"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 8192,
+   "k": 8192,
+   "n": 8192,
+   "variant": "triton_sum_graph",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     1099511627776,
+     201326592,
+     67108864
+    ]
+   ],
+   "samples_per_round": 21,
+   "gpu_ms_rounds": [
+    2.9232640266418457,
+    2.8124160766601562,
+    2.950943946838379,
+    2.987168073654175,
+    2.853951930999756
+   ],
+   "wall_ms_rounds": [
+    2.845644559711218,
+    2.897259740275331,
+    2.8450978500768542,
+    2.8569514997070655,
+    2.8939299599733204
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      2.845644559711218
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      2.897259740275331
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      2.8450978500768542
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      2.8569514997070655
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      2.8939299599733204
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924204.8242695,
+    1795924208.5248938,
+    1795924210.6161413,
+    1795924215.5588882,
+    1795924219.8693464
+   ],
+   "round_end_unix": [
+    1795924205.5134025,
+    1795924209.2106903,
+    1795924211.2951455,
+    1795924216.2403295,
+    1795924220.5491848
+   ],
+   "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+   "triton_configs_skipped": [
+    "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+    "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 1.6181119680404665,
+   "err": 0.0030917807016521692,
+   "ms": 2.9232640266418457,
+   "wall_ms": 2.8569514997070655,
+   "kernels": [
+    "_matmul_kernel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 8192,
+   "k": 8192,
+   "n": 8192,
+   "variant": "triton_two_graph",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     2199023255552,
+     201326592,
+     67108864
+    ]
+   ],
+   "samples_per_round": 21,
+   "gpu_ms_rounds": [
+    3.181152105331421,
+    3.3570239543914795,
+    3.3458240032196045,
+    3.1501760482788086,
+    3.32259202003479
+   ],
+   "wall_ms_rounds": [
+    3.3273229299811646,
+    3.31949581974186,
+    3.3587768499273807,
+    3.358520340407267,
+    3.360901399864815
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      3.3273229299811646
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.31949581974186
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.3587768499273807
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.358520340407267
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.360901399864815
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924201.2151964,
+    1795924207.7306275,
+    1795924209.822204,
+    1795924216.240331,
+    1795924219.0738387
+   ],
+   "round_end_unix": [
+    1795924201.985794,
+    1795924208.524892,
+    1795924210.6161394,
+    1795924217.0374212,
+    1795924219.8693447
+   ],
+   "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+   "triton_configs_skipped": [
+    "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+    "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 3.236223936080933,
+   "err": 0.0019726394675672054,
+   "ms": 3.32259202003479,
+   "wall_ms": 3.358520340407267,
+   "kernels": [
+    "_matmul_kernel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 8192,
+   "k": 8192,
+   "n": 8192,
+   "variant": "triton_sum_panels",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ]
+   ],
+   "samples_per_round": 42,
+   "gpu_ms_rounds": [
+    1.550815999507904,
+    1.546447992324829,
+    1.5863040089607239,
+    1.568608045578003,
+    1.5584160089492798
+   ],
+   "wall_ms_rounds": [
+    1.694630190031603,
+    1.6723391748382712,
+    1.6733383500832133,
+    1.6980988599243574,
+    1.6815589749603532
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      1.656628799973987,
+      1.732631580089219
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.03800139005761616
+    },
+    {
+     "times_ms": [
+      1.6771282302215695,
+      1.6675501194549724
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0047890553832986935
+    },
+    {
+     "times_ms": [
+      1.6474291100166738,
+      1.6992475901497528
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.025909240066539524
+    },
+    {
+     "times_ms": [
+      1.701355529949069,
+      1.6948421898996457
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0032566700247118035
+    },
+    {
+     "times_ms": [
+      1.6645783197600394,
+      1.698539630160667
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.016980655200313482
+    }
+   ],
+   "round_start_unix": [
+    1795924203.4258523,
+    1795924209.2106924,
+    1795924211.9307888,
+    1795924217.0374227,
+    1795924222.1382623
+   ],
+   "round_end_unix": [
+    1795924204.0331845,
+    1795924209.8221936,
+    1795924212.5415967,
+    1795924217.6516037,
+    1795924222.7508533
+   ],
+   "backend": "Triton add + cuBLAS GEMM",
+   "panel_axis": "n",
+   "panel_size": 1024,
+   "panel_count": 8,
+   "buffer_count": 2,
+   "scratch_bytes": 33554432,
+   "cudagraphs": true,
+   "input_copies": false,
+   "intermediate_dtype": "bfloat16",
+   "rounding": "BF16(B+C) before GEMM",
+   "cost_model": "Per-kernel traffic and FLOPs; the serial roofline sum does not model overlap or L2 reuse.",
+   "model_ms": 1.744041968137026,
+   "err": 0.0030917807016521692,
+   "ms": 1.5584160089492798,
+   "wall_ms": 1.6815589749603532,
+   "kernels": [
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 8192,
+   "k": 8192,
+   "n": 8192,
+   "variant": "triton_two_panels",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     137438953472,
+     75497472,
+     8388608
+    ],
+    [
+     0,
+     16777216,
+     8388608
+    ]
+   ],
+   "samples_per_round": 21,
+   "gpu_ms_rounds": [
+    3.7373759746551514,
+    3.2366719245910645,
+    3.238719940185547,
+    3.303328037261963,
+    3.256319999694824
+   ],
+   "wall_ms_rounds": [
+    3.2328677200712264,
+    3.403246169909835,
+    3.351437589735724,
+    3.349710869952105,
+    3.3183409099001437
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      3.2328677200712264
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.403246169909835
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.351437589735724
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.349710869952105
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      3.3183409099001437
+     ],
+     "number_per_run": 100,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924201.985795,
+    1795924206.311326,
+    1795924213.3345962,
+    1795924217.6516051,
+    1795924220.5491862
+   ],
+   "round_end_unix": [
+    1795924202.7787426,
+    1795924207.102612,
+    1795924214.1306038,
+    1795924218.4420729,
+    1795924221.341432
+   ],
+   "backend": "Triton add + cuBLAS GEMM",
+   "panel_axis": "n",
+   "panel_size": 1024,
+   "panel_count": 8,
+   "buffer_count": 2,
+   "scratch_bytes": 67108864,
+   "cudagraphs": true,
+   "input_copies": false,
+   "intermediate_dtype": "bfloat16",
+   "rounding": "BF16 per product before addition",
+   "cost_model": "Per-kernel traffic and FLOPs; the serial roofline sum does not model overlap or L2 reuse.",
+   "model_ms": 3.362153936177493,
+   "err": 0.004719866905361414,
+   "ms": 3.256319999694824,
+   "wall_ms": 3.349710869952105,
+   "kernels": [
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 16384,
+   "k": 16384,
+   "n": 16384,
+   "variant": "eager_sum_graph",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     0,
+     536870912,
+     268435456
+    ],
+    [
+     8796093022208,
+     536870912,
+     268435456
+    ]
+   ],
+   "samples_per_round": 20,
+   "gpu_ms_rounds": [
+    12.716303825378418,
+    13.104032039642334,
+    13.265727996826172,
+    13.123424053192139,
+    13.267136096954346
+   ],
+   "wall_ms_rounds": [
+    14.10977229825221,
+    13.348695199238136,
+    13.409986998885868,
+    13.448256801348181,
+    13.277924701105803
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      13.823775300988927,
+      14.395769295515493
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.28599699726328254
+    },
+    {
+     "times_ms": [
+      13.254545198287815,
+      13.442845200188458
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0941500009503226
+    },
+    {
+     "times_ms": [
+      13.410118501633406,
+      13.409855496138334
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0001315027475367464
+    },
+    {
+     "times_ms": [
+      13.41091450303793,
+      13.48559909965843
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.037342298310249
+    },
+    {
+     "times_ms": [
+      13.320473599014804,
+      13.235375803196803
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.042548897909000516
+    }
+   ],
+   "round_start_unix": [
+    1795924233.2225215,
+    1795924243.9846704,
+    1795924247.4953241,
+    1795924255.4557161,
+    1795924260.06492
+   ],
+   "round_end_unix": [
+    1795924233.9377131,
+    1795924244.6850898,
+    1795924248.20071,
+    1795924256.1615536,
+    1795924260.7681577
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 13.448615744709972,
+   "err": 0.003170565702021122,
+   "ms": 13.123424053192139,
+   "wall_ms": 13.409986998885868,
+   "kernels": [
+    "void at::native::vectorized_elementwise_kernel<8, at::native",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 16384,
+   "k": 16384,
+   "n": 16384,
+   "variant": "eager_two_graph",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     8796093022208,
+     536870912,
+     268435456
+    ],
+    [
+     8796093022208,
+     536870912,
+     268435456
+    ],
+    [
+     0,
+     536870912,
+     268435456
+    ]
+   ],
+   "samples_per_round": 20,
+   "gpu_ms_rounds": [
+    25.52668857574463,
+    26.10702419281006,
+    26.250895500183105,
+    26.016063690185547,
+    26.021215438842773
+   ],
+   "wall_ms_rounds": [
+    25.922586297383532,
+    26.41688869916834,
+    26.322579698171467,
+    26.38562400243245,
+    26.362083497224376
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      25.922586297383532
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.41688869916834
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.322579698171467
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.38562400243245
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.362083497224376
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924235.0493667,
+    1795924240.786397,
+    1795924249.3087277,
+    1795924254.3438463,
+    1795924256.1615639
+   ],
+   "round_end_unix": [
+    1795924236.1577377,
+    1795924241.9004824,
+    1795924250.4226017,
+    1795924255.4557137,
+    1795924257.2748535
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 26.393511489033703,
+   "err": 0.004459339193999767,
+   "ms": 26.021215438842773,
+   "wall_ms": 26.362083497224376,
+   "kernels": [
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN",
+    "void at::native::vectorized_elementwise_kernel<8, at::native"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 16384,
+   "k": 16384,
+   "n": 16384,
+   "variant": "triton_sum_graph",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     8796093022208,
+     805306368,
+     268435456
+    ]
+   ],
+   "samples_per_round": 20,
+   "gpu_ms_rounds": [
+    22.613008499145508,
+    22.315648078918457,
+    22.466464042663574,
+    22.412863731384277,
+    22.37868881225586
+   ],
+   "wall_ms_rounds": [
+    22.676289203809574,
+    22.935874602990225,
+    23.1423479039222,
+    23.026714997831732,
+    22.973545896820724
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      22.676289203809574
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      22.935874602990225
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      23.1423479039222
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      23.026714997831732
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      22.973545896820724
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924237.2814684,
+    1795924243.0176392,
+    1795924246.5219185,
+    1795924253.3755565,
+    1795924257.274875
+   ],
+   "round_end_unix": [
+    1795924238.2466228,
+    1795924243.984669,
+    1795924247.4953227,
+    1795924254.3438451,
+    1795924258.242424
+   ],
+   "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+   "triton_configs_skipped": [
+    "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+    "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 12.944895744323732,
+   "err": 0.003170565702021122,
+   "ms": 22.412863731384277,
+   "wall_ms": 22.973545896820724,
+   "kernels": [
+    "_matmul_kernel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 16384,
+   "k": 16384,
+   "n": 16384,
+   "variant": "triton_two_graph",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     17592186044416,
+     805306368,
+     268435456
+    ]
+   ],
+   "samples_per_round": 20,
+   "gpu_ms_rounds": [
+    26.347311973571777,
+    25.969200134277344,
+    26.351744651794434,
+    26.424335479736328,
+    26.57049560546875
+   ],
+   "wall_ms_rounds": [
+    26.13889880012721,
+    26.694959501037374,
+    26.861400000052527,
+    26.701877498999238,
+    26.670139899943024
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      26.13889880012721
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.694959501037374
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.861400000052527
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.701877498999238
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.670139899943024
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924236.1577399,
+    1795924238.9555895,
+    1795924244.6851,
+    1795924250.422612,
+    1795924260.7681596
+   ],
+   "round_end_unix": [
+    1795924237.281466,
+    1795924240.079323,
+    1795924245.8131776,
+    1795924251.5491788,
+    1795924261.8970826
+   ],
+   "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+   "triton_configs_skipped": [
+    "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+    "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+    "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+   ],
+   "cudagraphs": true,
+   "input_copies": false,
+   "model_ms": 25.889791488647464,
+   "err": 0.0028059757314622402,
+   "ms": 26.351744651794434,
+   "wall_ms": 26.694959501037374,
+   "kernels": [
+    "_matmul_kernel"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 16384,
+   "k": 16384,
+   "n": 16384,
+   "variant": "triton_sum_panels",
+   "expression": "sum",
+   "kernel_costs": [
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ]
+   ],
+   "samples_per_round": 20,
+   "gpu_ms_rounds": [
+    13.396368026733398,
+    13.18392038345337,
+    13.193360328674316,
+    13.296080112457275,
+    13.319535732269287
+   ],
+   "wall_ms_rounds": [
+    13.499626450357027,
+    13.540480751544237,
+    13.478807549108751,
+    13.534997150418349,
+    13.493293299688958
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      13.64980760263279,
+      13.349445298081264
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.1501811522757624
+    },
+    {
+     "times_ms": [
+      13.492705300450325,
+      13.58825620263815
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.047775451093912125
+    },
+    {
+     "times_ms": [
+      13.546737498836592,
+      13.41087759938091
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.06792994972784107
+    },
+    {
+     "times_ms": [
+      13.44734730082564,
+      13.622647000011057
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.08764984959270909
+    },
+    {
+     "times_ms": [
+      13.483989099040627,
+      13.502597500337288
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.009304200648329458
+    }
+   ],
+   "round_start_unix": [
+    1795924238.2466245,
+    1795924240.0793247,
+    1795924245.8131788,
+    1795924251.5491803,
+    1795924259.3570411
+   ],
+   "round_end_unix": [
+    1795924238.9555798,
+    1795924240.7863953,
+    1795924246.521917,
+    1795924252.2592118,
+    1795924260.0649183
+   ],
+   "backend": "Triton add + cuBLAS GEMM",
+   "panel_axis": "n",
+   "panel_size": 1024,
+   "panel_count": 16,
+   "buffer_count": 2,
+   "scratch_bytes": 67108864,
+   "cudagraphs": true,
+   "input_copies": false,
+   "intermediate_dtype": "bfloat16",
+   "rounding": "BF16(B+C) before GEMM",
+   "cost_model": "Per-kernel traffic and FLOPs; the serial roofline sum does not model overlap or L2 reuse.",
+   "model_ms": 13.448615744709972,
+   "err": 0.003170565702021122,
+   "ms": 13.296080112457275,
+   "wall_ms": 13.499626450357027,
+   "kernels": [
+    "_add_panel",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT"
+   ]
+  },
+  {
+   "sweep": "square",
+   "m": 16384,
+   "k": 16384,
+   "n": 16384,
+   "variant": "triton_two_panels",
+   "expression": "two",
+   "kernel_costs": [
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     549755813888,
+     285212672,
+     16777216
+    ],
+    [
+     0,
+     33554432,
+     16777216
+    ]
+   ],
+   "samples_per_round": 20,
+   "gpu_ms_rounds": [
+    25.146047592163086,
+    26.08073616027832,
+    26.290271759033203,
+    26.233871459960938,
+    25.862175941467285
+   ],
+   "wall_ms_rounds": [
+    26.81321789859794,
+    26.425846898928285,
+    26.021924399537966,
+    26.510402595158666,
+    26.558394596213475
+   ],
+   "wall_measurements": [
+    {
+     "times_ms": [
+      26.81321789859794
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.425846898928285
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.021924399537966
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.510402595158666
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    },
+    {
+     "times_ms": [
+      26.558394596213475
+     ],
+     "number_per_run": 10,
+     "iqr_ms": 0.0
+    }
+   ],
+   "round_start_unix": [
+    1795924233.9377146,
+    1795924241.9004838,
+    1795924248.2007117,
+    1795924252.2592132,
+    1795924258.2424254
+   ],
+   "round_end_unix": [
+    1795924235.0493653,
+    1795924243.0176368,
+    1795924249.308726,
+    1795924253.375554,
+    1795924259.3570392
+   ],
+   "backend": "Triton add + cuBLAS GEMM",
+   "panel_axis": "n",
+   "panel_size": 1024,
+   "panel_count": 16,
+   "buffer_count": 2,
+   "scratch_bytes": 134217728,
+   "cudagraphs": true,
+   "input_copies": false,
+   "intermediate_dtype": "bfloat16",
+   "rounding": "BF16 per product before addition",
+   "cost_model": "Per-kernel traffic and FLOPs; the serial roofline sum does not model overlap or L2 reuse.",
+   "model_ms": 26.393511489033703,
+   "err": 0.004459339193999767,
+   "ms": 26.08073616027832,
+   "wall_ms": 26.510402595158666,
+   "kernels": [
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "_add_panel",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "Memset (Unknown)",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "_add_panel"
+   ]
+  }
+ ]
+}

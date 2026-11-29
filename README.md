@@ -26,6 +26,9 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |   |   |-- overview.html      # Home: README box and post calendar graph, no post list
 |   |   |-- posts.html         # Writings list: a series folder is one entry with its posts nested below it
 |   |   |-- user-profile.html  # Profile sidebar (bio, GitHub link) and main column
+|-- libs/             # Code, environments and results behind the posts. One uv project per post or series. Hugo does not build it.
+|   |-- README.md          # Index of projects and how to add one
+|   |-- math-and-gpus/     # GEMM benchmarks for the Math and GPUs series (H100, Linux x86_64)
 |-- static/           # Files copied as-is to the site root
 |   |-- images/avatar.png  # 520px avatar for the profile sidebar
 |   |-- images/coco.png    # 128px picture of Coco for the About page

@@ -1,0 +1,222 @@
+{
+  "source_sha256": "75ecf015c8204dae23aaa05e3b1d0fc689b9c4a49fc993ab9ba2b527fd12bcf5",
+  "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+  "rows": [
+    {
+      "axis": "k",
+      "size": 8192,
+      "panel_size": 1024,
+      "adds_us": 164.481,
+      "add_overlap_with_gemm_us": 17.697265625,
+      "kernels": [
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+          "ts": 5058436752038.919,
+          "dur": 18.08,
+          "stream": 7
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+          "ts": 5058436752057.543,
+          "dur": 18.688,
+          "stream": 7
+        },
+        {
+          "name": "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_NNT",
+          "ts": 5058436752074.791,
+          "dur": 225.921,
+          "stream": 142
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+          "ts": 5058436752302.792,
+          "dur": 19.808,
+          "stream": 142
+        },
+        {
+          "name": "nvjet_sm90_tss_256x128_64x4_1x2_h_badd_coopA_NNT",
+          "ts": 5058436752321.704,
+          "dur": 301.601,
+          "stream": 143
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+          "ts": 5058436752625.129,
+          "dur": 21.536,
+          "stream": 143
+        },
+        {
+          "name": "nvjet_sm90_tss_256x128_64x4_1x2_h_badd_coopA_NNT",
+          "ts": 5058436752642.825,
+          "dur": 320.322,
+          "stream": 144
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+          "ts": 5058436752965.451,
+          "dur": 22.944,
+          "stream": 144
+        },
+        {
+          "name": "nvjet_sm90_tss_256x128_64x4_1x2_h_badd_coopA_NNT",
+          "ts": 5058436752984.939,
+          "dur": 303.585,
+          "stream": 145
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+          "ts": 5058436753290.7,
+          "dur": 21.376,
+          "stream": 145
+        },
+        {
+          "name": "nvjet_sm90_tss_256x128_64x4_1x2_h_badd_coopA_NNT",
+          "ts": 5058436753309.26,
+          "dur": 310.114,
+          "stream": 146
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+          "ts": 5058436753621.709,
+          "dur": 21.025,
+          "stream": 146
+        },
+        {
+          "name": "nvjet_sm90_tss_256x128_64x4_1x2_h_badd_coopA_NNT",
+          "ts": 5058436753640.174,
+          "dur": 305.729,
+          "stream": 147
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+          "ts": 5058436753948.015,
+          "dur": 21.024,
+          "stream": 147
+        },
+        {
+          "name": "nvjet_sm90_tss_256x128_64x4_1x2_h_badd_coopA_NNT",
+          "ts": 5058436753966.351,
+          "dur": 304.706,
+          "stream": 148
+        },
+        {
+          "name": "nvjet_sm90_tss_256x128_64x4_1x2_h_badd_coopA_NNT",
+          "ts": 5058436754276.113,
+          "dur": 318.049,
+          "stream": 148
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+          "ts": 5058436754596.242,
+          "dur": 134.497,
+          "stream": 7
+        }
+      ]
+    },
+    {
+      "axis": "n",
+      "size": 8192,
+      "panel_size": 1024,
+      "adds_us": 651.938,
+      "add_overlap_with_gemm_us": 615.5205078125,
+      "kernels": [
+        {
+          "name": "_add_n_panel",
+          "ts": 5058437197466.055,
+          "dur": 16.064,
+          "stream": 7
+        },
+        {
+          "name": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+          "ts": 5058437197482.727,
+          "dur": 174.976,
+          "stream": 7
+        },
+        {
+          "name": "_add_n_panel",
+          "ts": 5058437197571.015,
+          "dur": 89.28,
+          "stream": 150
+        },
+        {
+          "name": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+          "ts": 5058437197660.615,
+          "dur": 171.552,
+          "stream": 7
+        },
+        {
+          "name": "_add_n_panel",
+          "ts": 5058437197746.247,
+          "dur": 89.12,
+          "stream": 150
+        },
+        {
+          "name": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+          "ts": 5058437197835.687,
+          "dur": 174.113,
+          "stream": 7
+        },
+        {
+          "name": "_add_n_panel",
+          "ts": 5058437197922.087,
+          "dur": 90.625,
+          "stream": 150
+        },
+        {
+          "name": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+          "ts": 5058437198013.032,
+          "dur": 176.384,
+          "stream": 7
+        },
+        {
+          "name": "_add_n_panel",
+          "ts": 5058437198100.712,
+          "dur": 91.584,
+          "stream": 150
+        },
+        {
+          "name": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+          "ts": 5058437198192.712,
+          "dur": 176.896,
+          "stream": 7
+        },
+        {
+          "name": "_add_n_panel",
+          "ts": 5058437198280.488,
+          "dur": 92.353,
+          "stream": 150
+        },
+        {
+          "name": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+          "ts": 5058437198373.161,
+          "dur": 176.704,
+          "stream": 7
+        },
+        {
+          "name": "_add_n_panel",
+          "ts": 5058437198461.193,
+          "dur": 91.52,
+          "stream": 150
+        },
+        {
+          "name": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+          "ts": 5058437198553.033,
+          "dur": 176.736,
+          "stream": 7
+        },
+        {
+          "name": "_add_n_panel",
+          "ts": 5058437198641.065,
+          "dur": 91.392,
+          "stream": 150
+        },
+        {
+          "name": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+          "ts": 5058437198732.809,
+          "dur": 174.721,
+          "stream": 7
+        }
+      ]
+    }
+  ]
+}

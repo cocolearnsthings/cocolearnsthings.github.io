@@ -1,0 +1,10 @@
+m=   16 k= 1024 n= 1024 eager_sum               max rel err 3.12e-03
+m=   16 k= 1024 n= 1024 cuda_sum                max rel err 3.12e-03
+m=   16 k= 1024 n= 1024 cuda_two                max rel err 2.58e-03
+m= 1024 k= 1024 n= 2048 eager_sum               max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 cuda_sum                max rel err 3.22e-03
+m= 1024 k= 1024 n= 2048 cuda_two                max rel err 2.16e-03
+m=  100 k= 2048 n= 1000 eager_sum               max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 cuda_sum                max rel err 3.32e-03
+m=  100 k= 2048 n= 1000 cuda_two                max rel err 2.32e-03
+check passed

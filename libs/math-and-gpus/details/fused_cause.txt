@@ -1,0 +1,42 @@
+N=4096 two       (128, 256, 64, 3, 8): SKIPPED, out of resource: shared memory, Required: 245760, Hardware limit: 232448. Reducing block s
+
+== N=4096 config (256, 128, 64, 3, 8): median [min..max] us over 3 rounds
+  single       230.6 [   226.8..   231.9]   1.00x single  +    0.0 us  err 2.7e-03  shared 144 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '0'] | PTX: 8 wgmma, A operand ['descriptor'], wait_group ['1', '0']
+  sum          354.0 [   351.0..   357.8]   1.54x single  +  123.5 us  err 3.3e-03  shared 176 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 8 wgmma, A operand ['descriptor'], wait_group ['0']
+  double_b     301.2 [   299.6..   306.7]   1.31x single  +   70.6 us  err 2.7e-03  shared 144 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 8 wgmma, A operand ['descriptor'], wait_group ['0']
+  sum_a        327.3 [   326.6..   333.9]   1.42x single  +   96.7 us  err 3.3e-03  shared 176 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '1', '0'] | PTX: 8 wgmma, A operand ['register list'], wait_group ['1', '1', '0']
+  two          412.7 [   406.6..   413.6]   1.79x single  +  182.1 us  err 2.1e-03  shared 192 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['0', '0'] | PTX: 16 wgmma, A operand ['descriptor'], wait_group ['0', '0']
+
+== N=4096 config (128, 256, 64, 3, 8): median [min..max] us over 3 rounds
+  single       212.9 [   199.5..   214.0]   1.00x single  +    0.0 us  err 2.7e-03  shared 144 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['1', '0']
+  sum          427.4 [   420.1..   430.8]   2.01x single  +  214.5 us  err 3.3e-03  shared 208 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['0']
+  double_b     362.1 [   361.5..   366.5]   1.70x single  +  149.2 us  err 2.7e-03  shared 144 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['0']
+  sum_a        283.8 [   283.1..   284.6]   1.33x single  +   70.9 us  err 3.3e-03  shared 160 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '1', '0'] | PTX: 4 wgmma, A operand ['register list'], wait_group ['1', '1', '0']
+
+== N=4096 config (128, 128, 64, 3, 8): median [min..max] us over 3 rounds
+  single       225.5 [   225.4..   227.6]   1.00x single  +    0.0 us  err 2.7e-03  shared  96 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['1', '0']
+  sum          519.6 [   512.1..   519.6]   2.30x single  +  294.1 us  err 3.3e-03  shared 128 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['0']
+  double_b     315.8 [   310.5..   322.8]   1.40x single  +   90.3 us  err 2.7e-03  shared  96 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['0']
+  sum_a        380.9 [   377.7..   387.8]   1.69x single  +  155.5 us  err 3.3e-03  shared 112 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '1', '0'] | PTX: 4 wgmma, A operand ['register list'], wait_group ['1', '1', '0']
+  two          436.0 [   431.6..   447.1]   1.93x single  +  210.5 us  err 2.1e-03  shared 144 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['0', '0'] | PTX: 8 wgmma, A operand ['descriptor'], wait_group ['0', '0']
+N=8192 two       (128, 256, 64, 3, 8): SKIPPED, out of resource: shared memory, Required: 245760, Hardware limit: 232448. Reducing block s
+
+== N=8192 config (256, 128, 64, 3, 8): median [min..max] us over 3 rounds
+  single      1756.0 [  1732.0..  1790.8]   1.00x single  +    0.0 us  err 2.9e-03  shared 144 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '0'] | PTX: 8 wgmma, A operand ['descriptor'], wait_group ['1', '0']
+  sum         2796.9 [  2769.2..  2836.2]   1.59x single  + 1041.0 us  err 3.6e-03  shared 176 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 8 wgmma, A operand ['descriptor'], wait_group ['0']
+  double_b    2390.0 [  2345.1..  2395.4]   1.36x single  +  634.0 us  err 2.9e-03  shared 144 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 8 wgmma, A operand ['descriptor'], wait_group ['0']
+  sum_a       2658.8 [  2647.6..  2669.1]   1.51x single  +  902.9 us  err 3.1e-03  shared 176 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '1', '0'] | PTX: 8 wgmma, A operand ['register list'], wait_group ['1', '1', '0']
+  two         3247.5 [  3155.6..  3248.0]   1.85x single  + 1491.5 us  err 3.6e-03  shared 192 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['0', '0'] | PTX: 16 wgmma, A operand ['descriptor'], wait_group ['0', '0']
+
+== N=8192 config (128, 256, 64, 3, 8): median [min..max] us over 3 rounds
+  single      1591.9 [  1578.4..  1621.2]   1.00x single  +    0.0 us  err 2.9e-03  shared 144 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['1', '0']
+  sum         3262.0 [  3218.5..  3264.1]   2.05x single  + 1670.1 us  err 3.6e-03  shared 208 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['0']
+  double_b    2804.0 [  2774.4..  2829.3]   1.76x single  + 1212.1 us  err 2.9e-03  shared 144 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['0']
+  sum_a       2206.4 [  2204.5..  2224.1]   1.39x single  +  614.4 us  err 3.1e-03  shared 160 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '1', '0'] | PTX: 4 wgmma, A operand ['register list'], wait_group ['1', '1', '0']
+
+== N=8192 config (128, 128, 64, 3, 8): median [min..max] us over 3 rounds
+  single      2047.7 [  2016.3..  2055.0]   1.00x single  +    0.0 us  err 2.9e-03  shared  96 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['1', '0']
+  sum         4018.5 [  4014.3..  4056.7]   1.96x single  + 1970.8 us  err 3.6e-03  shared 128 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['0']
+  double_b    2517.7 [  2484.8..  2538.1]   1.23x single  +  470.0 us  err 2.9e-03  shared  96 KiB | IR: dot A operand [], register->shared local_alloc 1, pendings ['0'] | PTX: 4 wgmma, A operand ['descriptor'], wait_group ['0']
+  sum_a       3019.9 [  2937.9..  3046.9]   1.47x single  +  972.2 us  err 3.1e-03  shared 112 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['1', '1', '0'] | PTX: 4 wgmma, A operand ['register list'], wait_group ['1', '1', '0']
+  two         3465.7 [  3431.7..  3480.7]   1.69x single  + 1418.0 us  err 3.6e-03  shared 144 KiB | IR: dot A operand [], register->shared local_alloc 0, pendings ['0', '0'] | PTX: 8 wgmma, A operand ['descriptor'], wait_group ['0', '0']

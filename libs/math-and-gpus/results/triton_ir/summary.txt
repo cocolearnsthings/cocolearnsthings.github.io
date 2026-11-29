@@ -1,0 +1,4 @@
+m = k = n = 4096, config {'BLOCK_M': 128, 'BLOCK_N': 128, 'BLOCK_K': 64, 'GROUP_M': 8, 'num_warps': 8, 'num_stages': 3}
+single  shared memory   96 KiB   warp_group_dot per K-step 1   local_alloc of a register tensor (write back to shared memory) 0   warp_group_dot_wait pendings [1, 0]
+sum     shared memory  128 KiB   warp_group_dot per K-step 1   local_alloc of a register tensor (write back to shared memory) 1   warp_group_dot_wait pendings [0]
+two     shared memory  144 KiB   warp_group_dot per K-step 2   local_alloc of a register tensor (write back to shared memory) 0   warp_group_dot_wait pendings [0, 0]

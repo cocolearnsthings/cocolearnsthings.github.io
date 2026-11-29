@@ -1,0 +1,4 @@
+ref_cublas  m=16 N=16384   zero  187.3 us   zero_read  178.1 us   none  177.8 us   penalty of zero:  9.1 us
+eager_sum   m=16 N=16384   zero  712.7 us   zero_read  704.1 us   none  704.5 us   penalty of zero:  8.6 us
+ref_cublas  m=16 N= 8192   zero   59.4 us   zero_read   50.0 us   none   50.1 us   penalty of zero:  9.4 us
+triton_sum  m=16 N= 4096   zero   38.0 us   zero_read   31.4 us   none   71.9 us   penalty of zero:  6.7 us

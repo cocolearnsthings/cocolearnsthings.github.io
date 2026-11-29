@@ -1,0 +1,32 @@
+GPU NVIDIA H100 80GB HBM3, torch 2.13.0+cu130, triton 3.7.1, 2026-11-28T03:03:14
+dtype torch.bfloat16 for all tensors. allow_tf32 False, float32_matmul_precision highest (for the fp32 reference only, not timed).
+measured roofs: hbm_read_tbps 3.16, hbm_write_tbps 3.28, hbm_copy_tbps 3.01, gemm_sustained_tflops 672.09, gemm_burst_tflops 713.20
+gpu: median CUDA-event time of one call, L2 flushed before it. Median [min..max] over 5 rounds.
+wall: host time for each call of a back-to-back series, no flush. Median over the rounds.
+model: roofline time. TFLOP/s counts 2mkn (the work of A @ (B + C)). TB/s counts the compulsory bytes
+2(mk + 2kn + mn) of a fused kernel. The two rates use the gpu time. n: samples in each round.
+
+[square] m=1024 k=1024 n=1024  inputs + output = 8 MiB
+  eager_sum               gpu      14.9 [     14.9..     14.9] us   wall      26.4 us   model       5.2 us     144 TFLOP/s    0.56 TB/s   n 300   err 3.2e-03   kernels: void at::native::vectorized_elementwise_kernel<8, at::native, nvjet_sm90_tst_128x64_64x8_1x2_h_bz_NNT
+  cuda_sum                gpu      19.4 [     19.2..     19.4] us   wall      16.0 us   model       3.2 us     111 TFLOP/s    0.43 TB/s   n 300   err 3.2e-03   kernels: void cuda_fused_square::fused_sum_kernel<1, 64, 64, 128, 2,
+  cuda_two                gpu      17.2 [     17.0..     17.2] us   wall      13.6 us   model       6.4 us     125 TFLOP/s    0.49 TB/s   n 300   err 2.2e-03   kernels: void cuda_fused_square::fused_sum_kernel<2, 64, 64, 128, 2,
+
+[square] m=2048 k=2048 n=2048  inputs + output = 32 MiB
+  eager_sum               gpu      38.0 [     37.9..     38.2] us   wall      35.7 us   model      33.4 us     452 TFLOP/s    0.88 TB/s   n 300   err 3.0e-03   kernels: void at::native::vectorized_elementwise_kernel<8, at::native, nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+  cuda_sum                gpu      56.5 [     56.4..     56.6] us   wall      52.7 us   model      25.6 us     304 TFLOP/s    0.59 TB/s   n 300   err 3.0e-03   kernels: void cuda_fused_square::fused_sum_kernel<1, 256, 128, 64, 3,
+  cuda_two                gpu      64.4 [     64.0..     64.4] us   wall      61.8 us   model      51.1 us     267 TFLOP/s    0.52 TB/s   n 300   err 2.0e-03   kernels: void cuda_fused_square::fused_sum_kernel<2, 128, 128, 64, 2,
+
+[square] m=4096 k=4096 n=4096  inputs + output = 128 MiB
+  eager_sum               gpu     210.9 [    210.3..    211.0] us   wall     208.7 us   model     236.0 us     652 TFLOP/s    0.64 TB/s   n 273   err 3.1e-03   kernels: void at::native::vectorized_elementwise_kernel<8, at::native, Memset (Device), nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+  cuda_sum                gpu     331.1 [    330.2..    331.8] us   wall     331.3 us   model     204.5 us     415 TFLOP/s    0.41 TB/s   n 181   err 3.1e-03   kernels: void cuda_fused_square::fused_sum_kernel<1, 256, 128, 64, 3,
+  cuda_two                gpu     419.0 [    417.5..    419.6] us   wall     417.2 us   model     409.0 us     328 TFLOP/s    0.32 TB/s   n 140   err 2.0e-03   kernels: void cuda_fused_square::fused_sum_kernel<2, 128, 128, 64, 2,
+
+[square] m=8192 k=8192 n=8192  inputs + output = 512 MiB
+  eager_sum               gpu    1647.9 [   1619.0..   1713.2] us   wall    1705.4 us   model    1761.9 us     667 TFLOP/s    0.33 TB/s   n  40   err 3.1e-03   kernels: void at::native::vectorized_elementwise_kernel<8, at::native, Memset (Device), nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_NNT
+  cuda_sum                gpu    2538.8 [   2522.5..   2599.5] us   wall    2575.9 us   model    1636.0 us     433 TFLOP/s    0.21 TB/s   n  27   err 3.1e-03   kernels: void cuda_fused_square::fused_sum_kernel<1, 256, 128, 64, 3,
+  cuda_two                gpu    3521.8 [   3442.8..   3620.7] us   wall    3570.4 us   model    3271.9 us     312 TFLOP/s    0.15 TB/s   n  20   err 2.0e-03   kernels: void cuda_fused_square::fused_sum_kernel<2, 128, 128, 64, 2,
+
+[square] m=16384 k=16384 n=16384  inputs + output = 2048 MiB
+  eager_sum               gpu   13266.0 [  13086.6..  13354.8] us   wall   13248.2 us   model   13591.4 us     663 TFLOP/s    0.16 TB/s   n  20   err 3.2e-03   kernels: void at::native::vectorized_elementwise_kernel<8, at::native, Memset (Device), nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+  cuda_sum                gpu   19878.3 [  19503.6..  20057.5] us   wall   20199.8 us   model   13087.7 us     442 TFLOP/s    0.11 TB/s   n  20   err 3.2e-03   kernels: void cuda_fused_square::fused_sum_kernel<1, 256, 128, 64, 3,
+  cuda_two                gpu   29287.8 [  29211.5..  29509.2] us   wall   29364.4 us   model   26175.5 us     300 TFLOP/s    0.07 TB/s   n  20   err 2.8e-03   kernels: void cuda_fused_square::fused_sum_kernel<2, 256, 128, 64, 3,

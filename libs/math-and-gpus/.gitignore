@@ -1,0 +1,3 @@
+# The repository ignores lib directories used for Python installations.
+!lib/
+!.python-version

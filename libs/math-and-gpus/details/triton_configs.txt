@@ -1,0 +1,54 @@
+N=4096 sum    (64, 256, 64, 4, 4): does not fit. out of resource: shared memory, Required: 262144, Hardware limit: 232448. Reduci
+N=4096 sum    (128, 128, 128, 3, 8): does not fit. out of resource: shared memory, Required: 262144, Hardware limit: 232448. Reduci
+N=4096 sum    (256, 128, 64, 4, 8): does not fit. out of resource: shared memory, Required: 245760, Hardware limit: 232448. Reduci
+N=4096 two    (128, 256, 64, 3, 8): does not fit. out of resource: shared memory, Required: 245760, Hardware limit: 232448. Reduci
+N=4096 two    (64, 256, 64, 4, 4): does not fit. out of resource: shared memory, Required: 294912, Hardware limit: 232448. Reduci
+N=4096 two    (128, 128, 128, 3, 8): does not fit. out of resource: shared memory, Required: 294912, Hardware limit: 232448. Reduci
+N=4096 two    (256, 128, 64, 4, 8): does not fit. out of resource: shared memory, Required: 262144, Hardware limit: 232448. Reduci
+
+== N=4096: median us over 3 rounds. * = in gemm_bench._configs()
+* (128, 256, 64, 3, 8)     single    205.4  sum    419.6  two   no fit
+* (256, 128, 64, 3, 8)     single    227.9  sum    356.7  two    416.4
+* (128, 128, 64, 4, 4)     single    230.6  sum    495.5  two    467.2
+* (128, 128, 64, 3, 8)     single    234.4  sum    517.5  two    445.2
+* (64, 256, 64, 4, 4)      single    257.0  sum   no fit  two   no fit
+* (64, 128, 64, 4, 4)      single    316.3  sum    681.9  two    683.5
+* (128, 128, 128, 3, 8)    single    259.7  sum   no fit  two   no fit
+  (256, 128, 64, 2, 8)     single    332.3  sum    490.9  two    530.5
+  (256, 128, 64, 4, 8)     single    228.2  sum   no fit  two   no fit
+  (256, 128, 32, 4, 8)     single    229.4  sum    431.0  two    432.6
+  (256, 64, 64, 4, 8)      single    296.9  sum    430.0  two    474.7
+  (128, 256, 64, 2, 8)     single    278.8  sum    572.9  two    514.7
+  (128, 256, 32, 4, 8)     single    214.9  sum    454.8  two    438.4
+  (128, 128, 64, 4, 8)     single    236.8  sum    489.8  two    489.8
+  (256, 256, 64, 2, 8)     single   1102.5  sum   2007.8  two   2614.6
+N=4096 single best in the list    205.4 us (128, 256, 64, 3, 8)   best of all    205.4 us (128, 256, 64, 3, 8)   list / all 1.000
+N=4096 sum    best in the list    356.7 us (256, 128, 64, 3, 8)   best of all    356.7 us (256, 128, 64, 3, 8)   list / all 1.000
+N=4096 two    best in the list    416.4 us (256, 128, 64, 3, 8)   best of all    416.4 us (256, 128, 64, 3, 8)   list / all 1.000
+N=8192 sum    (64, 256, 64, 4, 4): does not fit. out of resource: shared memory, Required: 262144, Hardware limit: 232448. Reduci
+N=8192 sum    (128, 128, 128, 3, 8): does not fit. out of resource: shared memory, Required: 262144, Hardware limit: 232448. Reduci
+N=8192 sum    (256, 128, 64, 4, 8): does not fit. out of resource: shared memory, Required: 245760, Hardware limit: 232448. Reduci
+N=8192 two    (128, 256, 64, 3, 8): does not fit. out of resource: shared memory, Required: 245760, Hardware limit: 232448. Reduci
+N=8192 two    (64, 256, 64, 4, 4): does not fit. out of resource: shared memory, Required: 294912, Hardware limit: 232448. Reduci
+N=8192 two    (128, 128, 128, 3, 8): does not fit. out of resource: shared memory, Required: 294912, Hardware limit: 232448. Reduci
+N=8192 two    (256, 128, 64, 4, 8): does not fit. out of resource: shared memory, Required: 262144, Hardware limit: 232448. Reduci
+
+== N=8192: median us over 3 rounds. * = in gemm_bench._configs()
+* (128, 256, 64, 3, 8)     single   1633.8  sum   3252.8  two   no fit
+* (256, 128, 64, 3, 8)     single   1780.4  sum   2808.4  two   3279.6
+* (128, 128, 64, 4, 4)     single   1769.7  sum   3808.9  two   3614.3
+* (128, 128, 64, 3, 8)     single   2057.5  sum   4058.3  two   3483.6
+* (64, 256, 64, 4, 4)      single   1914.7  sum   no fit  two   no fit
+* (64, 128, 64, 4, 4)      single   2824.0  sum   5391.6  two   5270.7
+* (128, 128, 128, 3, 8)    single   1954.3  sum   no fit  two   no fit
+  (256, 128, 64, 2, 8)     single   2625.9  sum   3789.7  two   4218.9
+  (256, 128, 64, 4, 8)     single   1772.7  sum   no fit  two   no fit
+  (256, 128, 32, 4, 8)     single   1768.3  sum   3381.0  two   3372.9
+  (256, 64, 64, 4, 8)      single   2588.4  sum   3346.3  two   3772.1
+  (128, 256, 64, 2, 8)     single   2145.4  sum   4364.1  two   4042.4
+  (128, 256, 32, 4, 8)     single   1658.7  sum   3680.0  two   3535.7
+  (128, 128, 64, 4, 8)     single   1832.2  sum   3903.4  two   3926.9
+  (256, 256, 64, 2, 8)     single   8665.4  sum  17876.4  two  21946.6
+N=8192 single best in the list   1633.8 us (128, 256, 64, 3, 8)   best of all   1633.8 us (128, 256, 64, 3, 8)   list / all 1.000
+N=8192 sum    best in the list   2808.4 us (256, 128, 64, 3, 8)   best of all   2808.4 us (256, 128, 64, 3, 8)   list / all 1.000
+N=8192 two    best in the list   3279.6 us (256, 128, 64, 3, 8)   best of all   3279.6 us (256, 128, 64, 3, 8)   list / all 1.000

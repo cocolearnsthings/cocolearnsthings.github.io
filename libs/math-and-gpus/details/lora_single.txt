@@ -1,0 +1,123 @@
+measured roofs: hbm_read_tbps 3.16, hbm_write_tbps 3.28, hbm_copy_tbps 3.02, gemm_sustained_tflops 677.65, gemm_burst_tflops 701.61
+
+rank 16: rms(A @ B) / rms(W) = 0.0100. RMS error of W' - W against A @ B: 16.6% (W' from the bf16 addmm), 16.6% (W' rounded from an fp32 merge)
+
+  rank 16 m=16
+    GPU time: fused 19.3 us   unfused_eager 34.4 us   unfused_addmm 31.6 us   swap 50.9 us   fused is 1.78x faster than unfused_eager and 1.64x faster than unfused_addmm
+    extra time of unfused_eager: 15.0 us. Model: 3 kernels x 8.4 us + 0.3 us = 25.5 us
+    extra time of unfused_addmm: 12.3 us. Model: 2 kernels x 8.4 us + 0.2 us = 17.0 us
+    swap: 50.9 us = the extra time of 4.1 calls of unfused_addmm
+    RMS error of fused         against fp32: 0.23% of the output, 23.6% of the adapter part x @ A @ B
+    RMS error of unfused_eager against fp32: 0.23% of the output, 23.5% of the adapter part x @ A @ B
+    RMS error of unfused_addmm against fp32: 0.23% of the output, 23.5% of the adapter part x @ A @ B
+    Parts of the error, as a fraction of the adapter part, computed in fp32: W' in bf16 16.6%, x @ W rounded to bf16 16.7%, the output rounded to bf16 16.6%
+    kernels of fused        : ['nvjet_sm90_tst_128x16_64x11_4x1_v_bz_splitK_NNT', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_']
+    kernels of unfused_eager: ['nvjet_sm90_tst_128x16_64x11_4x1_v_bz_splitK_NNT', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_64x16_64x16_1x1_h_bz_splitK_NNT', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_64x8_64x16_1x2_h_bz_NNT', 'void at::native::vectorized_elementwise_kernel<8, at::native']
+    kernels of unfused_addmm: ['nvjet_sm90_tst_128x16_64x11_4x1_v_bz_splitK_NNT', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_64x16_64x16_1x1_h_bz_splitK_NNT', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_64x8_64x16_1x2_h_badd_NNT']
+    kernels of swap         : ['Memcpy DtoD (Device -> Device)', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_badd_coopA_NNT']
+
+  rank 16 m=512
+    GPU time: fused 28.0 us   unfused_eager 47.1 us   unfused_addmm 43.2 us   swap 50.8 us   fused is 1.68x faster than unfused_eager and 1.54x faster than unfused_addmm
+    extra time of unfused_eager: 19.1 us. Model: 3 kernels x 8.4 us + 6.6 us = 31.8 us
+    extra time of unfused_addmm: 15.2 us. Model: 2 kernels x 8.4 us + 4.0 us = 20.8 us
+    swap: 50.8 us = the extra time of 3.3 calls of unfused_addmm
+    RMS error of fused         against fp32: 0.23% of the output, 23.7% of the adapter part x @ A @ B
+    RMS error of unfused_eager against fp32: 0.23% of the output, 23.7% of the adapter part x @ A @ B
+    RMS error of unfused_addmm against fp32: 0.23% of the output, 23.7% of the adapter part x @ A @ B
+    Parts of the error, as a fraction of the adapter part, computed in fp32: W' in bf16 16.7%, x @ W rounded to bf16 16.7%, the output rounded to bf16 16.7%
+    kernels of fused        : ['nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT']
+    kernels of unfused_eager: ['nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT', 'nvjet_sm90_tst_32x64_64x16_1x4_h_bz_splitK_NNN', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT', 'void at::native::vectorized_elementwise_kernel<8, at::native']
+    kernels of unfused_addmm: ['nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT', 'nvjet_sm90_tst_32x64_64x16_1x4_h_bz_splitK_NNN', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_128x128_64x6_2x1_v_badd_NNT']
+    kernels of swap         : ['Memcpy DtoD (Device -> Device)', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_badd_coopA_NNT']
+
+  rank 16 m=4096
+    GPU time: fused 182.6 us   unfused_eager 253.2 us   unfused_addmm 229.0 us   swap 50.9 us   fused is 1.39x faster than unfused_eager and 1.25x faster than unfused_addmm
+    extra time of unfused_eager: 70.6 us. Model: 3 kernels x 8.4 us + 52.5 us = 77.7 us
+    extra time of unfused_addmm: 46.4 us. Model: 2 kernels x 8.4 us + 31.6 us = 48.4 us
+    swap: 50.9 us = the extra time of 1.1 calls of unfused_addmm
+    RMS error of fused         against fp32: 0.23% of the output, 23.4% of the adapter part x @ A @ B
+    RMS error of unfused_eager against fp32: 0.23% of the output, 23.4% of the adapter part x @ A @ B
+    RMS error of unfused_addmm against fp32: 0.23% of the output, 23.4% of the adapter part x @ A @ B
+    Parts of the error, as a fraction of the adapter part, computed in fp32: W' in bf16 16.6%, x @ W rounded to bf16 16.6%, the output rounded to bf16 16.6%
+    kernels of fused        : ['Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT']
+    kernels of unfused_eager: ['Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT', 'nvjet_sm90_tst_32x64_64x16_1x4_h_bz_NNN', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT', 'void at::native::vectorized_elementwise_kernel<8, at::native']
+    kernels of unfused_addmm: ['Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT', 'nvjet_sm90_tst_32x64_64x16_1x4_h_bz_NNN', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_badd_coopA_NNT']
+    kernels of swap         : ['Memcpy DtoD (Device -> Device)', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_badd_coopA_NNT']
+
+  rank 16 m=32768
+    GPU time: fused 1509.2 us   unfused_eager 2003.8 us   unfused_addmm 1830.9 us   swap 50.8 us   fused is 1.33x faster than unfused_eager and 1.21x faster than unfused_addmm
+    extra time of unfused_eager: 494.6 us. Model: 3 kernels x 8.4 us + 419.4 us = 444.6 us
+    extra time of unfused_addmm: 321.8 us. Model: 2 kernels x 8.4 us + 252.6 us = 269.4 us
+    swap: 50.8 us = the extra time of 0.2 calls of unfused_addmm
+    RMS error of fused         against fp32: 0.23% of the output, 23.5% of the adapter part x @ A @ B
+    RMS error of unfused_eager against fp32: 0.23% of the output, 23.5% of the adapter part x @ A @ B
+    RMS error of unfused_addmm against fp32: 0.23% of the output, 23.5% of the adapter part x @ A @ B
+    Parts of the error, as a fraction of the adapter part, computed in fp32: W' in bf16 16.6%, x @ W rounded to bf16 16.6%, the output rounded to bf16 16.6%
+    kernels of fused        : ['Memset (Device)', 'nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN']
+    kernels of unfused_eager: ['Memset (Device)', 'nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN', 'nvjet_sm90_tst_32x256_64x5_1x2_h_bz_NNN', 'Memset (Device)', 'nvjet_sm90_tst_128x192_64x5_2x1_v_bz_coopB_NNN', 'void at::native::vectorized_elementwise_kernel<8, at::native']
+    kernels of unfused_addmm: ['Memset (Device)', 'nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN', 'nvjet_sm90_tst_32x256_64x5_1x2_h_bz_NNN', 'Memset (Device)', 'nvjet_sm90_tst_128x192_64x5_2x1_v_badd_coopB_NNN']
+    kernels of swap         : ['Memcpy DtoD (Device -> Device)', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_badd_coopA_NNT']
+
+rank 64: rms(A @ B) / rms(W) = 0.0100. RMS error of W' - W against A @ B: 16.6% (W' from the bf16 addmm), 16.6% (W' rounded from an fp32 merge)
+
+  rank 64 m=16
+    GPU time: fused 19.5 us   unfused_eager 34.4 us   unfused_addmm 31.8 us   swap 50.0 us   fused is 1.77x faster than unfused_eager and 1.63x faster than unfused_addmm
+    extra time of unfused_eager: 15.0 us. Model: 3 kernels x 8.4 us + 0.5 us = 25.7 us
+    extra time of unfused_addmm: 12.4 us. Model: 2 kernels x 8.4 us + 0.5 us = 17.3 us
+    swap: 50.0 us = the extra time of 4.1 calls of unfused_addmm
+    RMS error of fused         against fp32: 0.23% of the output, 23.9% of the adapter part x @ A @ B
+    RMS error of unfused_eager against fp32: 0.23% of the output, 23.7% of the adapter part x @ A @ B
+    RMS error of unfused_addmm against fp32: 0.23% of the output, 23.7% of the adapter part x @ A @ B
+    Parts of the error, as a fraction of the adapter part, computed in fp32: W' in bf16 16.9%, x @ W rounded to bf16 16.8%, the output rounded to bf16 16.8%
+    kernels of fused        : ['nvjet_sm90_tst_128x16_64x11_4x1_v_bz_splitK_NNT', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_']
+    kernels of unfused_eager: ['nvjet_sm90_tst_128x16_64x11_4x1_v_bz_splitK_NNT', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_64x16_64x16_1x1_h_bz_splitK_NNT', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_64x8_64x16_1x2_h_bz_NNT', 'void at::native::vectorized_elementwise_kernel<8, at::native']
+    kernels of unfused_addmm: ['nvjet_sm90_tst_128x16_64x11_4x1_v_bz_splitK_NNT', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_64x16_64x16_1x1_h_bz_splitK_NNT', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_64x8_64x16_1x2_h_badd_NNT']
+    kernels of swap         : ['Memcpy DtoD (Device -> Device)', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_badd_coopA_NNT']
+
+  rank 64 m=512
+    GPU time: fused 27.9 us   unfused_eager 47.9 us   unfused_addmm 43.2 us   swap 50.0 us   fused is 1.71x faster than unfused_eager and 1.54x faster than unfused_addmm
+    extra time of unfused_eager: 19.9 us. Model: 3 kernels x 8.4 us + 6.9 us = 32.1 us
+    extra time of unfused_addmm: 15.2 us. Model: 2 kernels x 8.4 us + 4.3 us = 21.1 us
+    swap: 50.0 us = the extra time of 3.3 calls of unfused_addmm
+    RMS error of fused         against fp32: 0.23% of the output, 23.4% of the adapter part x @ A @ B
+    RMS error of unfused_eager against fp32: 0.24% of the output, 23.4% of the adapter part x @ A @ B
+    RMS error of unfused_addmm against fp32: 0.24% of the output, 23.4% of the adapter part x @ A @ B
+    Parts of the error, as a fraction of the adapter part, computed in fp32: W' in bf16 16.6%, x @ W rounded to bf16 16.6%, the output rounded to bf16 16.6%
+    kernels of fused        : ['nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT']
+    kernels of unfused_eager: ['nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT', 'nvjet_sm90_tst_32x64_64x16_2x4_h_bz_splitK_NNN', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT', 'void at::native::vectorized_elementwise_kernel<8, at::native']
+    kernels of unfused_addmm: ['nvjet_sm90_tst_128x128_64x6_2x1_v_bz_NNT', 'nvjet_sm90_tst_32x64_64x16_2x4_h_bz_splitK_NNN', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_', 'nvjet_sm90_tst_128x128_64x6_2x1_v_badd_NNT']
+    kernels of swap         : ['Memcpy DtoD (Device -> Device)', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_badd_coopA_NNT']
+
+  rank 64 m=4096
+    GPU time: fused 181.6 us   unfused_eager 251.8 us   unfused_addmm 227.8 us   swap 49.9 us   fused is 1.39x faster than unfused_eager and 1.25x faster than unfused_addmm
+    extra time of unfused_eager: 70.2 us. Model: 3 kernels x 8.4 us + 53.0 us = 78.2 us
+    extra time of unfused_addmm: 46.1 us. Model: 2 kernels x 8.4 us + 32.1 us = 48.9 us
+    swap: 49.9 us = the extra time of 1.1 calls of unfused_addmm
+    RMS error of fused         against fp32: 0.23% of the output, 23.6% of the adapter part x @ A @ B
+    RMS error of unfused_eager against fp32: 0.23% of the output, 23.6% of the adapter part x @ A @ B
+    RMS error of unfused_addmm against fp32: 0.23% of the output, 23.6% of the adapter part x @ A @ B
+    Parts of the error, as a fraction of the adapter part, computed in fp32: W' in bf16 16.7%, x @ W rounded to bf16 16.7%, the output rounded to bf16 16.7%
+    kernels of fused        : ['Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT']
+    kernels of unfused_eager: ['Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT', 'nvjet_sm90_tst_32x64_64x16_2x1_v_bz_NNN', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT', 'void at::native::vectorized_elementwise_kernel<8, at::native']
+    kernels of unfused_addmm: ['Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT', 'nvjet_sm90_tst_32x64_64x16_2x1_v_bz_NNN', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_badd_coopA_NNT']
+    kernels of swap         : ['Memcpy DtoD (Device -> Device)', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_badd_coopA_NNT']
+
+  rank 64 m=32768
+    GPU time: fused 1512.4 us   unfused_eager 2013.6 us   unfused_addmm 1874.5 us   swap 50.0 us   fused is 1.33x faster than unfused_eager and 1.24x faster than unfused_addmm
+    extra time of unfused_eager: 501.2 us. Model: 3 kernels x 8.4 us + 421.6 us = 446.8 us
+    extra time of unfused_addmm: 362.0 us. Model: 2 kernels x 8.4 us + 254.8 us = 271.6 us
+    swap: 50.0 us = the extra time of 0.1 calls of unfused_addmm
+    RMS error of fused         against fp32: 0.23% of the output, 23.5% of the adapter part x @ A @ B
+    RMS error of unfused_eager against fp32: 0.24% of the output, 23.5% of the adapter part x @ A @ B
+    RMS error of unfused_addmm against fp32: 0.24% of the output, 23.5% of the adapter part x @ A @ B
+    Parts of the error, as a fraction of the adapter part, computed in fp32: W' in bf16 16.6%, x @ W rounded to bf16 16.6%, the output rounded to bf16 16.6%
+    kernels of fused        : ['Memset (Device)', 'nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN']
+    kernels of unfused_eager: ['Memset (Device)', 'nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN', 'nvjet_sm90_tst_64x256_64x5_1x2_h_bz_NNN', 'Memset (Device)', 'nvjet_sm90_tst_128x192_64x5_2x1_v_bz_coopB_NNN', 'void at::native::vectorized_elementwise_kernel<8, at::native']
+    kernels of unfused_addmm: ['Memset (Device)', 'nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN', 'nvjet_sm90_tst_64x256_64x5_1x2_h_bz_NNN', 'Memset (Device)', 'nvjet_sm90_tst_128x192_64x5_2x1_v_badd_coopB_NNN']
+    kernels of swap         : ['Memcpy DtoD (Device -> Device)', 'Memset (Device)', 'nvjet_sm90_tst_256x128_64x4_1x2_h_badd_coopA_NNT']
+
+extra time of unfused_addmm (us), and the rank-free traffic m(k + 2n) at the HBM read and write roofs:
+  m=   16  rank 16:    12.3  rank 64:    12.4  rank 64 / rank 16: 1.00  m(k + 2n) traffic:     0.1
+  m=  512  rank 16:    15.2  rank 64:    15.2  rank 64 / rank 16: 1.00  m(k + 2n) traffic:     3.9
+  m= 4096  rank 16:    46.4  rank 64:    46.1  rank 64 / rank 16: 1.00  m(k + 2n) traffic:    31.5
+  m=32768  rank 16:   321.8  rank 64:   362.0  rank 64 / rank 16: 1.13  m(k + 2n) traffic:   251.8

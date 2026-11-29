@@ -82,10 +82,10 @@ so "both are compute bound" is wrong.
 - Define each term at first use (for example "ridge point").
 - Say where each number comes from. Hardware figures are the published ones, and the post says so.
 - Every number in a table must match the source data. Compare against the source file again after every edit.
-  The benchmark data is in `~/work/steph-prototypes`.
+  The benchmark code and data are in `libs/<project>/` (see `libs/README.md`).
 - A sentence about a ratio must match what the plot shows. If they disagree, fix the cause. Do not hide it.
 - State precision, hardware and shapes next to each benchmark, and how it ran: timing method, warm-up, options.
-  The benchmark code must live in a repo. Name that repo in the post if it is not this one.
+  The benchmark code must live in `libs/`. Link to its files on GitHub from the post.
 
 ### Code, tables and plots
 

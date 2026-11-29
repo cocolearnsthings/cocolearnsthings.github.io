@@ -1,0 +1,4646 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "rounds": 5,
+  "run_reports": {
+    "square": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "torch": "2.13.0+cu130",
+      "rounds": 5,
+      "fixed_config": null,
+      "source_sha256": {
+        "lib/cuda_fused/fused_sum.cu": "6ae063fc80b56cd137f3f5447208cc85f33c2313f6ccfa55946e850d8e12e919",
+        "lib/cuda_fused/__init__.py": "e2a6969672c07d36b4af182fac1a200a2ea96facf0f87de42df6f6fc4a1ee429",
+        "lib/triton_fused/__init__.py": "5f433bc9e2ca1bca63678482b500ecf815777fae79941f7e65e0f8dde853d5aa",
+        "experiments/cuda_calibration.py": "9c21dda38ea9a0c63f60b22869eb9303c05dd87fc5f2a64754a0178cfd13d985",
+        "lib/cuda_fused/skinny.cuh": "71c3fea585226b7a6c9648928923b35cf3bd85dadcfac06c1dc68f46216b6cbb",
+        "lib/cuda_fused/square.cuh": "058bf5403ebe871330ede2cd7c75fe2941df2e85ae1d98b7f0401d5e3c210e82"
+      }
+    },
+    "skinny": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "torch": "2.13.0+cu130",
+      "rounds": 5,
+      "fixed_config": null,
+      "source_sha256": {
+        "lib/cuda_fused/fused_sum.cu": "856ee712ec6f2d4f48de23bc19d93eef4c3d7f9a594145ccb6bce415448180fa",
+        "lib/cuda_fused/__init__.py": "37fc9707f71b170ee709ed486611a1796fc68045ef2cc4db350a141cd7d64eef",
+        "lib/triton_fused/__init__.py": "5f433bc9e2ca1bca63678482b500ecf815777fae79941f7e65e0f8dde853d5aa",
+        "experiments/cuda_calibration.py": "9c21dda38ea9a0c63f60b22869eb9303c05dd87fc5f2a64754a0178cfd13d985",
+        "lib/cuda_fused/skinny.cuh": "71c3fea585226b7a6c9648928923b35cf3bd85dadcfac06c1dc68f46216b6cbb"
+      },
+      "excluded_shapes": [
+        {
+          "shape": [
+            16,
+            16384,
+            16384
+          ],
+          "reason": "GPU1 also hosted PID2162951 (experiments/all_variants.py check) during timing rounds from 2026-11-28 02:35:41 PST."
+        }
+      ]
+    },
+    "skinny_large": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "torch": "2.13.0+cu130",
+      "rounds": 5,
+      "fixed_config": null,
+      "source_sha256": {
+        "lib/cuda_fused/fused_sum.cu": "6ae063fc80b56cd137f3f5447208cc85f33c2313f6ccfa55946e850d8e12e919",
+        "lib/cuda_fused/__init__.py": "e2a6969672c07d36b4af182fac1a200a2ea96facf0f87de42df6f6fc4a1ee429",
+        "lib/triton_fused/__init__.py": "5f433bc9e2ca1bca63678482b500ecf815777fae79941f7e65e0f8dde853d5aa",
+        "experiments/cuda_calibration.py": "9c21dda38ea9a0c63f60b22869eb9303c05dd87fc5f2a64754a0178cfd13d985",
+        "lib/cuda_fused/skinny.cuh": "71c3fea585226b7a6c9648928923b35cf3bd85dadcfac06c1dc68f46216b6cbb",
+        "lib/cuda_fused/square.cuh": "058bf5403ebe871330ede2cd7c75fe2941df2e85ae1d98b7f0401d5e3c210e82"
+      }
+    },
+    "square_small": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "torch": "2.13.0+cu130",
+      "rounds": 5,
+      "fixed_config": null,
+      "source_sha256": {
+        "lib/cuda_fused/fused_sum.cu": "e5633885242e069890ad50fc858c9604725338c750f21b0c1f08b8e1004eb260",
+        "lib/cuda_fused/__init__.py": "d310bd0856a7ede97e81f08298c2506cd3fc27edfaa5edefd4e782cfa91eaa8c",
+        "lib/triton_fused/__init__.py": "5f433bc9e2ca1bca63678482b500ecf815777fae79941f7e65e0f8dde853d5aa",
+        "experiments/cuda_calibration.py": "9eea45112e89fc786dc341a5a7dda1d0509c7e66641f9be96e6356adefd2144a",
+        "lib/cuda_fused/skinny.cuh": "71c3fea585226b7a6c9648928923b35cf3bd85dadcfac06c1dc68f46216b6cbb",
+        "lib/cuda_fused/square.cuh": "749ee70949cc76327741ba5ea168f64a015d4d4c4646bf85a846751f182d4613"
+      }
+    }
+  },
+  "rows": [
+    {
+      "variant": "eager_sum",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0022297243122011423,
+      "gpu_ms_rounds": [
+        0.015039999969303608,
+        0.015184000134468079,
+        0.014911999925971031,
+        0.014864000026136637,
+        0.014800000004470348
+      ],
+      "wall_ms_rounds": [
+        0.026955566136166453,
+        0.027934566605836153,
+        0.02921993339744707,
+        0.028014600199336808,
+        0.028252599683279794
+      ],
+      "ms": 0.014911999925971031,
+      "wall_ms": 0.028014600199336808,
+      "kernels": [
+        "void at::native::vectorized_elementwise_kernel<8, at::native",
+        "nvjet_sm90_tst_128x64_64x8_1x2_h_bz_NNT"
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "ref_cublas",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.003110841615125537,
+      "gpu_ms_rounds": [
+        0.010768000036478043,
+        0.01089600007981062,
+        0.010704000014811754,
+        0.011152000166475773,
+        0.010735999792814255
+      ],
+      "wall_ms_rounds": [
+        0.01620443460221092,
+        0.015841666997099917,
+        0.016674034607907135,
+        0.016019332300250728,
+        0.01734636607579887
+      ],
+      "ms": 0.010768000036478043,
+      "wall_ms": 0.01620443460221092,
+      "kernels": [
+        "nvjet_sm90_tst_128x64_64x8_1x2_h_bz_NNT"
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "ref_cuda_fixed",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.003110841615125537,
+      "gpu_ms_rounds": [
+        0.014543999917805195,
+        0.014928000047802925,
+        0.014832000248134136,
+        0.01484800036996603,
+        0.014655999839305878
+      ],
+      "wall_ms_rounds": [
+        0.02853593323379755,
+        0.02676953251163165,
+        0.026530233056594927,
+        0.027146599798773725,
+        0.02614490028160314
+      ],
+      "cuda_config": "square_64x64x128_s2",
+      "cuda_tile": [
+        64,
+        64,
+        128
+      ],
+      "cuda_stages": 2,
+      "cuda_threads": 128,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 0,
+      "ms": 0.014832000248134136,
+      "wall_ms": 0.02676953251163165,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<0, 64, 64, 128, 2, "
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "cuda_sum_fixed",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0022297243122011423,
+      "gpu_ms_rounds": [
+        0.019007999449968338,
+        0.01926399953663349,
+        0.01926399953663349,
+        0.019039999693632126,
+        0.019328000023961067
+      ],
+      "wall_ms_rounds": [
+        0.028641933264831703,
+        0.028168268424148362,
+        0.029537634691223502,
+        0.02939863285670678,
+        0.02888160136838754
+      ],
+      "cuda_config": "square_64x64x128_s2",
+      "cuda_tile": [
+        64,
+        64,
+        128
+      ],
+      "cuda_stages": 2,
+      "cuda_threads": 128,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 0,
+      "ms": 0.01926399953663349,
+      "wall_ms": 0.02888160136838754,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<1, 64, 64, 128, 2, "
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "cuda_two_fixed",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.002232934348285198,
+      "gpu_ms_rounds": [
+        0.017136000096797943,
+        0.017103999853134155,
+        0.017023999243974686,
+        0.016863999888300896,
+        0.016912000253796577
+      ],
+      "wall_ms_rounds": [
+        0.029366965948914487,
+        0.02816026487077276,
+        0.028877299822246034,
+        0.02934329871398707,
+        0.029866300368060667
+      ],
+      "cuda_config": "square_64x64x128_s2",
+      "cuda_tile": [
+        64,
+        64,
+        128
+      ],
+      "cuda_stages": 2,
+      "cuda_threads": 128,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 0,
+      "ms": 0.017023999243974686,
+      "wall_ms": 0.02934329871398707,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<2, 64, 64, 128, 2, "
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "ref_triton_fixed",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.003110841615125537,
+      "gpu_ms_rounds": [
+        0.014560000039637089,
+        0.014479999896138906,
+        0.014576000161468983,
+        0.014384000096470118,
+        0.014448000118136406
+      ],
+      "wall_ms_rounds": [
+        0.03734959949118396,
+        0.05887890001758933,
+        0.034105065666760005,
+        0.032862367030854024,
+        0.03421573395219942
+      ],
+      "triton_config": {
+        "BLOCK_M": 64,
+        "BLOCK_N": 64,
+        "BLOCK_K": 128,
+        "GROUP_M": 8,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "ms": 0.014479999896138906,
+      "wall_ms": 0.03421573395219942,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "triton_sum_fixed",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0022297243122011423,
+      "gpu_ms_rounds": [
+        0.019711999222636223,
+        0.020128000527620316,
+        0.01990400068461895,
+        0.020192000083625317,
+        0.019999999552965164
+      ],
+      "wall_ms_rounds": [
+        0.032945999798054494,
+        0.03190533413241307,
+        0.034280732506886125,
+        0.03275036773023506,
+        0.034869066439568996
+      ],
+      "triton_config": {
+        "BLOCK_M": 64,
+        "BLOCK_N": 64,
+        "BLOCK_K": 128,
+        "GROUP_M": 8,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "ms": 0.019999999552965164,
+      "wall_ms": 0.032945999798054494,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "triton_two_fixed",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.002232934348285198,
+      "gpu_ms_rounds": [
+        0.01817600056529045,
+        0.01788800023496151,
+        0.017967999912798405,
+        0.017791999503970146,
+        0.018192000687122345
+      ],
+      "wall_ms_rounds": [
+        0.03276333445683122,
+        0.03374806644084553,
+        0.031893999160577856,
+        0.031827331986278296,
+        0.03111596646097799
+      ],
+      "triton_config": {
+        "BLOCK_M": 64,
+        "BLOCK_N": 64,
+        "BLOCK_K": 128,
+        "GROUP_M": 8,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "ms": 0.017967999912798405,
+      "wall_ms": 0.031893999160577856,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "ref_cuda_tuned",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.003110841615125537,
+      "gpu_ms_rounds": [
+        0.014592000283300877,
+        0.01476799976080656,
+        0.014655999839305878,
+        0.014560000039637089,
+        0.01470400020480156
+      ],
+      "wall_ms_rounds": [
+        0.011860565670455495,
+        0.012010233088706931,
+        0.012029934441670775,
+        0.012195932989319166,
+        0.012012933924173316
+      ],
+      "cuda_config": "square_64x64x128_s2",
+      "cuda_tile": [
+        64,
+        64,
+        128
+      ],
+      "cuda_stages": 2,
+      "cuda_threads": 128,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 0,
+      "cuda_mode": "single",
+      "cuda_tune_ms": {
+        "64x64x64": 0.026655999943614006,
+        "64x128x64": 0.028959999792277813,
+        "128x64x64": 0.0516160000115633,
+        "128x128x64": 0.03590400144457817,
+        "square_128x128x64_s2": 0.02006400004029274,
+        "square_256x128x64_s3": 0.0289920000359416,
+        "square_64x64x128_s2": 0.014783999882638454
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.02672000043094158,
+          0.026655999943614006,
+          0.026655999943614006
+        ],
+        "64x128x64": [
+          0.028991999104619026,
+          0.028959999792277813,
+          0.02855999954044819
+        ],
+        "128x64x64": [
+          0.051472000777721405,
+          0.0516160000115633,
+          0.05196800082921982
+        ],
+        "128x128x64": [
+          0.0358240008354187,
+          0.03590400144457817,
+          0.03611199930310249
+        ],
+        "square_128x128x64_s2": [
+          0.020191999152302742,
+          0.020015999674797058,
+          0.02006400004029274
+        ],
+        "square_256x128x64_s3": [
+          0.0289920000359416,
+          0.028960000723600388,
+          0.029152000322937965
+        ],
+        "square_64x64x128_s2": [
+          0.014783999882638454,
+          0.01473599998280406,
+          0.014879999682307243
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.014655999839305878,
+      "wall_ms": 0.012012933924173316,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<0, 64, 64, 128, 2, "
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "cuda_sum_tuned",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0022297243122011423,
+      "gpu_ms_rounds": [
+        0.018928000703454018,
+        0.01897599920630455,
+        0.019071999937295914,
+        0.019023999571800232,
+        0.019200000911951065
+      ],
+      "wall_ms_rounds": [
+        0.01668076729401946,
+        0.01662333185474078,
+        0.01661069885206719,
+        0.016651700328414638,
+        0.016895999821523826
+      ],
+      "cuda_config": "square_64x64x128_s2",
+      "cuda_tile": [
+        64,
+        64,
+        128
+      ],
+      "cuda_stages": 2,
+      "cuda_threads": 128,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 0,
+      "cuda_mode": "sum",
+      "cuda_tune_ms": {
+        "64x64x64": 0.051343999803066254,
+        "64x128x64": 0.07755200192332268,
+        "128x64x64": 0.056143999099731445,
+        "128x128x64": 0.08468799665570259,
+        "square_128x128x64_s2": 0.028144000098109245,
+        "square_256x128x64_s3": 0.0315839983522892,
+        "square_64x64x128_s2": 0.019279999658465385
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.051343999803066254,
+          0.05145600065588951,
+          0.051263999193906784
+        ],
+        "64x128x64": [
+          0.07742400094866753,
+          0.07755200192332268,
+          0.07763200253248215
+        ],
+        "128x64x64": [
+          0.05611199885606766,
+          0.05636800080537796,
+          0.056143999099731445
+        ],
+        "128x128x64": [
+          0.08468799665570259,
+          0.08456000313162804,
+          0.08471999689936638
+        ],
+        "square_128x128x64_s2": [
+          0.02822399977594614,
+          0.02812799997627735,
+          0.028144000098109245
+        ],
+        "square_256x128x64_s3": [
+          0.0315839983522892,
+          0.031727999448776245,
+          0.0315839983522892
+        ],
+        "square_64x64x128_s2": [
+          0.019231999292969704,
+          0.019328000023961067,
+          0.019279999658465385
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.019023999571800232,
+      "wall_ms": 0.016651700328414638,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<1, 64, 64, 128, 2, "
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "cuda_two_tuned",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.002232934348285198,
+      "gpu_ms_rounds": [
+        0.016992000862956047,
+        0.016815999522805214,
+        0.016896000131964684,
+        0.017008000053465366,
+        0.016976000741124153
+      ],
+      "wall_ms_rounds": [
+        0.014398000591124097,
+        0.014458967295164863,
+        0.014426966663450003,
+        0.014245632337406278,
+        0.01431796505736808
+      ],
+      "cuda_config": "square_64x64x128_s2",
+      "cuda_tile": [
+        64,
+        64,
+        128
+      ],
+      "cuda_stages": 2,
+      "cuda_threads": 128,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 0,
+      "cuda_mode": "two",
+      "cuda_tune_ms": {
+        "64x64x64": 0.05523199960589409,
+        "64x128x64": 0.03843200020492077,
+        "128x64x64": 0.033536000177264214,
+        "128x128x64": 0.046112000942230225,
+        "square_128x128x64_s2": 0.02521600015461445,
+        "square_256x128x64_s3": 0.03872000053524971,
+        "square_64x64x128_s2": 0.016944000497460365
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.055504001677036285,
+          0.05523199960589409,
+          0.055215999484062195
+        ],
+        "64x128x64": [
+          0.03851199895143509,
+          0.03843200020492077,
+          0.03819200024008751
+        ],
+        "128x64x64": [
+          0.03336000069975853,
+          0.033536000177264214,
+          0.03380800038576126
+        ],
+        "128x128x64": [
+          0.0461760014295578,
+          0.04588799923658371,
+          0.046112000942230225
+        ],
+        "square_128x128x64_s2": [
+          0.02526400052011013,
+          0.025119999423623085,
+          0.02521600015461445
+        ],
+        "square_256x128x64_s3": [
+          0.03872000053524971,
+          0.03872000053524971,
+          0.0387520007789135
+        ],
+        "square_64x64x128_s2": [
+          0.016863999888300896,
+          0.01696000061929226,
+          0.016944000497460365
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.016976000741124153,
+      "wall_ms": 0.014398000591124097,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<2, 64, 64, 128, 2, "
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "ref_triton_tuned",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.003110841615125537,
+      "gpu_ms_rounds": [
+        0.01169600011780858,
+        0.012095999903976917,
+        0.011919999960809946,
+        0.011376000009477139,
+        0.011711999773979187
+      ],
+      "wall_ms_rounds": [
+        0.044598799043645464,
+        0.04493396651620666,
+        0.04656699990543226,
+        0.0450836339344581,
+        0.04906236620930334
+      ],
+      "triton_config": "BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [],
+      "ms": 0.011711999773979187,
+      "wall_ms": 0.0450836339344581,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "triton_sum_tuned",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0022297243122011423,
+      "gpu_ms_rounds": [
+        0.017855999991297722,
+        0.017855999991297722,
+        0.01809599995613098,
+        0.018112000077962875,
+        0.018160000443458557
+      ],
+      "wall_ms_rounds": [
+        0.044752632190162935,
+        0.045997967633108296,
+        0.04466596680382887,
+        0.045768633329619966,
+        0.044394267024472356
+      ],
+      "triton_config": "BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 0.01809599995613098,
+      "wall_ms": 0.044752632190162935,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "triton_two_tuned",
+      "m": 1024,
+      "k": 1024,
+      "n": 1024,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.002232934348285198,
+      "gpu_ms_rounds": [
+        0.017055999487638474,
+        0.016768000088632107,
+        0.016847999766469002,
+        0.016896000131964684,
+        0.01692800037562847
+      ],
+      "wall_ms_rounds": [
+        0.0468583331288149,
+        0.04677633405663073,
+        0.046404332776243486,
+        0.04615299985744059,
+        0.04600929872443279
+      ],
+      "triton_config": "BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 0.016896000131964684,
+      "wall_ms": 0.046404332776243486,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square_small"
+    },
+    {
+      "variant": "eager_sum",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.001981857931241393,
+      "gpu_ms_rounds": [
+        0.22735999524593353,
+        0.2240000069141388,
+        0.22411199659109116,
+        0.22606399655342102,
+        0.22417599707841873
+      ],
+      "wall_ms_rounds": [
+        0.2199861997117599,
+        0.22019796694318453,
+        0.2125838325203707,
+        0.21330543289271495,
+        0.21665549914663038
+      ],
+      "ms": 0.22417599707841873,
+      "wall_ms": 0.21665549914663038,
+      "kernels": [
+        "void at::native::vectorized_elementwise_kernel<8, at::native",
+        "Memset (Device)",
+        "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_cublas",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0025252357590943575,
+      "gpu_ms_rounds": [
+        0.19672000408172607,
+        0.19788800179958344,
+        0.1977279931306839,
+        0.19935999810695648,
+        0.198512002825737
+      ],
+      "wall_ms_rounds": [
+        0.17984743462875485,
+        0.1806168002076447,
+        0.18951699991400042,
+        0.1866652339231223,
+        0.18174143236440918
+      ],
+      "ms": 0.19788800179958344,
+      "wall_ms": 0.18174143236440918,
+      "kernels": [
+        "Memset (Device)",
+        "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_cuda_fixed",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0025252357590943575,
+      "gpu_ms_rounds": [
+        0.2916959971189499,
+        0.2963840067386627,
+        0.2966720014810562,
+        0.29444800317287445,
+        0.29651200771331787
+      ],
+      "wall_ms_rounds": [
+        0.2890910002558182,
+        0.2912907996991028,
+        0.2910611336119473,
+        0.28974669985473156,
+        0.29100766599488753
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "ms": 0.2963840067386627,
+      "wall_ms": 0.29100766599488753,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<0, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_sum_fixed",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.001981857931241393,
+      "gpu_ms_rounds": [
+        0.34060800075531006,
+        0.34433600306510925,
+        0.3351359963417053,
+        0.342848002910614,
+        0.33721600472927094
+      ],
+      "wall_ms_rounds": [
+        0.33755209879018366,
+        0.3339710334936778,
+        0.32889793316523236,
+        0.33219923498108983,
+        0.33420390100218356
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "ms": 0.34060800075531006,
+      "wall_ms": 0.3339710334936778,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<1, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_two_fixed",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.001985330833122134,
+      "gpu_ms_rounds": [
+        0.4808319956064224,
+        0.48129600286483765,
+        0.4777279943227768,
+        0.4728799909353256,
+        0.48444800078868866
+      ],
+      "wall_ms_rounds": [
+        0.4639400673719744,
+        0.46506513220568496,
+        0.45978736598044634,
+        0.46030259885204333,
+        0.4657562666883071
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "ms": 0.4808319956064224,
+      "wall_ms": 0.4639400673719744,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<2, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_triton_fixed",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0025252357590943575,
+      "gpu_ms_rounds": [
+        0.22385600209236145,
+        0.2316960021853447,
+        0.21775999665260315,
+        0.22668799757957458,
+        0.22041599452495575
+      ],
+      "wall_ms_rounds": [
+        0.20751699921675026,
+        0.21073640091344714,
+        0.2100364324481537,
+        0.21743619969735542,
+        0.2081876329611987
+      ],
+      "triton_config": {
+        "BLOCK_M": 256,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "ms": 0.22385600209236145,
+      "wall_ms": 0.2100364324481537,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_sum_fixed",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.001981857931241393,
+      "gpu_ms_rounds": [
+        0.3632960021495819,
+        0.34332799911499023,
+        0.3415679931640625,
+        0.3436319977045059,
+        0.3500159978866577
+      ],
+      "wall_ms_rounds": [
+        0.3433674341067672,
+        0.33756543416529894,
+        0.33736740006133914,
+        0.3378070658072829,
+        0.3451958007644862
+      ],
+      "triton_config": {
+        "BLOCK_M": 256,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "ms": 0.3436319977045059,
+      "wall_ms": 0.3378070658072829,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_two_fixed",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.001985330833122134,
+      "gpu_ms_rounds": [
+        0.3999359905719757,
+        0.40004800260066986,
+        0.40670400857925415,
+        0.4020159989595413,
+        0.4020480066537857
+      ],
+      "wall_ms_rounds": [
+        0.37858050006131333,
+        0.3749369003344327,
+        0.37708463496528566,
+        0.37645843306866783,
+        0.37864413267622393
+      ],
+      "triton_config": {
+        "BLOCK_M": 256,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "ms": 0.4020159989595413,
+      "wall_ms": 0.37708463496528566,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_cuda_tuned",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0025252357590943575,
+      "gpu_ms_rounds": [
+        0.2826879918575287,
+        0.2818560004234314,
+        0.2857919931411743,
+        0.28201600909233093,
+        0.28278400003910065
+      ],
+      "wall_ms_rounds": [
+        0.2855063008610159,
+        0.28439030090036493,
+        0.2852082659956068,
+        0.2841639332473278,
+        0.2851612342055887
+      ],
+      "cuda_config": "square_128x128x64_s2",
+      "cuda_tile": [
+        128,
+        128,
+        64
+      ],
+      "cuda_stages": 2,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 0,
+      "cuda_mode": "single",
+      "cuda_tune_ms": {
+        "64x64x64": 0.6784319877624512,
+        "64x128x64": 0.6634560227394104,
+        "128x64x64": 1.122704029083252,
+        "128x128x64": 0.48071999847888947,
+        "square_128x128x64_s2": 0.28201599419116974,
+        "square_256x128x64_s3": 0.28654399514198303
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.6778720021247864,
+          0.6784319877624512,
+          0.6820959746837616
+        ],
+        "64x128x64": [
+          0.6634560227394104,
+          0.663023978471756,
+          0.666047990322113
+        ],
+        "128x64x64": [
+          1.1208800077438354,
+          1.122704029083252,
+          1.1331679821014404
+        ],
+        "128x128x64": [
+          0.47731201350688934,
+          0.4814399927854538,
+          0.48071999847888947
+        ],
+        "square_128x128x64_s2": [
+          0.2825919985771179,
+          0.2812480032444,
+          0.28201599419116974
+        ],
+        "square_256x128x64_s3": [
+          0.28654399514198303,
+          0.28654399514198303,
+          0.2892960011959076
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.2826879918575287,
+      "wall_ms": 0.2851612342055887,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<0, 128, 128, 64, 2,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_sum_tuned",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.001981857931241393,
+      "gpu_ms_rounds": [
+        0.3490080088376999,
+        0.35180801153182983,
+        0.3482080101966858,
+        0.35126399993896484,
+        0.3495679944753647
+      ],
+      "wall_ms_rounds": [
+        0.33508036673689884,
+        0.33440269956675667,
+        0.3351234326449533,
+        0.3481452663739522,
+        0.3342279000207782
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "cuda_mode": "sum",
+      "cuda_tune_ms": {
+        "64x64x64": 1.280016005039215,
+        "64x128x64": 2.241647958755493,
+        "128x64x64": 1.2076640129089355,
+        "128x128x64": 1.2418080568313599,
+        "square_128x128x64_s2": 0.41542400419712067,
+        "square_256x128x64_s3": 0.32391999661922455
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          1.2816799879074097,
+          1.280016005039215,
+          1.2793279886245728
+        ],
+        "64x128x64": [
+          2.2520639896392822,
+          2.241647958755493,
+          2.240367889404297
+        ],
+        "128x64x64": [
+          1.2148640155792236,
+          1.2060160040855408,
+          1.2076640129089355
+        ],
+        "128x128x64": [
+          1.245519995689392,
+          1.2404159903526306,
+          1.2418080568313599
+        ],
+        "square_128x128x64_s2": [
+          0.41542400419712067,
+          0.4160799980163574,
+          0.4144960045814514
+        ],
+        "square_256x128x64_s3": [
+          0.324879989027977,
+          0.323743999004364,
+          0.32391999661922455
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.3495679944753647,
+      "wall_ms": 0.33508036673689884,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<1, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_two_tuned",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.001985330833122134,
+      "gpu_ms_rounds": [
+        0.43459199368953705,
+        0.44412799179553986,
+        0.42641599476337433,
+        0.4379040002822876,
+        0.43535999953746796
+      ],
+      "wall_ms_rounds": [
+        0.41530993379031617,
+        0.4138770008770128,
+        0.4145799670368433,
+        0.41512926497186226,
+        0.41329653273957473
+      ],
+      "cuda_config": "square_128x128x64_s2",
+      "cuda_tile": [
+        128,
+        128,
+        64
+      ],
+      "cuda_stages": 2,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 0,
+      "cuda_mode": "two",
+      "cuda_tune_ms": {
+        "64x64x64": 1.664400041103363,
+        "64x128x64": 1.057695984840393,
+        "128x64x64": 0.9115520119667053,
+        "128x128x64": 0.7047359943389893,
+        "square_128x128x64_s2": 0.41363199055194855,
+        "square_256x128x64_s3": 0.453792005777359
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          1.664400041103363,
+          1.6657440066337585,
+          1.6633599996566772
+        ],
+        "64x128x64": [
+          1.0535520315170288,
+          1.057695984840393,
+          1.059727966785431
+        ],
+        "128x64x64": [
+          0.9038559794425964,
+          0.9117760062217712,
+          0.9115520119667053
+        ],
+        "128x128x64": [
+          0.7058559954166412,
+          0.7047359943389893,
+          0.7025920152664185
+        ],
+        "square_128x128x64_s2": [
+          0.41579198837280273,
+          0.4113439917564392,
+          0.41363199055194855
+        ],
+        "square_256x128x64_s3": [
+          0.453792005777359,
+          0.45396800339221954,
+          0.4531039893627167
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.43535999953746796,
+      "wall_ms": 0.4145799670368433,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<2, 128, 128, 64, 2,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_triton_tuned",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0025252357590943575,
+      "gpu_ms_rounds": [
+        0.19832000136375427,
+        0.20083200186491013,
+        0.20094399899244308,
+        0.1995680034160614,
+        0.2016959935426712
+      ],
+      "wall_ms_rounds": [
+        0.1917719996223847,
+        0.19106503459624946,
+        0.1914849989892294,
+        0.19280169896471003,
+        0.19317299981291094
+      ],
+      "triton_config": "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+      "triton_configs_skipped": [],
+      "ms": 0.20083200186491013,
+      "wall_ms": 0.1917719996223847,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_sum_tuned",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.001981857931241393,
+      "gpu_ms_rounds": [
+        0.34248000383377075,
+        0.3399679958820343,
+        0.3383679986000061,
+        0.3386560082435608,
+        0.34891200065612793
+      ],
+      "wall_ms_rounds": [
+        0.3366929672968884,
+        0.3354903989626716,
+        0.33508799970149994,
+        0.335144333075732,
+        0.33923899948907393
+      ],
+      "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 0.3399679958820343,
+      "wall_ms": 0.3354903989626716,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_two_tuned",
+      "m": 4096,
+      "k": 4096,
+      "n": 4096,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.001985330833122134,
+      "gpu_ms_rounds": [
+        0.4022879898548126,
+        0.3935519903898239,
+        0.39640000462532043,
+        0.3919360041618347,
+        0.40268799662590027
+      ],
+      "wall_ms_rounds": [
+        0.37787759987016517,
+        0.38429010116184753,
+        0.37808763251329464,
+        0.3771521325688809,
+        0.381505200251316
+      ],
+      "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 0.39640000462532043,
+      "wall_ms": 0.37808763251329464,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "eager_sum",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0019631357863545418,
+      "gpu_ms_rounds": [
+        1.6955360174179077,
+        1.7010080218315125,
+        1.701807975769043,
+        1.7147679924964905,
+        1.7123839855194092
+      ],
+      "wall_ms_rounds": [
+        1.7029026329206924,
+        1.6646439675241709,
+        1.6911630344111472,
+        1.6810928005725145,
+        1.6540404331559937
+      ],
+      "ms": 1.701807975769043,
+      "wall_ms": 1.6810928005725145,
+      "kernels": [
+        "void at::native::vectorized_elementwise_kernel<8, at::native",
+        "Memset (Device)",
+        "nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_NNT"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_cublas",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0027347926516085863,
+      "gpu_ms_rounds": [
+        1.5544960498809814,
+        1.6080960035324097,
+        1.5996479988098145,
+        1.5494719743728638,
+        1.620192050933838
+      ],
+      "wall_ms_rounds": [
+        1.5143180673476309,
+        1.5545396328282852,
+        1.5521837670045595,
+        1.5443803005230923,
+        1.5487144002690911
+      ],
+      "ms": 1.5996479988098145,
+      "wall_ms": 1.5487144002690911,
+      "kernels": [
+        "Memset (Device)",
+        "nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_NNT"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_cuda_fixed",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0027347926516085863,
+      "gpu_ms_rounds": [
+        2.1240639686584473,
+        2.1919679641723633,
+        2.174399971961975,
+        2.161776065826416,
+        2.1626399755477905
+      ],
+      "wall_ms_rounds": [
+        2.208321134094149,
+        2.2033173008821905,
+        2.191873866831884,
+        2.1929038649735353,
+        2.1928406320512295
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "ms": 2.1626399755477905,
+      "wall_ms": 2.1929038649735353,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<0, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_sum_fixed",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0019631357863545418,
+      "gpu_ms_rounds": [
+        2.556688070297241,
+        2.5393279790878296,
+        2.5650880336761475,
+        2.6048320531845093,
+        2.559599995613098
+      ],
+      "wall_ms_rounds": [
+        2.637847033717359,
+        2.6009769663990787,
+        2.624933567130938,
+        2.6426869347536317,
+        2.6179274990378567
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "ms": 2.559599995613098,
+      "wall_ms": 2.624933567130938,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<1, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_two_fixed",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0019719847477972507,
+      "gpu_ms_rounds": [
+        3.6906880140304565,
+        3.6599040031433105,
+        3.696976065635681,
+        3.6922720670700073,
+        3.692431926727295
+      ],
+      "wall_ms_rounds": [
+        3.7982094334438443,
+        3.7543275335337967,
+        3.7813017319422215,
+        3.7923869657485434,
+        3.8065965675438442
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "ms": 3.6922720670700073,
+      "wall_ms": 3.7923869657485434,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<2, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_triton_fixed",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0027347926516085863,
+      "gpu_ms_rounds": [
+        1.7623519897460938,
+        1.7793920040130615,
+        1.7479040026664734,
+        1.8008320331573486,
+        1.8011199831962585
+      ],
+      "wall_ms_rounds": [
+        1.7547630666134257,
+        1.7446212994400412,
+        1.7280958010815084,
+        1.7761981347575784,
+        1.7742065984445314
+      ],
+      "triton_config": {
+        "BLOCK_M": 256,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "ms": 1.7793920040130615,
+      "wall_ms": 1.7547630666134257,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_sum_fixed",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0019631357863545418,
+      "gpu_ms_rounds": [
+        2.7774720191955566,
+        2.7739200592041016,
+        2.786512017250061,
+        2.783967971801758,
+        2.759760022163391
+      ],
+      "wall_ms_rounds": [
+        2.83627116587013,
+        2.831072466991221,
+        2.8626918676309288,
+        2.82083996765626,
+        2.813273532471309
+      ],
+      "triton_config": {
+        "BLOCK_M": 256,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "ms": 2.7774720191955566,
+      "wall_ms": 2.831072466991221,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_two_fixed",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0019719847477972507,
+      "gpu_ms_rounds": [
+        3.251871943473816,
+        3.1891359090805054,
+        3.245584011077881,
+        3.2450720071792603,
+        3.2423840761184692
+      ],
+      "wall_ms_rounds": [
+        3.2940956337066987,
+        3.3756642000904926,
+        3.30822949957413,
+        3.3576372001941004,
+        3.2812329668862126
+      ],
+      "triton_config": {
+        "BLOCK_M": 256,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "ms": 3.2450720071792603,
+      "wall_ms": 3.30822949957413,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_cuda_tuned",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0027347926516085863,
+      "gpu_ms_rounds": [
+        2.1735039949417114,
+        2.176095962524414,
+        2.1830400228500366,
+        2.1522079706192017,
+        2.1759040355682373
+      ],
+      "wall_ms_rounds": [
+        2.1983439316196987,
+        2.2128794672122845,
+        2.183414665826907,
+        2.2201167671786,
+        2.2111927003910146
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "cuda_mode": "single",
+      "cuda_tune_ms": {
+        "64x64x64": 5.107840061187744,
+        "64x128x64": 4.995376110076904,
+        "128x64x64": 7.426239967346191,
+        "128x128x64": 3.6058560609817505,
+        "square_128x128x64_s2": 2.1275359392166138,
+        "square_256x128x64_s3": 1.9902560114860535
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          5.085551977157593,
+          5.125040054321289,
+          5.107840061187744
+        ],
+        "64x128x64": [
+          4.995376110076904,
+          5.073855876922607,
+          4.9937920570373535
+        ],
+        "128x64x64": [
+          7.434720039367676,
+          7.426239967346191,
+          7.392672061920166
+        ],
+        "128x128x64": [
+          3.6058560609817505,
+          3.5219839811325073,
+          3.722048044204712
+        ],
+        "square_128x128x64_s2": [
+          2.126703977584839,
+          2.1275359392166138,
+          2.1383200883865356
+        ],
+        "square_256x128x64_s3": [
+          1.9627040028572083,
+          1.9902560114860535,
+          2.031327962875366
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 2.1759040355682373,
+      "wall_ms": 2.2111927003910146,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<0, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_sum_tuned",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0019631357863545418,
+      "gpu_ms_rounds": [
+        2.568719983100891,
+        2.5416160821914673,
+        2.5820480585098267,
+        2.5769280195236206,
+        2.5977760553359985
+      ],
+      "wall_ms_rounds": [
+        2.6137778671303145,
+        2.5933757987028607,
+        2.613187301903963,
+        2.5916315343541405,
+        2.6289690324726203
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "cuda_mode": "sum",
+      "cuda_tune_ms": {
+        "64x64x64": 9.01582384109497,
+        "64x128x64": 18.033120155334473,
+        "128x64x64": 8.351919651031494,
+        "128x128x64": 9.946815967559814,
+        "square_128x128x64_s2": 3.2445600032806396,
+        "square_256x128x64_s3": 2.2740960121154785
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          8.998672008514404,
+          9.092496395111084,
+          9.01582384109497
+        ],
+        "64x128x64": [
+          18.033120155334473,
+          18.019824028015137,
+          18.03761577606201
+        ],
+        "128x64x64": [
+          8.351919651031494,
+          8.416064262390137,
+          8.317552089691162
+        ],
+        "128x128x64": [
+          9.946815967559814,
+          9.90558385848999,
+          9.98206377029419
+        ],
+        "square_128x128x64_s2": [
+          3.245392084121704,
+          3.2445600032806396,
+          3.242799997329712
+        ],
+        "square_256x128x64_s3": [
+          2.2740960121154785,
+          2.2762879133224487,
+          2.2719839811325073
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 2.5769280195236206,
+      "wall_ms": 2.613187301903963,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<1, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_two_tuned",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0019719847477972507,
+      "gpu_ms_rounds": [
+        3.588592052459717,
+        3.6192959547042847,
+        3.5680320262908936,
+        3.5519518852233887,
+        3.579599976539612
+      ],
+      "wall_ms_rounds": [
+        3.5909904671522477,
+        3.6423688346985728,
+        3.6335469669817635,
+        3.67264246645694,
+        3.713374633419638
+      ],
+      "cuda_config": "square_128x128x64_s2",
+      "cuda_tile": [
+        128,
+        128,
+        64
+      ],
+      "cuda_stages": 2,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 0,
+      "cuda_mode": "two",
+      "cuda_tune_ms": {
+        "64x64x64": 12.541872024536133,
+        "64x128x64": 8.198912143707275,
+        "128x64x64": 7.018815994262695,
+        "128x128x64": 5.573967933654785,
+        "square_128x128x64_s2": 3.291440010070801,
+        "square_256x128x64_s3": 3.460767984390259
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          12.490351676940918,
+          12.58523178100586,
+          12.541872024536133
+        ],
+        "64x128x64": [
+          8.213103771209717,
+          8.186800003051758,
+          8.198912143707275
+        ],
+        "128x64x64": [
+          7.01910400390625,
+          7.018815994262695,
+          6.961519956588745
+        ],
+        "128x128x64": [
+          5.573967933654785,
+          5.466687917709351,
+          5.757712125778198
+        ],
+        "square_128x128x64_s2": [
+          3.4190720319747925,
+          3.291440010070801,
+          3.2784159183502197
+        ],
+        "square_256x128x64_s3": [
+          3.4569278955459595,
+          3.460767984390259,
+          3.482432007789612
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 3.579599976539612,
+      "wall_ms": 3.6423688346985728,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<2, 128, 128, 64, 2,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_triton_tuned",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0027347926516085863,
+      "gpu_ms_rounds": [
+        1.575103998184204,
+        1.6064159870147705,
+        1.5879999995231628,
+        1.6255040168762207,
+        1.606335997581482
+      ],
+      "wall_ms_rounds": [
+        1.6154592003052433,
+        1.575800433056429,
+        1.5700165007729083,
+        1.5647737328739215,
+        1.5923015016596764
+      ],
+      "triton_config": "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+      "triton_configs_skipped": [],
+      "ms": 1.606335997581482,
+      "wall_ms": 1.575800433056429,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_sum_tuned",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0019631357863545418,
+      "gpu_ms_rounds": [
+        2.760256052017212,
+        2.791088104248047,
+        2.760208010673523,
+        2.764832019805908,
+        2.794816017150879
+      ],
+      "wall_ms_rounds": [
+        2.831849065842107,
+        2.854425966506824,
+        2.8396800335031003,
+        2.86313520045951,
+        2.88003163295798
+      ],
+      "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 2.764832019805908,
+      "wall_ms": 2.854425966506824,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_two_tuned",
+      "m": 8192,
+      "k": 8192,
+      "n": 8192,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0019719847477972507,
+      "gpu_ms_rounds": [
+        3.2426559925079346,
+        3.24783992767334,
+        3.243167996406555,
+        3.2886080741882324,
+        3.247056007385254
+      ],
+      "wall_ms_rounds": [
+        3.2895848989331475,
+        3.3435032004490495,
+        3.33230800072973,
+        3.340482166580235,
+        3.318737066971759
+      ],
+      "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 3.247056007385254,
+      "wall_ms": 3.33230800072973,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "eager_sum",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0027537152636796236,
+      "gpu_ms_rounds": [
+        13.265759944915771,
+        13.263887882232666,
+        13.266831874847412,
+        13.267423629760742,
+        13.265552043914795
+      ],
+      "wall_ms_rounds": [
+        13.379142699219907,
+        13.346892866926888,
+        13.314273699264353,
+        13.315153965959325,
+        13.358874366773913
+      ],
+      "ms": 13.265759944915771,
+      "wall_ms": 13.346892866926888,
+      "kernels": [
+        "void at::native::vectorized_elementwise_kernel<8, at::native",
+        "Memset (Device)",
+        "nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_cublas",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0026247538626194,
+      "gpu_ms_rounds": [
+        12.888623714447021,
+        12.745232105255127,
+        12.745999813079834,
+        12.74561595916748,
+        12.74780797958374
+      ],
+      "wall_ms_rounds": [
+        12.945693331615379,
+        12.885421332127104,
+        12.949813333883261,
+        12.895221466897056,
+        12.911269433485964
+      ],
+      "ms": 12.745999813079834,
+      "wall_ms": 12.911269433485964,
+      "kernels": [
+        "Memset (Device)",
+        "nvjet_sm90_tst_192x192_64x3_2x1_v_bz_coopB_NNN"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_cuda_fixed",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0026247538626194,
+      "gpu_ms_rounds": [
+        16.871583938598633,
+        16.933072090148926,
+        16.953248023986816,
+        17.041407585144043,
+        16.987775802612305
+      ],
+      "wall_ms_rounds": [
+        17.040410932774346,
+        17.176428468277056,
+        17.114114800157648,
+        17.0588363679902,
+        17.13763503357768
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "ms": 16.953248023986816,
+      "wall_ms": 17.114114800157648,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<0, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_sum_fixed",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0027537152636796236,
+      "gpu_ms_rounds": [
+        19.91260814666748,
+        20.042287826538086,
+        20.224448204040527,
+        20.19796848297119,
+        20.147024154663086
+      ],
+      "wall_ms_rounds": [
+        20.270782633451745,
+        20.256096033457045,
+        20.230666066830356,
+        20.241841600121308,
+        20.282572133388992
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "ms": 20.147024154663086,
+      "wall_ms": 20.256096033457045,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<1, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_two_fixed",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0028080998454242945,
+      "gpu_ms_rounds": [
+        29.242976188659668,
+        29.31334400177002,
+        29.301376342773438,
+        29.301631927490234,
+        29.428959846496582
+      ],
+      "wall_ms_rounds": [
+        29.39787556727727,
+        29.497445799643174,
+        29.463200666941702,
+        29.474146468176816,
+        29.47090879897587
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "ms": 29.301631927490234,
+      "wall_ms": 29.47090879897587,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<2, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_triton_fixed",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0026247538626194,
+      "gpu_ms_rounds": [
+        14.098703861236572,
+        14.243199825286865,
+        14.22929573059082,
+        14.235376358032227,
+        14.232240200042725
+      ],
+      "wall_ms_rounds": [
+        14.293627665999034,
+        14.353920300103104,
+        14.378586700574184,
+        14.326207467820495,
+        14.282957866089419
+      ],
+      "triton_config": {
+        "BLOCK_M": 256,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "ms": 14.232240200042725,
+      "wall_ms": 14.326207467820495,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_sum_fixed",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0027537152636796236,
+      "gpu_ms_rounds": [
+        22.50803279876709,
+        22.51191997528076,
+        22.52395248413086,
+        22.622896194458008,
+        22.485631942749023
+      ],
+      "wall_ms_rounds": [
+        22.626935232741136,
+        22.599816200090572,
+        22.73735969987077,
+        22.655197467732552,
+        22.771433899955202
+      ],
+      "triton_config": {
+        "BLOCK_M": 256,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "ms": 22.51191997528076,
+      "wall_ms": 22.655197467732552,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_two_fixed",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0028080998454242945,
+      "gpu_ms_rounds": [
+        26.48180866241455,
+        26.46996784210205,
+        26.293360710144043,
+        26.482319831848145,
+        26.48323154449463
+      ],
+      "wall_ms_rounds": [
+        26.510729200284306,
+        26.4895951996247,
+        26.48737243337867,
+        26.42816333488251,
+        26.522827532608062
+      ],
+      "triton_config": {
+        "BLOCK_M": 256,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "ms": 26.48180866241455,
+      "wall_ms": 26.4895951996247,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_cuda_tuned",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0026247538626194,
+      "gpu_ms_rounds": [
+        16.930384635925293,
+        16.949488639831543,
+        16.873727798461914,
+        16.884079933166504,
+        16.892736434936523
+      ],
+      "wall_ms_rounds": [
+        17.05925963469781,
+        17.159566465610016,
+        17.165876599028707,
+        17.151173301196348,
+        17.14907829882577
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "cuda_mode": "single",
+      "cuda_tune_ms": {
+        "64x64x64": 45.14944076538086,
+        "64x128x64": 40.374847412109375,
+        "128x64x64": 59.24180793762207,
+        "128x128x64": 32.28647994995117,
+        "square_128x128x64_s2": 18.677376747131348,
+        "square_256x128x64_s3": 17.352880477905273
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          45.17815971374512,
+          44.81643295288086,
+          45.14944076538086
+        ],
+        "64x128x64": [
+          40.374847412109375,
+          41.878353118896484,
+          40.23667335510254
+        ],
+        "128x64x64": [
+          59.24153518676758,
+          59.24180793762207,
+          59.25851249694824
+        ],
+        "128x128x64": [
+          32.754878997802734,
+          32.14699172973633,
+          32.28647994995117
+        ],
+        "square_128x128x64_s2": [
+          18.48808002471924,
+          19.370991706848145,
+          18.677376747131348
+        ],
+        "square_256x128x64_s3": [
+          17.352880477905273,
+          17.10736083984375,
+          18.12827205657959
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 16.892736434936523,
+      "wall_ms": 17.151173301196348,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<0, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_sum_tuned",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0027537152636796236,
+      "gpu_ms_rounds": [
+        20.06572723388672,
+        20.064656257629395,
+        20.04751968383789,
+        20.22009563446045,
+        20.237536430358887
+      ],
+      "wall_ms_rounds": [
+        20.101431367220357,
+        20.14360890025273,
+        20.26488890017693,
+        20.28085853283604,
+        20.165492600062862
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "cuda_mode": "sum",
+      "cuda_tune_ms": {
+        "64x64x64": 78.82324600219727,
+        "64x128x64": 142.9805908203125,
+        "128x64x64": 71.45248031616211,
+        "128x128x64": 79.09067153930664,
+        "square_128x128x64_s2": 25.0414400100708,
+        "square_256x128x64_s3": 19.243375778198242
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          78.81820678710938,
+          78.86091232299805,
+          78.82324600219727
+        ],
+        "64x128x64": [
+          143.01048278808594,
+          142.9805908203125,
+          142.9173126220703
+        ],
+        "128x64x64": [
+          71.48659133911133,
+          71.44529724121094,
+          71.45248031616211
+        ],
+        "128x128x64": [
+          79.09067153930664,
+          79.03793716430664,
+          79.09454345703125
+        ],
+        "square_128x128x64_s2": [
+          24.746479988098145,
+          25.334896087646484,
+          25.0414400100708
+        ],
+        "square_256x128x64_s3": [
+          19.32585620880127,
+          19.243375778198242,
+          19.1746883392334
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 20.06572723388672,
+      "wall_ms": 20.165492600062862,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<1, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "cuda_two_tuned",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0028080998454242945,
+      "gpu_ms_rounds": [
+        29.527376174926758,
+        29.539567947387695,
+        29.367072105407715,
+        29.494415283203125,
+        29.30072021484375
+      ],
+      "wall_ms_rounds": [
+        29.580241767689586,
+        29.460331900433328,
+        29.458693700144067,
+        29.389382000469293,
+        29.45834849961102
+      ],
+      "cuda_config": "square_256x128x64_s3",
+      "cuda_tile": [
+        256,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 256,
+      "cuda_implementation": "tma_wgmma",
+      "cuda_pending_batches": 1,
+      "cuda_mode": "two",
+      "cuda_tune_ms": {
+        "64x64x64": 102.70076751708984,
+        "64x128x64": 68.52251052856445,
+        "128x64x64": 59.93147087097168,
+        "128x128x64": 48.3351993560791,
+        "square_128x128x64_s2": 30.861007690429688,
+        "square_256x128x64_s3": 29.16971206665039
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          102.7118911743164,
+          102.66102600097656,
+          102.70076751708984
+        ],
+        "64x128x64": [
+          68.52609634399414,
+          68.50446319580078,
+          68.52251052856445
+        ],
+        "128x64x64": [
+          60.27233695983887,
+          59.93147087097168,
+          58.96115303039551
+        ],
+        "128x128x64": [
+          47.40427207946777,
+          48.4288330078125,
+          48.3351993560791
+        ],
+        "square_128x128x64_s2": [
+          29.48691177368164,
+          31.054831504821777,
+          30.861007690429688
+        ],
+        "square_256x128x64_s3": [
+          28.14414405822754,
+          29.48089599609375,
+          29.16971206665039
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 29.494415283203125,
+      "wall_ms": 29.458693700144067,
+      "kernels": [
+        "void cuda_fused_square::fused_sum_kernel<2, 256, 128, 64, 3,"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "ref_triton_tuned",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "single",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0026247538626194,
+      "gpu_ms_rounds": [
+        12.822864055633545,
+        12.95907211303711,
+        12.9585280418396,
+        12.960736274719238,
+        13.111504077911377
+      ],
+      "wall_ms_rounds": [
+        13.088204866896072,
+        13.076717965304852,
+        13.11626416669848,
+        13.108360666471222,
+        13.063399699361375
+      ],
+      "triton_config": "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+      "triton_configs_skipped": [],
+      "ms": 12.95907211303711,
+      "wall_ms": 13.088204866896072,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_sum_tuned",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "sum",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0027537152636796236,
+      "gpu_ms_rounds": [
+        22.50169563293457,
+        22.512399673461914,
+        22.58566379547119,
+        22.57652759552002,
+        22.534704208374023
+      ],
+      "wall_ms_rounds": [
+        22.648570366436616,
+        22.638977332583938,
+        22.713753833280254,
+        22.658120866011206,
+        22.677385500477005
+      ],
+      "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 22.534704208374023,
+      "wall_ms": 22.658120866011206,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "triton_two_tuned",
+      "m": 16384,
+      "k": 16384,
+      "n": 16384,
+      "expression": "two",
+      "gpu_uuid": "4cf5da15-7544-bc88-8e81-b596a9d4b41b",
+      "err": 0.0028080998454242945,
+      "gpu_ms_rounds": [
+        26.48911952972412,
+        26.486736297607422,
+        26.20321559906006,
+        26.215519905090332,
+        26.39230442047119
+      ],
+      "wall_ms_rounds": [
+        26.631533201240625,
+        26.696004400340218,
+        26.57442916727935,
+        26.664171332959086,
+        26.462618133518845
+      ],
+      "triton_config": "BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 26.39230442047119,
+      "wall_ms": 26.631533201240625,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "square"
+    },
+    {
+      "variant": "eager_sum",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0026342992205172777,
+      "gpu_ms_rounds": [
+        0.012991999741643667,
+        0.012959999963641167,
+        0.01307199988514185,
+        0.013327999971807003,
+        0.013088000006973743
+      ],
+      "wall_ms_rounds": [
+        0.02969296571488182,
+        0.028762300886834662,
+        0.028409900066132348,
+        0.028785599473242957,
+        0.02776293355661134
+      ],
+      "ms": 0.01307199988514185,
+      "wall_ms": 0.028762300886834662,
+      "kernels": [
+        "void at::native::vectorized_elementwise_kernel<8, at::native",
+        "nvjet_sm90_tst_64x8_64x16_4x2_h_bz_NNT"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "ref_cublas",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0018054763786494732,
+      "gpu_ms_rounds": [
+        0.008383999578654766,
+        0.008383999578654766,
+        0.008671999908983707,
+        0.008736000396311283,
+        0.008655999787151814
+      ],
+      "wall_ms_rounds": [
+        0.01786373322829604,
+        0.01724606651502351,
+        0.016590667655691504,
+        0.01733203340942661,
+        0.016460666665807366
+      ],
+      "ms": 0.008655999787151814,
+      "wall_ms": 0.01724606651502351,
+      "kernels": [
+        "nvjet_sm90_tst_64x8_64x16_4x2_h_bz_NNT"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "ref_cuda_fixed",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0018054763786494732,
+      "gpu_ms_rounds": [
+        0.013423999771475792,
+        0.012959999963641167,
+        0.013055999763309956,
+        0.013295999728143215,
+        0.013311999849975109
+      ],
+      "wall_ms_rounds": [
+        0.022054131841287017,
+        0.02100113391255339,
+        0.021152099361643195,
+        0.022700467767814796,
+        0.021273766954739887
+      ],
+      "cuda_config": "skinny_16x32x64",
+      "cuda_tile": [
+        16,
+        32,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "ms": 0.013295999728143215,
+      "wall_ms": 0.021273766954739887,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<0, 32, 64, 3, 64>(__nv_bfloat"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "cuda_sum_fixed",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0026342992205172777,
+      "gpu_ms_rounds": [
+        0.014096000231802464,
+        0.014303999952971935,
+        0.014431999996304512,
+        0.014576000161468983,
+        0.014368000440299511
+      ],
+      "wall_ms_rounds": [
+        0.02299416810274124,
+        0.024213500243301194,
+        0.021340767852962017,
+        0.023294166506578524,
+        0.023441466813286144
+      ],
+      "cuda_config": "skinny_16x32x64",
+      "cuda_tile": [
+        16,
+        32,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "ms": 0.014368000440299511,
+      "wall_ms": 0.023294166506578524,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<1, 32, 64, 3, 64>(__nv_bfloat"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "cuda_two_fixed",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0025809460785239935,
+      "gpu_ms_rounds": [
+        0.015168000012636185,
+        0.01515199989080429,
+        0.014655999839305878,
+        0.01515199989080429,
+        0.015072000212967396
+      ],
+      "wall_ms_rounds": [
+        0.023912832451363403,
+        0.02242580133800705,
+        0.022827467182651162,
+        0.02447453249866764,
+        0.02262946800328791
+      ],
+      "cuda_config": "skinny_16x32x64",
+      "cuda_tile": [
+        16,
+        32,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "ms": 0.01515199989080429,
+      "wall_ms": 0.022827467182651162,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<2, 32, 64, 3, 64>(__nv_bfloat"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "ref_triton_fixed",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0018054763786494732,
+      "gpu_ms_rounds": [
+        0.012191999703645706,
+        0.011935999616980553,
+        0.012223999947309494,
+        0.012256000190973282,
+        0.01228800043463707
+      ],
+      "wall_ms_rounds": [
+        0.03538476691270868,
+        0.036062434082850814,
+        0.03596773409905533,
+        0.036368765480195485,
+        0.03745643383202454
+      ],
+      "triton_config": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 32,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 2,
+        "num_stages": 3
+      },
+      "ms": 0.012223999947309494,
+      "wall_ms": 0.036062434082850814,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "triton_sum_fixed",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0026342992205172777,
+      "gpu_ms_rounds": [
+        0.012527999933809042,
+        0.012575999833643436,
+        0.012784000020474195,
+        0.012848000042140484,
+        0.012815999798476696
+      ],
+      "wall_ms_rounds": [
+        0.03509773329521219,
+        0.03676610067486763,
+        0.035722400449837245,
+        0.037234099969888725,
+        0.03704843305361768
+      ],
+      "triton_config": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 32,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 2,
+        "num_stages": 3
+      },
+      "ms": 0.012784000020474195,
+      "wall_ms": 0.03676610067486763,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "triton_two_fixed",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0025809460785239935,
+      "gpu_ms_rounds": [
+        0.013055999763309956,
+        0.012784000020474195,
+        0.012799999676644802,
+        0.012624000199139118,
+        0.012655999977141619
+      ],
+      "wall_ms_rounds": [
+        0.035914433343956866,
+        0.03886383298474053,
+        0.03634243233439823,
+        0.03642610002619525,
+        0.037491798866540194
+      ],
+      "triton_config": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 32,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 2,
+        "num_stages": 3
+      },
+      "ms": 0.012784000020474195,
+      "wall_ms": 0.03642610002619525,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "ref_cuda_tuned",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0018054763786494732,
+      "gpu_ms_rounds": [
+        0.01104000024497509,
+        0.011487999930977821,
+        0.011008000001311302,
+        0.011039999779313803,
+        0.011472000274807215
+      ],
+      "wall_ms_rounds": [
+        0.008162167311335603,
+        0.008142500882968307,
+        0.008362533602242669,
+        0.008247499742234746,
+        0.008105166489258409
+      ],
+      "cuda_config": "skinny_16x32x128",
+      "cuda_tile": [
+        16,
+        32,
+        128
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "cuda_mode": "single",
+      "cuda_tune_ms": {
+        "64x64x64": 0.023903999477624893,
+        "64x128x64": 0.025647999718785286,
+        "128x64x64": 0.035071998834609985,
+        "128x128x64": 0.031536001712083817,
+        "skinny_16x32x64": 0.013248000293970108,
+        "skinny_16x32x128": 0.011487999930977821,
+        "skinny_16x64x128": 0.011599999852478504,
+        "skinny_16x128x64": 0.016272000037133694
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.023903999477624893,
+          0.023807999677956104,
+          0.02412799932062626
+        ],
+        "64x128x64": [
+          0.025647999718785286,
+          0.025647999718785286,
+          0.025679999962449074
+        ],
+        "128x64x64": [
+          0.033904001116752625,
+          0.035071998834609985,
+          0.03519999980926514
+        ],
+        "128x128x64": [
+          0.03158400021493435,
+          0.031536001712083817,
+          0.031408000737428665
+        ],
+        "skinny_16x32x64": [
+          0.013152000028640032,
+          0.013248000293970108,
+          0.013248000293970108
+        ],
+        "skinny_16x32x128": [
+          0.01152000017464161,
+          0.011487999930977821,
+          0.011487999930977821
+        ],
+        "skinny_16x64x128": [
+          0.011599999852478504,
+          0.01152000017464161,
+          0.011679999995976686
+        ],
+        "skinny_16x128x64": [
+          0.016272000037133694,
+          0.01616000011563301,
+          0.016272000037133694
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.01104000024497509,
+      "wall_ms": 0.008162167311335603,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<0, 32, 128, 3, 64>(__nv_bfloa"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "cuda_sum_tuned",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0026342992205172777,
+      "gpu_ms_rounds": [
+        0.01411199988797307,
+        0.014303999952971935,
+        0.014336000196635723,
+        0.014047999866306782,
+        0.014303999952971935
+      ],
+      "wall_ms_rounds": [
+        0.011621266215418776,
+        0.011101898659641543,
+        0.011116233266269168,
+        0.01123919889020423,
+        0.011084900082399448
+      ],
+      "cuda_config": "skinny_16x32x64",
+      "cuda_tile": [
+        16,
+        32,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "cuda_mode": "sum",
+      "cuda_tune_ms": {
+        "64x64x64": 0.049167999997735023,
+        "64x128x64": 0.0764320008456707,
+        "128x64x64": 0.05363199859857559,
+        "128x128x64": 0.08131200075149536,
+        "skinny_16x32x64": 0.014399999752640724,
+        "skinny_16x32x128": 0.01532800029963255,
+        "skinny_16x64x128": 0.01571200042963028,
+        "skinny_16x128x64": 0.024000000208616257
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.049167999997735023,
+          0.04934399947524071,
+          0.049056001007556915
+        ],
+        "64x128x64": [
+          0.07627199962735176,
+          0.0764480009675026,
+          0.0764320008456707
+        ],
+        "128x64x64": [
+          0.05358400009572506,
+          0.053679998964071274,
+          0.05363199859857559
+        ],
+        "128x128x64": [
+          0.08136000111699104,
+          0.08113599941134453,
+          0.08131200075149536
+        ],
+        "skinny_16x32x64": [
+          0.014368000440299511,
+          0.014399999752640724,
+          0.014415999874472618
+        ],
+        "skinny_16x32x128": [
+          0.01532800029963255,
+          0.015375999733805656,
+          0.015296000055968761
+        ],
+        "skinny_16x64x128": [
+          0.01568000018596649,
+          0.015728000551462173,
+          0.01571200042963028
+        ],
+        "skinny_16x128x64": [
+          0.024000000208616257,
+          0.023984000086784363,
+          0.024000000208616257
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.014303999952971935,
+      "wall_ms": 0.011116233266269168,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<1, 32, 64, 3, 64>(__nv_bfloat"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "cuda_two_tuned",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0025809460785239935,
+      "gpu_ms_rounds": [
+        0.01497599994763732,
+        0.014928000047802925,
+        0.015039999969303608,
+        0.014944000169634819,
+        0.015023999847471714
+      ],
+      "wall_ms_rounds": [
+        0.011701932332168022,
+        0.01169023453257978,
+        0.011611933587118983,
+        0.011721565776194135,
+        0.011706567602232099
+      ],
+      "cuda_config": "skinny_16x32x64",
+      "cuda_tile": [
+        16,
+        32,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "cuda_mode": "two",
+      "cuda_tune_ms": {
+        "64x64x64": 0.04927999898791313,
+        "64x128x64": 0.036368001252412796,
+        "128x64x64": 0.030047999694943428,
+        "128x128x64": 0.04198399931192398,
+        "skinny_16x32x64": 0.014976000413298607,
+        "skinny_16x32x128": 0.01571200042963028,
+        "skinny_16x64x128": 0.017152000218629837,
+        "skinny_16x128x64": 0.023823999799787998
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.04944000020623207,
+          0.04927999898791313,
+          0.04899200052022934
+        ],
+        "64x128x64": [
+          0.03641600161790848,
+          0.03611199930310249,
+          0.036368001252412796
+        ],
+        "128x64x64": [
+          0.030112000182271004,
+          0.030047999694943428,
+          0.03001599945127964
+        ],
+        "128x128x64": [
+          0.0419359989464283,
+          0.04201599955558777,
+          0.04198399931192398
+        ],
+        "skinny_16x32x64": [
+          0.014959999825805426,
+          0.014976000413298607,
+          0.014976000413298607
+        ],
+        "skinny_16x32x128": [
+          0.015744000673294067,
+          0.015696000307798386,
+          0.01571200042963028
+        ],
+        "skinny_16x64x128": [
+          0.017216000705957413,
+          0.017152000218629837,
+          0.017152000218629837
+        ],
+        "skinny_16x128x64": [
+          0.023792000487446785,
+          0.02387200016528368,
+          0.023823999799787998
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.01497599994763732,
+      "wall_ms": 0.011701932332168022,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<2, 32, 64, 3, 64>(__nv_bfloat"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "ref_triton_tuned",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0018054763786494732,
+      "gpu_ms_rounds": [
+        0.009743999689817429,
+        0.009759999811649323,
+        0.009503999724984169,
+        0.009664000011980534,
+        0.009503999724984169
+      ],
+      "wall_ms_rounds": [
+        0.04948203374321262,
+        0.05138276610523462,
+        0.05075506633147597,
+        0.04975169819469253,
+        0.049160366567472615
+      ],
+      "triton_config": "BLOCK_M: 16, BLOCK_N: 64, BLOCK_K: 256, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [],
+      "ms": 0.009664000011980534,
+      "wall_ms": 0.04975169819469253,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "triton_sum_tuned",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0026342992205172777,
+      "gpu_ms_rounds": [
+        0.010623999871313572,
+        0.011055999901145697,
+        0.01104000024497509,
+        0.010623999871313572,
+        0.01104000024497509
+      ],
+      "wall_ms_rounds": [
+        0.04926769955394169,
+        0.04854603321291506,
+        0.05044640080692867,
+        0.04944773390889168,
+        0.04801433339404563
+      ],
+      "triton_config": "BLOCK_M: 16, BLOCK_N: 64, BLOCK_K: 256, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 0.01104000024497509,
+      "wall_ms": 0.04926769955394169,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "triton_two_tuned",
+      "m": 16,
+      "k": 1024,
+      "n": 1024,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0025809460785239935,
+      "gpu_ms_rounds": [
+        0.011423999909311533,
+        0.011807999573647976,
+        0.01179199991747737,
+        0.011727999895811081,
+        0.01190400030463934
+      ],
+      "wall_ms_rounds": [
+        0.04784466582350433,
+        0.04830369919848939,
+        0.04947673296555877,
+        0.0487453672879686,
+        0.05048273402887086
+      ],
+      "triton_config": "BLOCK_M: 16, BLOCK_N: 64, BLOCK_K: 256, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 0.01179199991747737,
+      "wall_ms": 0.0487453672879686,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "eager_sum",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0023702660109847784,
+      "gpu_ms_rounds": [
+        0.04887999966740608,
+        0.04886399954557419,
+        0.0490880012512207,
+        0.049375999718904495,
+        0.04904000088572502
+      ],
+      "wall_ms_rounds": [
+        0.049789067512998976,
+        0.04970070052271088,
+        0.04977006659222146,
+        0.04951736773364246,
+        0.049644033424556255
+      ],
+      "ms": 0.04904000088572502,
+      "wall_ms": 0.04970070052271088,
+      "kernels": [
+        "void at::native::vectorized_elementwise_kernel<8, at::native",
+        "nvjet_sm90_tst_128x16_64x11_4x1_v_bz_splitK_NNT",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "ref_cublas",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.002296092687174678,
+      "gpu_ms_rounds": [
+        0.019487999379634857,
+        0.019471999257802963,
+        0.019680000841617584,
+        0.01953599974513054,
+        0.01958400011062622
+      ],
+      "wall_ms_rounds": [
+        0.027276232140138745,
+        0.02702856824422876,
+        0.026139199811344344,
+        0.024463866914932925,
+        0.02675889991223812
+      ],
+      "ms": 0.01953599974513054,
+      "wall_ms": 0.02675889991223812,
+      "kernels": [
+        "nvjet_sm90_tst_128x16_64x11_4x1_v_bz_splitK_NNT",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "ref_cuda_fixed",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.002296092687174678,
+      "gpu_ms_rounds": [
+        0.03271999955177307,
+        0.032655999064445496,
+        0.03267199918627739,
+        0.032735999673604965,
+        0.03283200040459633
+      ],
+      "wall_ms_rounds": [
+        0.03036263321215908,
+        0.030191333886856835,
+        0.03042996589404841,
+        0.031069999871154625,
+        0.03041863286246856
+      ],
+      "cuda_config": "skinny_16x32x64",
+      "cuda_tile": [
+        16,
+        32,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "ms": 0.03271999955177307,
+      "wall_ms": 0.03041863286246856,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<0, 32, 64, 3, 64>(__nv_bfloat"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "cuda_sum_fixed",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0023702660109847784,
+      "gpu_ms_rounds": [
+        0.038784001022577286,
+        0.03888000175356865,
+        0.03907199949026108,
+        0.03892800025641918,
+        0.039264000952243805
+      ],
+      "wall_ms_rounds": [
+        0.037738801135371126,
+        0.03772113317002853,
+        0.037959800101816654,
+        0.03804680115232865,
+        0.03742579914008578
+      ],
+      "cuda_config": "skinny_16x32x64",
+      "cuda_tile": [
+        16,
+        32,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "ms": 0.03892800025641918,
+      "wall_ms": 0.037738801135371126,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<1, 32, 64, 3, 64>(__nv_bfloat"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "cuda_two_fixed",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0023759384639561176,
+      "gpu_ms_rounds": [
+        0.040511999279260635,
+        0.04028800129890442,
+        0.04036800004541874,
+        0.040511999279260635,
+        0.04036800004541874
+      ],
+      "wall_ms_rounds": [
+        0.039029133040457964,
+        0.039125499703610934,
+        0.03986520071824392,
+        0.0391501661700507,
+        0.03998320122870306
+      ],
+      "cuda_config": "skinny_16x32x64",
+      "cuda_tile": [
+        16,
+        32,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "ms": 0.04036800004541874,
+      "wall_ms": 0.0391501661700507,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<2, 32, 64, 3, 64>(__nv_bfloat"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "ref_triton_fixed",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.002296092687174678,
+      "gpu_ms_rounds": [
+        0.03096000012010336,
+        0.030976000241935253,
+        0.030880000442266464,
+        0.030799999833106995,
+        0.031136000528931618
+      ],
+      "wall_ms_rounds": [
+        0.04117453354410827,
+        0.04101153269099692,
+        0.04171920008957386,
+        0.042321866688628994,
+        0.04263690013128022
+      ],
+      "triton_config": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 32,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 2,
+        "num_stages": 3
+      },
+      "ms": 0.03096000012010336,
+      "wall_ms": 0.04171920008957386,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "triton_sum_fixed",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0023702660109847784,
+      "gpu_ms_rounds": [
+        0.03798399865627289,
+        0.037615999579429626,
+        0.03776000067591667,
+        0.037696000188589096,
+        0.03731200098991394
+      ],
+      "wall_ms_rounds": [
+        0.044349266681820154,
+        0.042413900761554636,
+        0.04466896643862128,
+        0.04200819918575386,
+        0.046895999306192
+      ],
+      "triton_config": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 32,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 2,
+        "num_stages": 3
+      },
+      "ms": 0.037696000188589096,
+      "wall_ms": 0.044349266681820154,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "triton_two_fixed",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0023759384639561176,
+      "gpu_ms_rounds": [
+        0.03799999877810478,
+        0.037967998534440994,
+        0.0382080003619194,
+        0.03827200084924698,
+        0.037856001406908035
+      ],
+      "wall_ms_rounds": [
+        0.042745566073184214,
+        0.04270690066429476,
+        0.04491763344655434,
+        0.04487493230650822,
+        0.045939633855596185
+      ],
+      "triton_config": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 32,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 2,
+        "num_stages": 3
+      },
+      "ms": 0.03799999877810478,
+      "wall_ms": 0.04487493230650822,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "ref_cuda_tuned",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.002296092687174678,
+      "gpu_ms_rounds": [
+        0.025119999423623085,
+        0.025407999753952026,
+        0.025407999753952026,
+        0.02518399991095066,
+        0.025200000032782555
+      ],
+      "wall_ms_rounds": [
+        0.021388434106484056,
+        0.02139243297278881,
+        0.021417099439228576,
+        0.02134346674817304,
+        0.021470466163009405
+      ],
+      "cuda_config": "skinny_16x32x128",
+      "cuda_tile": [
+        16,
+        32,
+        128
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "cuda_mode": "single",
+      "cuda_tune_ms": {
+        "64x64x64": 0.07569600269198418,
+        "64x128x64": 0.08195199817419052,
+        "128x64x64": 0.11814399808645248,
+        "128x128x64": 0.10329599678516388,
+        "skinny_16x32x64": 0.03262399882078171,
+        "skinny_16x32x128": 0.025232000276446342,
+        "skinny_16x64x128": 0.025631999596953392,
+        "skinny_16x128x64": 0.04295999929308891
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.07569600269198418,
+          0.0753600001335144,
+          0.07574400305747986
+        ],
+        "64x128x64": [
+          0.08196799829602242,
+          0.08193599805235863,
+          0.08195199817419052
+        ],
+        "128x64x64": [
+          0.11792000010609627,
+          0.11814399808645248,
+          0.11827199906110764
+        ],
+        "128x128x64": [
+          0.10332799702882767,
+          0.10329599678516388,
+          0.10327999666333199
+        ],
+        "skinny_16x32x64": [
+          0.03262399882078171,
+          0.03248000144958496,
+          0.03307199850678444
+        ],
+        "skinny_16x32x128": [
+          0.025232000276446342,
+          0.025200000032782555,
+          0.025280000641942024
+        ],
+        "skinny_16x64x128": [
+          0.025631999596953392,
+          0.025631999596953392,
+          0.025679999962449074
+        ],
+        "skinny_16x128x64": [
+          0.04294399917125702,
+          0.04295999929308891,
+          0.0429919995367527
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.025200000032782555,
+      "wall_ms": 0.02139243297278881,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<0, 32, 128, 3, 64>(__nv_bfloa"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "cuda_sum_tuned",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0023702660109847784,
+      "gpu_ms_rounds": [
+        0.0390079990029335,
+        0.03880000114440918,
+        0.03903999924659729,
+        0.039023999124765396,
+        0.038656000047922134
+      ],
+      "wall_ms_rounds": [
+        0.03709443456803759,
+        0.03714346676133573,
+        0.03728476585820317,
+        0.03714810009114444,
+        0.037345767486840487
+      ],
+      "cuda_config": "skinny_16x32x64",
+      "cuda_tile": [
+        16,
+        32,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "cuda_mode": "sum",
+      "cuda_tune_ms": {
+        "64x64x64": 0.1754240021109581,
+        "64x128x64": 0.2953439950942993,
+        "128x64x64": 0.1913760006427765,
+        "128x128x64": 0.3149600028991699,
+        "skinny_16x32x64": 0.03891200013458729,
+        "skinny_16x32x128": 0.0403360016644001,
+        "skinny_16x64x128": 0.04209600016474724,
+        "skinny_16x128x64": 0.07340800017118454
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.17563199996948242,
+          0.1754240021109581,
+          0.17532799392938614
+        ],
+        "64x128x64": [
+          0.29528000950813293,
+          0.2953439950942993,
+          0.29577600955963135
+        ],
+        "128x64x64": [
+          0.19129599630832672,
+          0.1913760006427765,
+          0.19171199947595596
+        ],
+        "128x128x64": [
+          0.31511999666690826,
+          0.3148000091314316,
+          0.3149600028991699
+        ],
+        "skinny_16x32x64": [
+          0.03891200013458729,
+          0.03883200138807297,
+          0.03903999924659729
+        ],
+        "skinny_16x32x128": [
+          0.04047999903559685,
+          0.0403360016644001,
+          0.04028800129890442
+        ],
+        "skinny_16x64x128": [
+          0.04211200028657913,
+          0.04209600016474724,
+          0.04198399931192398
+        ],
+        "skinny_16x128x64": [
+          0.07340800017118454,
+          0.07334399968385696,
+          0.07344000041484833
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.0390079990029335,
+      "wall_ms": 0.03714810009114444,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<1, 32, 64, 3, 64>(__nv_bfloat"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "cuda_two_tuned",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0023759384639561176,
+      "gpu_ms_rounds": [
+        0.04057599976658821,
+        0.04009599983692169,
+        0.040831999853253365,
+        0.04078400135040283,
+        0.04017600044608116
+      ],
+      "wall_ms_rounds": [
+        0.03866349967817465,
+        0.03871783264912665,
+        0.03860150075828036,
+        0.03867113458303114,
+        0.03848246609171232
+      ],
+      "cuda_config": "skinny_16x32x64",
+      "cuda_tile": [
+        16,
+        32,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 64,
+      "cuda_implementation": "cp_async_wmma",
+      "cuda_mode": "two",
+      "cuda_tune_ms": {
+        "64x64x64": 0.17948799580335617,
+        "64x128x64": 0.12863999605178833,
+        "128x64x64": 0.10024000331759453,
+        "128x128x64": 0.14692799746990204,
+        "skinny_16x32x64": 0.04062400013208389,
+        "skinny_16x32x128": 0.042128000408411026,
+        "skinny_16x64x128": 0.047759998589754105,
+        "skinny_16x128x64": 0.07300799712538719
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.17948799580335617,
+          0.17960000038146973,
+          0.1791199967265129
+        ],
+        "64x128x64": [
+          0.12855999916791916,
+          0.1287359967827797,
+          0.12863999605178833
+        ],
+        "128x64x64": [
+          0.1000480018556118,
+          0.10043200105428696,
+          0.10024000331759453
+        ],
+        "128x128x64": [
+          0.14692799746990204,
+          0.14687999337911606,
+          0.14694400131702423
+        ],
+        "skinny_16x32x64": [
+          0.040591999888420105,
+          0.04062400013208389,
+          0.04064000025391579
+        ],
+        "skinny_16x32x128": [
+          0.042128000408411026,
+          0.042160000652074814,
+          0.042128000408411026
+        ],
+        "skinny_16x64x128": [
+          0.047759998589754105,
+          0.04779199883341789,
+          0.047680001705884933
+        ],
+        "skinny_16x128x64": [
+          0.07294399663805962,
+          0.07308799773454666,
+          0.07300799712538719
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.04057599976658821,
+      "wall_ms": 0.03866349967817465,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<2, 32, 64, 3, 64>(__nv_bfloat"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "ref_triton_tuned",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.002296092687174678,
+      "gpu_ms_rounds": [
+        0.018719999119639397,
+        0.018687999807298183,
+        0.018319999799132347,
+        0.01860800012946129,
+        0.01860800012946129
+      ],
+      "wall_ms_rounds": [
+        0.053677799102539815,
+        0.056173865838597216,
+        0.05844856689994534,
+        0.0549954983095328,
+        0.054563465528190136
+      ],
+      "triton_config": "BLOCK_M: 16, BLOCK_N: 64, BLOCK_K: 256, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [],
+      "ms": 0.01860800012946129,
+      "wall_ms": 0.0549954983095328,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "triton_sum_tuned",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0023702660109847784,
+      "gpu_ms_rounds": [
+        0.031536001712083817,
+        0.03142400085926056,
+        0.03115200065076351,
+        0.0315839983522892,
+        0.031199999153614044
+      ],
+      "wall_ms_rounds": [
+        0.054571133417387806,
+        0.05473413427049915,
+        0.054606166668236256,
+        0.05514916653434435,
+        0.054293801076710224
+      ],
+      "triton_config": "BLOCK_M: 16, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 0.03142400085926056,
+      "wall_ms": 0.054606166668236256,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "triton_two_tuned",
+      "m": 16,
+      "k": 4096,
+      "n": 4096,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0023759384639561176,
+      "gpu_ms_rounds": [
+        0.029823999851942062,
+        0.03000000026077032,
+        0.030287999659776688,
+        0.030447999946773052,
+        0.0302559994161129
+      ],
+      "wall_ms_rounds": [
+        0.05491216822216908,
+        0.0566835340578109,
+        0.05493016797117889,
+        0.056992199582358204,
+        0.05372113276583453
+      ],
+      "triton_config": "BLOCK_M: 16, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 0.0302559994161129,
+      "wall_ms": 0.05493016797117889,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "excluded_from_summary": false,
+      "run": "skinny"
+    },
+    {
+      "variant": "eager_sum",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.002432010369375348,
+      "gpu_ms_rounds": [
+        0.7041760087013245,
+        0.7040800154209137,
+        0.7038879990577698,
+        0.7040160000324249,
+        0.7041920125484467
+      ],
+      "wall_ms_rounds": [
+        0.7030793000012636,
+        0.7030486323249837,
+        0.7023234017348537,
+        0.7023970674102505,
+        0.703138733903567
+      ],
+      "ms": 0.7040800154209137,
+      "wall_ms": 0.7030486323249837,
+      "kernels": [
+        "void at::native::vectorized_elementwise_kernel<8, at::native",
+        "nvjet_sm90_tst_128x16_64x11_2x1_v_bz_NNT"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "ref_cublas",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0031846745405346155,
+      "gpu_ms_rounds": [
+        0.17790400236845016,
+        0.17787200212478638,
+        0.17823999375104904,
+        0.1783679947257042,
+        0.17823999375104904
+      ],
+      "wall_ms_rounds": [
+        0.17659236715796092,
+        0.17658433450075486,
+        0.17793706695859632,
+        0.1772020652424544,
+        0.17709870007820427
+      ],
+      "ms": 0.17823999375104904,
+      "wall_ms": 0.17709870007820427,
+      "kernels": [
+        "nvjet_sm90_tst_128x16_64x11_2x1_v_bz_NNT"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "ref_cuda_fixed",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0031846745405346155,
+      "gpu_ms_rounds": [
+        0.19147200137376785,
+        0.19147200137376785,
+        0.1913280040025711,
+        0.1913120001554489,
+        0.19171199947595596
+      ],
+      "wall_ms_rounds": [
+        0.1913796664060404,
+        0.1915403661162903,
+        0.19094200106337667,
+        0.19085033369871476,
+        0.19136836635880172
+      ],
+      "cuda_config": "skinny_16x128x64",
+      "cuda_tile": [
+        16,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 128,
+      "cuda_implementation": "cp_async_wmma",
+      "ms": 0.19147200137376785,
+      "wall_ms": 0.19136836635880172,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<0, 128, 64, 3, 128>(__nv_bflo"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "cuda_sum_fixed",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.002432010369375348,
+      "gpu_ms_rounds": [
+        0.37783999741077423,
+        0.3773280084133148,
+        0.3779679983854294,
+        0.3776639997959137,
+        0.3773120045661926
+      ],
+      "wall_ms_rounds": [
+        0.3773302014451474,
+        0.37700083339586854,
+        0.37742423398109776,
+        0.3768949342581133,
+        0.37598923275557655
+      ],
+      "cuda_config": "skinny_16x128x64",
+      "cuda_tile": [
+        16,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 128,
+      "cuda_implementation": "cp_async_wmma",
+      "ms": 0.3776639997959137,
+      "wall_ms": 0.37700083339586854,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<1, 128, 64, 3, 128>(__nv_bflo"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "cuda_two_fixed",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0024625968653708696,
+      "gpu_ms_rounds": [
+        0.3763839900493622,
+        0.3770720064640045,
+        0.37755200266838074,
+        0.3778560012578964,
+        0.37753599882125854
+      ],
+      "wall_ms_rounds": [
+        0.3758841330030312,
+        0.3775502011800806,
+        0.37715923390351236,
+        0.37637153291143477,
+        0.3772058989852667
+      ],
+      "cuda_config": "skinny_16x128x64",
+      "cuda_tile": [
+        16,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 128,
+      "cuda_implementation": "cp_async_wmma",
+      "ms": 0.37753599882125854,
+      "wall_ms": 0.37715923390351236,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<2, 128, 64, 3, 128>(__nv_bflo"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "ref_triton_fixed",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0031846745405346155,
+      "gpu_ms_rounds": [
+        0.1870719939470291,
+        0.18723200261592865,
+        0.18723200261592865,
+        0.18689600378274918,
+        0.18718399852514267
+      ],
+      "wall_ms_rounds": [
+        0.1874515670351684,
+        0.1872229331638664,
+        0.18813926726579666,
+        0.18725893460214138,
+        0.18806593337406716
+      ],
+      "triton_config": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "ms": 0.18718399852514267,
+      "wall_ms": 0.1874515670351684,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "triton_sum_fixed",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.002432010369375348,
+      "gpu_ms_rounds": [
+        0.3458079993724823,
+        0.34545598924160004,
+        0.34545600414276123,
+        0.3453280031681061,
+        0.34563200175762177
+      ],
+      "wall_ms_rounds": [
+        0.34559519845061004,
+        0.34584586586182314,
+        0.3457345999777317,
+        0.34598290027740103,
+        0.34559456592736143
+      ],
+      "triton_config": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "ms": 0.34545600414276123,
+      "wall_ms": 0.3457345999777317,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "triton_two_fixed",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0024625968653708696,
+      "gpu_ms_rounds": [
+        0.3450879901647568,
+        0.34536001086235046,
+        0.3448000103235245,
+        0.3452160060405731,
+        0.34571199119091034
+      ],
+      "wall_ms_rounds": [
+        0.345354500071456,
+        0.34516183271383244,
+        0.3451512330987801,
+        0.34506956581026316,
+        0.34552956737267476
+      ],
+      "triton_config": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "GROUP_M": 8,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "ms": 0.3452160060405731,
+      "wall_ms": 0.34516183271383244,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "ref_cuda_tuned",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0031846745405346155,
+      "gpu_ms_rounds": [
+        0.19148799777030945,
+        0.19139199703931808,
+        0.1910719946026802,
+        0.19073600322008133,
+        0.1918879970908165
+      ],
+      "wall_ms_rounds": [
+        0.19079129948901632,
+        0.19002296612598002,
+        0.18984966833765307,
+        0.19024866827142736,
+        0.1901850007319202
+      ],
+      "cuda_config": "skinny_16x128x64",
+      "cuda_tile": [
+        16,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 128,
+      "cuda_implementation": "cp_async_wmma",
+      "cuda_mode": "single",
+      "cuda_tune_ms": {
+        "64x64x64": 0.33030401170253754,
+        "64x128x64": 0.31758400797843933,
+        "128x64x64": 0.4644960016012192,
+        "128x128x64": 0.39348800480365753,
+        "skinny_16x32x64": 0.2627359926700592,
+        "skinny_16x32x128": 0.2603040039539337,
+        "skinny_16x64x128": 0.20279999822378159,
+        "skinny_16x128x64": 0.19100800156593323
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.33027200400829315,
+          0.33030401170253754,
+          0.3304480016231537
+        ],
+        "64x128x64": [
+          0.31758400797843933,
+          0.31779199838638306,
+          0.31729599833488464
+        ],
+        "128x64x64": [
+          0.4631679952144623,
+          0.4644960016012192,
+          0.4647359997034073
+        ],
+        "128x128x64": [
+          0.3929920047521591,
+          0.39393599331378937,
+          0.39348800480365753
+        ],
+        "skinny_16x32x64": [
+          0.26368001103401184,
+          0.2627359926700592,
+          0.26230400800704956
+        ],
+        "skinny_16x32x128": [
+          0.2606240063905716,
+          0.2603040039539337,
+          0.25966399908065796
+        ],
+        "skinny_16x64x128": [
+          0.20239999890327454,
+          0.20286399871110916,
+          0.20279999822378159
+        ],
+        "skinny_16x128x64": [
+          0.19091200083494186,
+          0.19169600307941437,
+          0.19100800156593323
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.19139199703931808,
+      "wall_ms": 0.1901850007319202,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<0, 128, 64, 3, 128>(__nv_bflo"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "cuda_sum_tuned",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.002432010369375348,
+      "gpu_ms_rounds": [
+        0.37777599692344666,
+        0.3782240003347397,
+        0.3778719902038574,
+        0.37774400413036346,
+        0.3786559998989105
+      ],
+      "wall_ms_rounds": [
+        0.37714983336627483,
+        0.376061499506856,
+        0.3764682332985103,
+        0.37661689954499405,
+        0.3763905668165535
+      ],
+      "cuda_config": "skinny_16x128x64",
+      "cuda_tile": [
+        16,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 128,
+      "cuda_implementation": "cp_async_wmma",
+      "cuda_mode": "sum",
+      "cuda_tune_ms": {
+        "64x64x64": 0.7016639709472656,
+        "64x128x64": 1.1122560501098633,
+        "128x64x64": 0.7552799880504608,
+        "128x128x64": 1.177024006843567,
+        "skinny_16x32x64": 0.5039040148258209,
+        "skinny_16x32x128": 0.507311999797821,
+        "skinny_16x64x128": 0.38758400082588196,
+        "skinny_16x128x64": 0.37777599692344666
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.7020159959793091,
+          0.7016639709472656,
+          0.7004160284996033
+        ],
+        "64x128x64": [
+          1.1155840158462524,
+          1.1122560501098633,
+          1.1109599471092224
+        ],
+        "128x64x64": [
+          0.7563520073890686,
+          0.7552799880504608,
+          0.75382399559021
+        ],
+        "128x128x64": [
+          1.1787680387496948,
+          1.177024006843567,
+          1.1750079989433289
+        ],
+        "skinny_16x32x64": [
+          0.5036160051822662,
+          0.5039040148258209,
+          0.5048800110816956
+        ],
+        "skinny_16x32x128": [
+          0.5082559883594513,
+          0.5057440102100372,
+          0.507311999797821
+        ],
+        "skinny_16x64x128": [
+          0.38758400082588196,
+          0.38680000603199005,
+          0.38758400082588196
+        ],
+        "skinny_16x128x64": [
+          0.37777599692344666,
+          0.37772800028324127,
+          0.37830400466918945
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.3778719902038574,
+      "wall_ms": 0.3764682332985103,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<1, 128, 64, 3, 128>(__nv_bflo"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "cuda_two_tuned",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0024625968653708696,
+      "gpu_ms_rounds": [
+        0.3776160031557083,
+        0.3773919939994812,
+        0.37671999633312225,
+        0.37758399546146393,
+        0.3768959939479828
+      ],
+      "wall_ms_rounds": [
+        0.37586883214923245,
+        0.37671150057576597,
+        0.3763018661023428,
+        0.3755702346097678,
+        0.3759608681624134
+      ],
+      "cuda_config": "skinny_16x128x64",
+      "cuda_tile": [
+        16,
+        128,
+        64
+      ],
+      "cuda_stages": 3,
+      "cuda_threads": 128,
+      "cuda_implementation": "cp_async_wmma",
+      "cuda_mode": "two",
+      "cuda_tune_ms": {
+        "64x64x64": 0.7199999988079071,
+        "64x128x64": 0.5419360101222992,
+        "128x64x64": 0.4732639938592911,
+        "128x128x64": 0.6350400149822235,
+        "skinny_16x32x64": 0.5043039917945862,
+        "skinny_16x32x128": 0.5092639923095703,
+        "skinny_16x64x128": 0.39323200285434723,
+        "skinny_16x128x64": 0.3776160031557083
+      },
+      "cuda_tune_ms_rounds": {
+        "64x64x64": [
+          0.7193759977817535,
+          0.7199999988079071,
+          0.7219839990139008
+        ],
+        "64x128x64": [
+          0.5422080159187317,
+          0.5419360101222992,
+          0.541839987039566
+        ],
+        "128x64x64": [
+          0.4739679992198944,
+          0.4732639938592911,
+          0.47251200675964355
+        ],
+        "128x128x64": [
+          0.6350400149822235,
+          0.6353279948234558,
+          0.6350080072879791
+        ],
+        "skinny_16x32x64": [
+          0.5044160187244415,
+          0.5035839974880219,
+          0.5043039917945862
+        ],
+        "skinny_16x32x128": [
+          0.5092639923095703,
+          0.508111983537674,
+          0.5104799866676331
+        ],
+        "skinny_16x64x128": [
+          0.3941279947757721,
+          0.39313599467277527,
+          0.39323200285434723
+        ],
+        "skinny_16x128x64": [
+          0.3776160031557083,
+          0.37831999361515045,
+          0.37700800597667694
+        ]
+      },
+      "cuda_tune_method": "3 shuffled rounds of 20 calls; CUDA events; L2 flushed before each call",
+      "ms": 0.3773919939994812,
+      "wall_ms": 0.3759608681624134,
+      "kernels": [
+        "void cuda_fused_skinny::kernel<2, 128, 64, 3, 128>(__nv_bflo"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "ref_triton_tuned",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "single",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0031846745405346155,
+      "gpu_ms_rounds": [
+        0.1777920052409172,
+        0.17737600207328796,
+        0.1778400018811226,
+        0.17766400426626205,
+        0.17732799798250198
+      ],
+      "wall_ms_rounds": [
+        0.17824736811841527,
+        0.17786336635860303,
+        0.17783406656235456,
+        0.1782787342866262,
+        0.17813506807821491
+      ],
+      "triton_config": "BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [],
+      "ms": 0.17766400426626205,
+      "wall_ms": 0.17813506807821491,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "triton_sum_tuned",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "sum",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.002432010369375348,
+      "gpu_ms_rounds": [
+        0.3500320017337799,
+        0.3508799970149994,
+        0.35071998834609985,
+        0.35049600899219513,
+        0.3502400070428848
+      ],
+      "wall_ms_rounds": [
+        0.3500529332086444,
+        0.34986363413433236,
+        0.3517254003478835,
+        0.35172006658588845,
+        0.34930563415400684
+      ],
+      "triton_config": "BLOCK_M: 16, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 0.35049600899219513,
+      "wall_ms": 0.3500529332086444,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "skinny_large"
+    },
+    {
+      "variant": "triton_two_tuned",
+      "m": 16,
+      "k": 16384,
+      "n": 16384,
+      "expression": "two",
+      "gpu_uuid": "c71df7b7-9157-acbb-de8d-2d4b2e4ad244",
+      "err": 0.0024625968653708696,
+      "gpu_ms_rounds": [
+        0.3534719944000244,
+        0.34888000786304474,
+        0.3498400002717972,
+        0.34987200796604156,
+        0.35148799419403076
+      ],
+      "wall_ms_rounds": [
+        0.35264600107135874,
+        0.34962326753884554,
+        0.34972800058312714,
+        0.349880667636171,
+        0.3507107011197756
+      ],
+      "triton_config": "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+      "triton_configs_skipped": [
+        "BLOCK_M: 128, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 64, BLOCK_N: 256, BLOCK_K: 64, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None",
+        "BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 128, GROUP_M: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None",
+        "BLOCK_M: 16, BLOCK_N: 256, BLOCK_K: 128, GROUP_M: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None"
+      ],
+      "ms": 0.34987200796604156,
+      "wall_ms": 0.349880667636171,
+      "kernels": [
+        "_matmul_kernel"
+      ],
+      "run": "skinny_large"
+    }
+  ],
+  "notes": [
+    "Each run records its own source hashes and each row records its GPU UUID.",
+    "The first skinny 16384 run overlapped another GPU process and is excluded.",
+    "Fixed CUDA wall times include public validation; tuned CUDA calls use a prepared native closure."
+  ]
+}
