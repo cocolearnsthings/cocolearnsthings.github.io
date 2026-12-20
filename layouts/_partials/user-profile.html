@@ -1,4 +1,4 @@
-{{- /* Override of the github-style partial: About page support, social links box removed, GitHub link in the details list. */ -}}
+{{- /* Override of the github-style partial: social links box removed, GitHub link in the details list. */ -}}
 {{ partial "menus.html" . }}
 <div class="container-xl px-3 px-md-4 px-lg-5">
   <div class="gutter-condensed gutter-lg flex-column flex-md-row d-flex">
@@ -123,8 +123,6 @@
       {{ partial "mobile-menus.html" . }}
       {{ if .IsHome }}
       {{ block "overview" . }}{{ end }}
-      {{ else if eq .Layout "about" }}
-      {{ partial "about-body.html" . }}
       {{ else }}
       {{ block "posts" . }}{{ end }}
       {{ end }}

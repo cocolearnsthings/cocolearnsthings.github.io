@@ -1,11 +1,12 @@
 +++
-title = "Focusing on re-kindling my love of building"
-layout = "about"
+[build]
+  render = 'never'
+  list = 'never'
 +++
 
 **Senior Machine Learning Engineer at [Canva](https://www.canva.com)**, full stack.
 
-I enjoy doing things that are hard, and figuring out things that I don't understand :)
+I enjoy figuring out things that I don't understand, and building things I didn't know how to do :)
 
 ---
 

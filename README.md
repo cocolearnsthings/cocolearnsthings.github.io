@@ -13,18 +13,16 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |   |-- images/            # Source images (full-size avatar)
 |-- content/
 |   |-- _index.md     # Home page: title and README box text
-|   |-- about.md      # About page (`layout = "about"`)
+|   |-- about.md      # About text. The home page shows it. Hugo builds no page for it (`[build]` in the front matter).
 |   |-- posts/        # Blog posts. Write your writing here. Shown in the Writings tab.
 |-- layouts/          # Overrides of github-style templates
-|   |-- about.html    # About page: profile sidebar with the page content in the main column
 |   |-- list.html     # List pages; a series folder inside posts/ renders like an article
 |   |-- _partials/
-|   |   |-- about-body.html    # About page content box
 |   |   |-- extended_head.html # Loads assets/css/custom.css with a fingerprinted URL
 |   |   |-- header.html        # Top bar with the site title as text
-|   |   |-- menus.html         # Desktop tabs: Overview, Writings, About
-|   |   |-- mobile-menus.html  # Mobile tabs: Overview, Writings, About
-|   |   |-- overview.html      # Home: README box and post calendar graph, no post list
+|   |   |-- menus.html         # Desktop tabs: Overview, Writings
+|   |   |-- mobile-menus.html  # Mobile tabs: Overview, Writings
+|   |   |-- overview.html      # Home: README box and About text box, no post list
 |   |   |-- posts.html         # Writings list: a series folder is one entry with its posts nested below it
 |   |   |-- user-profile.html  # Profile sidebar (bio, GitHub link) and main column
 |   |-- _shortcodes/
@@ -34,7 +32,7 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |   |-- math-and-gpus/     # GEMM benchmarks for the Math and GPUs series (H100, Linux x86_64)
 |-- static/           # Files copied as-is to the site root
 |   |-- images/avatar.png  # 520px avatar for the profile sidebar
-|   |-- images/coco.png    # 128px picture of Coco for the About page
+|   |-- images/coco.png    # 128px picture of Coco for the About text
 |-- AGENTS.md         # Rules for coding agents and anyone editing the blog: development and post writing
 |-- scripts/setup.sh  # One-time setup for a clone: Hugo, theme submodule and commit identity
 |-- themes/github-style/   # github-style theme (git submodule)
