@@ -6,6 +6,10 @@
 
 **Senior Machine Learning Engineer at [Canva](https://www.canva.com)**, full stack.
 
+An introvert learning to do things in public.
+
+Be brave, flounder - we can just do things.
+
 I enjoy figuring out things that I don't understand, and building things I didn't know how to do :)
 
 ---
