@@ -110,4 +110,4 @@ As expected. The second form does a whole extra matmul, and it takes about twice
 
 Assuming every operation is a kernel, m=n=k and that m is large is a pretty big bag of assumptions.
 
-In parts two and three, we'll dig into these more..
+In [part two](../part-2-optimising-kernels/) and three, we'll dig into these more.

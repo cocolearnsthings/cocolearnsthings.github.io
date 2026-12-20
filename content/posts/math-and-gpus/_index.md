@@ -17,5 +17,5 @@ Come with me as I dig into GPUs and how they math!
 <!--more-->
 
 1. [Part 1: The naive answer](part-1-the-naive-answer/)
-2. Part 2: Less naive (coming soon)
+2. [Part 2: Playing with kernels](part-2-optimising-kernels/)
 3. Part 3: Back to LoRA (coming soon)
