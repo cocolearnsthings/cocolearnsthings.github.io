@@ -8,7 +8,7 @@
 
 An introvert learning to do things in public.
 
-Be brave, flounder - we can just do things.
+Be brave, flounder - life happens too fast to be stuck in indecision.
 
 I enjoy figuring out things that I don't understand, and building things I didn't know how to do :)
 
