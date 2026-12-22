@@ -1,0 +1,15 @@
+{{- /* Override of the github-style layout: the lang attribute uses site.Language.Locale. Hugo deprecated .Site.LanguageCode. */ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+{{ partial "head.html" . }}
+
+<body>
+  {{ partial "header" . }}
+  {{ partial "search.html" .}}
+  {{ block "content" . }}{{ end }}
+  {{ partial "footer.html" . }}
+</body>
+
+{{ partial "script.html" . }}
+
+</html>

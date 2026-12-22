@@ -2,6 +2,7 @@
 date = '2026-07-12T16:00:02+10:00'
 draft = false
 title = 'Effective Torch.compile With Diffusion Transformers: An LTX Study'
+description = "How LTX makes torch.compile work on a big diffusion transformer: regional compilation, dynamic shapes and fewer graph breaks."
 +++
 
 # Torch Compile

@@ -1,6 +1,7 @@
 +++
 date = '2026-08-14T12:00:00+11:00'
 title = 'Playing with Kernels, Part 2'
+description = "Does A @ (B + C) still beat A @ B + A @ C with optimised kernels? I try torch.compile, fused Triton kernels, cuBLAS and CUTLASS."
 +++
 
 Last time, we assumed that naive pytorch was all we had our disposal, and compared `A @ (B + C)` to `A @ B + A @ C` with `A @ (B + C)` winning by about 2x on big square matrices.

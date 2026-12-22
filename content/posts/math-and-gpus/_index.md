@@ -1,6 +1,7 @@
 +++
 date = '2026-08-08T12:00:00+11:00'
 title = 'Math and GPUs'
+description = "A series on how GPUs do matrix maths, starting from one LoRA question: is x @ (W + M @ N) faster than x @ W + (x @ M) @ N?"
 +++
 
 I did some work on LoRAs earlier in the year, and while deploying the models, an interesting GPU optimisation question came to mind. 

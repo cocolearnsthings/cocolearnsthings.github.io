@@ -3,14 +3,19 @@ locale = 'en-us'
 title = 'cocolearnsthings'
 theme = 'github-style'
 enableGitInfo = true
+enableRobotsTXT = true
+disableKinds = ['taxonomy']
 
 [pagination]
   pagerSize = 10
 
 [params]
-  author = 'Steph'
+  author = 'Steph Huang'
   github = 'cocolearnsthings'
   description = 'Senior Machine Learning Engineer at Canva'
+  jobTitle = 'Senior Machine Learning Engineer'
+  employer = 'Canva'
+  employerURL = 'https://www.canva.com'
   avatar = '/images/avatar.png'
   favicon = '/favicon.png'
   lastmod = true

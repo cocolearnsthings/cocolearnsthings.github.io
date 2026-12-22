@@ -1,6 +1,7 @@
 +++
 date = '2026-08-08T12:00:00+11:00'
 title = 'LoRAs, torch operations and GPU roofline, Part 1'
+description = "Is A @ (B + C) faster than A @ B + A @ C on a GPU? A back-of-the-envelope roofline estimate, then a PyTorch benchmark on an H100."
 +++
 
 I did some work on LoRAs earlier in the year, and while deploying the models, a GPU optimisation question came to mind. 

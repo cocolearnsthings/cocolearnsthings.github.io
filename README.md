@@ -16,9 +16,14 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |   |-- about.md      # About text. The home page shows it. Hugo builds no page for it (`[build]` in the front matter).
 |   |-- posts/        # Blog posts. Write your writing here. Shown in the Writings tab.
 |-- layouts/          # Overrides of github-style templates
+|   |-- baseof.html   # Page skeleton; sets the `lang` attribute
+|   |-- 404.html      # Not-found page; sets the `lang` attribute
 |   |-- list.html     # List pages; a series folder inside posts/ renders like an article
+|   |-- robots.txt    # Points search engines to the sitemap
 |   |-- _partials/
-|   |   |-- extended_head.html # Loads assets/css/custom.css with a fingerprinted URL
+|   |   |-- extended_head.html # Stylesheet (fingerprinted URL), description, share tags and JSON-LD for search engines
+|   |   |-- head.html          # `<head>`; takes the page title from page-title.html
+|   |   |-- page-title.html    # Page title. The home page title names the author and role.
 |   |   |-- header.html        # Top bar with the site title as text
 |   |   |-- menus.html         # Desktop tabs: Overview, Writings
 |   |   |-- mobile-menus.html  # Mobile tabs: Overview, Writings
@@ -36,7 +41,7 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |-- AGENTS.md         # Rules for coding agents and anyone editing the blog: development and post writing
 |-- scripts/setup.sh  # One-time setup for a clone: Hugo, theme submodule and commit identity
 |-- themes/github-style/   # github-style theme (git submodule)
-|-- hugo.toml         # Site configuration (author, bio, avatar and GitHub user are in [params])
+|-- hugo.toml         # Site configuration (author, bio, job title, employer, avatar and GitHub user are in [params])
 |-- .github/workflows/hugo.yml  # CI workflow that builds and deploys to GitHub Pages
 ```
 
@@ -66,6 +71,19 @@ The theme hard-codes the `post` section. This site uses `posts`. The overrides i
 compare each override with the theme file of the same name in
 `themes/github-style/layouts/partials/` and copy the upstream changes across.
 
+## Search engines
+
+Each page tells search engines its title, description, share image and dates. The values come from these places:
+
+- **Description:** `description` in the front matter of the page, about 150 characters. Every page needs one.
+  The build fails and names the page when one is missing. The home page description is in `content/_index.md`.
+- **Share image:** `cover = 'plot.png'` in the front matter, where the file is in the post folder. Without a cover, the avatar is the share image.
+- **Author details:** `author`, `jobTitle`, `employer`, `employerURL` and `github` in `[params]` of `hugo.toml`.
+  The home page title and the JSON-LD `Person` data use them.
+
+The sitemap is at `/sitemap.xml`. To make Google index the site, add the site in
+[Google Search Console](https://search.google.com/search-console) and submit the sitemap URL.
+
 ## Writing a series
 
 1. Make a folder under `content/posts/`, for example `content/posts/math-and-gpus/`.
@@ -86,7 +104,7 @@ compare each override with the theme file of the same name in
 hugo new content posts/my-post-title.md
 ```
 
-This creates a new file in `content/posts/` using the archetype in `archetypes/default.md`. Set `draft = false` in the front matter when it's ready to publish.
+This creates a new file in `content/posts/` using the archetype in `archetypes/default.md`. Set `draft = false` and fill in `description` in the front matter when it's ready to publish.
 
 ## Deployment
 

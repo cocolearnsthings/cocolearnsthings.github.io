@@ -1,76 +1,99 @@
-{{- /* Override of the github-style partial: adds the site stylesheet. The fingerprint changes its URL when its content changes, so browsers do not use an old cached copy. */ -}}
+{{- /*
+  Override of the github-style partial. Differences:
+  - Adds the site stylesheet. The fingerprint changes its URL when its content changes, so browsers do not use an old cached copy.
+  - The description comes from the page front matter. The build fails when a page has none. A tag page gets a generated one.
+  - The share image is the page `cover` (a file in the post folder), or the avatar.
+  - og:site_name is the site title. Dates are ISO 8601.
+  - Adds JSON-LD: WebSite and Person on the home page, BlogPosting on dated pages.
+  - Removes the keywords, robots, twitter:site and twitter:creator tags, which were empty or invalid.
+*/ -}}
 {{- with resources.Get "css/custom.css" | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{- end }}
-<meta
-  name="description"
-  content="{{ if .IsHome }}{{ .Site.Params.tagline }}{{ else }}{{ .Summary | plainify }}{{ end }}"
-/>
-<meta
-  name="keywords"
-  content='{{ with .Params.Keywords }}{{ delimit . ", " }}{{ else }}{{ $.Site.Params.Keywords }}{{ end }}'
-/>
-<meta name="robots" content="noodp" />
-<link rel="canonical" href="{{ .Permalink }}" />
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary" />
-<meta
-  name="twitter:title"
-  content="{{ if .IsHome }}{{ else }}{{ .Title }} - {{ end }}{{ .Site.Title }}"
-/>
-<meta
-  name="twitter:description"
-  content="{{ if .IsHome }}{{ $.Site.Params.description }}{{ else }}{{ .Summary | plainify }}{{ end }}"
-/>
-<meta name="twitter:site" content="{{ $.Site.BaseURL }}" />
-<meta name="twitter:creator" content="{{ .Params.Author }}" />
-<meta
-  name="twitter:image"
-  content="{{ if .IsHome }}{{ $.Site.Params.avatar | absURL }}{{ else }}{{ .Params.Cover | absURL }}{{ end }}"
-/>
+{{- $title := partial "page-title.html" . }}
+{{- $description := .Description }}
+{{- if eq .Kind "term" }}
+  {{- $description = printf "Writings by %s about %s." site.Params.author .Title }}
+{{- end }}
+{{- if eq .Kind "404" }}
+  {{- $description = "Page not found." }}
+{{- end }}
+{{- if not $description }}
+  {{- errorf "page %q has no description. Add `description = '...'` (about 150 characters) to its front matter." .Path }}
+{{- end }}
+{{- $image := site.Params.avatar | absURL }}
+{{- with .Params.cover }}
+  {{- with $.Resources.GetMatch . }}
+    {{- $image = .Permalink }}
+  {{- else }}
+    {{- errorf "page %q: cover %q is not a file in the page folder" $.Path . }}
+  {{- end }}
+{{- end }}
+{{- $isArticle := and (not .IsHome) (not .Date.IsZero) }}
+{{- $iso := "2006-01-02T15:04:05Z07:00" }}
 
-<!-- OG data -->
-<meta
-  property="og:type"
-  content="{{ if .IsPage }}article{{ else }}website{{ end }}"
-/>
-<meta
-  property="og:title"
-  content="{{ if .IsHome }}{{ else }}{{ .Title }} - {{ end }}{{ .Site.Title }}"
-/>
-<meta
-  property="og:description"
-  content="{{ if .IsHome }}{{ $.Site.Params.description }}{{ else }}{{ .Summary | plainify }}{{ end }}"
-/>
-<meta property="og:url" content="{{ .Permalink }}" />
-<meta property="og:site_name" content="{{ .Title }}" />
-<meta
-  property="og:image"
-  content="{{ if .IsHome }}{{ $.Site.Params.avatar | absURL }}{{ else }}{{ .Params.Cover | absURL }}{{ end }}"
-/>
-<meta property="og:image:width" content="2048" />
-<meta property="og:image:height" content="1024" />
-{{ if isset .Params "date" }}
-<meta property="article:published_time" content="{{ time .Date }}" />
-{{ end }}
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
 
-<!-- RSS -->
+<meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:image" content="{{ $image }}">
+{{- if $isArticle }}
+<meta property="article:published_time" content="{{ .Date.Format $iso }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format $iso }}">
+<meta property="article:author" content="{{ site.Params.author }}">
+{{- end }}
+
+<meta name="twitter:card" content="{{ if .Params.cover }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $image }}">
+
+{{- $personID := "#person" | absURL }}
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personID
+  "name" site.Params.author
+  "url" site.Home.Permalink
+  "image" (site.Params.avatar | absURL)
+  "jobTitle" site.Params.jobTitle
+  "worksFor" (dict "@type" "Organization" "name" site.Params.employer "url" site.Params.employerURL)
+  "sameAs" (slice (printf "https://github.com/%s" site.Params.github))
+}}
+{{- $graph := slice }}
+{{- if .IsHome }}
+  {{- $website := dict
+    "@type" "WebSite"
+    "@id" ("#website" | absURL)
+    "url" site.Home.Permalink
+    "name" site.Title
+    "description" $description
+    "author" (dict "@id" $personID)
+  }}
+  {{- $graph = slice $website $person }}
+{{- else if $isArticle }}
+  {{- $post := dict
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $description
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "image" $image
+    "datePublished" (.Date.Format $iso)
+    "dateModified" (.Lastmod.Format $iso)
+    "author" (dict "@id" $personID)
+    "publisher" (dict "@id" $personID)
+  }}
+  {{- $graph = slice $post $person }}
+{{- end }}
+{{- with $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end }}
+
 {{ with .OutputFormats.Get "RSS" }}
-<link
-  href="{{ .RelPermalink }}"
-  rel="alternate"
-  type="application/rss+xml"
-  title="{{ $.Site.Title }}"
-/>
-{{ end }}
-
-<!-- JSON Feed -->
-{{ with .OutputFormats.Get "json" }}
-<link
-  href="{{ .RelPermalink }}"
-  rel="alternate"
-  type="application/json"
-  title="{{ $.Site.Title }}"
-/>
+<link href="{{ .RelPermalink }}" rel="alternate" type="application/rss+xml" title="{{ site.Title }}">
 {{ end }}

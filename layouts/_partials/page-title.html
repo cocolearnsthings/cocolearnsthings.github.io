@@ -1,0 +1,6 @@
+{{- /* Returns the text of the <title> element and the share title of a page. */ -}}
+{{- $title := printf "%s - %s" .Title site.Title }}
+{{- if .IsHome }}
+  {{- $title = printf "%s - %s, %s" site.Title site.Params.author site.Params.description }}
+{{- end }}
+{{- return $title }}
