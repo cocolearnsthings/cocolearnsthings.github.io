@@ -9,6 +9,8 @@ A question I've asked myself a few times :) so I thought I'd note it down.
 
 **The token/s calculations are ALMOST GUARANTEED TO BE INCORRECT, as we make plenty of assumptions and ignore lots of inference optimisations**
 
+<!--more-->
+
 ## Constraints / Assumptions
 - One GPU. No splitting a model across cards.
 - Using weights, plus the KV cache and a draft model when you turn them on, to estimate amount of data being moved/computed. 
