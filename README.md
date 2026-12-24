@@ -16,7 +16,8 @@ A blog built with [Hugo](https://gohugo.io/) and the [github-style](https://gith
 |   |   |   |-- lab.css            # Lab styles
 |   |   |   |-- system-prompt.js   # Default shared system prompt (a fictional bookshop)
 |   |   |-- can-i-run-this-model/   # GPU calculator: does a model fit on an Nvidia GPU, and how fast can it decode
-|   |   |   |-- index.html         # Page, styles and the sums. It reads gpu_specs.csv each time it loads
+|   |   |   |-- index.html         # Page, styles, the form and the table. It reads gpu_specs.csv each time it loads
+|   |   |   |-- estimate.js        # The maths: memory required and tokens/s for each decoding method and drafter
 |   |   |   |-- gpu_specs.csv      # Published GPU specs, one line per compute figure, with a source for each
 |   |   |   |-- atkinson-hyperlegible-mono-*.woff2   # Page font (regular and bold), with its licence in atkinson-hyperlegible-mono-OFL.txt
 |   |-- images/            # Source images (full-size avatar)

@@ -61,8 +61,11 @@ code, pre { font-family: var(--font); font-size: 14px; }
 .footnote { margin-top: 16px; color: var(--muted); font-size: 14px; }
 .error { color: var(--too-big); overflow-wrap: anywhere; }
 
-.fields { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+fieldset { margin: 24px 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 8px; color: var(--accent); }
+.fields { display: flex; flex-wrap: wrap; gap: 16px; }
 .fields label { display: grid; gap: 4px; font-size: 14px; letter-spacing: 0.02em; }
+.fields .wide { width: 340px; max-width: 100%; }
 input, select {
   font: inherit;
   color: var(--text);
@@ -176,19 +179,62 @@ tr.sums { border-top: 0; }
   </div>
 
   <section id="panel-calculator" role="tabpanel" aria-labelledby="tab-calculator">
-  <form id="model" class="fields">
-    <label>Parameters (million)
-      <input name="millions" type="number" min="0" step="any" value="8000" required>
-    </label>
-    <label>Precision
-      <select name="precision"></select>
-    </label>
-    <label>Context length (tokens)
-      <input name="context" type="number" min="1" step="1" value="1000" required>
-    </label>
-    <label>Batch size (sequences)
-      <input name="batch" type="number" min="1" step="1" value="1" required>
-    </label>
+  <form id="model">
+    <fieldset>
+      <legend>The model</legend>
+      <div class="fields">
+        <label>Parameters (million)
+          <input name="millions" type="number" min="0" step="any" value="8000" required>
+        </label>
+        <label>Precision
+          <select name="precision"></select>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Needed to calculate tokens/s</legend>
+      <div class="fields">
+        <label>Context length (tokens)
+          <input name="context" type="number" min="1" step="1" value="1000" required>
+        </label>
+        <label>Batch size (sequences)
+          <input name="batch" type="number" min="1" step="1" value="1" required>
+        </label>
+        <label>Layers
+          <input name="layers" type="number" min="1" step="1" value="32" required>
+        </label>
+        <label>Hidden size
+          <input name="hidden" type="number" min="1" step="1" value="4096" required>
+        </label>
+        <label>Decoding
+          <select name="decoding" class="wide">
+            <option value="none">No tricks</option>
+            <option value="cache">KV cache</option>
+            <option value="speculative">KV cache + speculative decoding</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset data-decoding="speculative">
+      <legend>Speculative decoding</legend>
+      <div class="fields">
+        <label>Drafter
+          <select name="drafter" class="wide">
+            <option value="sequential">One pass for each draft token</option>
+            <option value="parallel">One pass, parallel heads</option>
+          </select>
+        </label>
+        <label>Draft model parameters (million)
+          <input name="draftMillions" type="number" min="0" step="any" value="1000" required>
+        </label>
+        <label>Draft length (tokens)
+          <input name="draftLength" type="number" min="1" step="1" value="4" required>
+        </label>
+        <label>Acceptance rate (%)
+          <input name="acceptance" type="number" min="0" max="100" step="any" value="80" required>
+        </label>
+      </div>
+    </fieldset>
   </form>
 
   <p id="summary" role="status"></p>
@@ -204,13 +250,16 @@ tr.sums { border-top: 0; }
     </thead>
     <tbody id="results"></tbody>
   </table>
-  <p class="footnote">* The fastest that one GPU can decode with no inference tricks: no KV cache, one precision, weights only.</p>
+  <p class="footnote">* The fastest that one GPU can decode with the decoding option above. A real run is slower.</p>
 
   <details class="notes">
     <summary>Notes</summary>
-    <p>One decode step makes one new token for each sequence. With no cache, each step reads all the weights once and pushes every token of the context through them, at 2 FLOPs per parameter per token.</p>
-    <p>Tokens/s is an upper bound for this naive setup. A real run is slower than it, and a real serving stack with a KV cache is faster.</p>
-    <p>Select a GPU to see its sums. The crossover in them is the number of tokens per step (batch size × context length) where compute takes over from memory as the limit.</p>
+    <p>Each pass through the model takes the longer of two times: the time to read its bytes at the memory bandwidth, and the time to do its FLOPs. Tokens/s is an upper bound from those two times. A real run is slower.</p>
+    <p><strong>No tricks.</strong> One step makes one new token for each sequence. It reads all the weights once and pushes every token of the context through them, at 2 FLOPs per parameter per token. Each token also attends to every token of the context. That work uses no parameters: it is 2 FLOPs for each key and value, and each layer has hidden size numbers of each for each token. The crossover in the sums is the number of tokens per step (batch size × context length), at this context length, where compute takes over from memory as the limit.</p>
+    <p><strong>KV cache.</strong> The cache keeps the keys and values of every layer for the tokens already seen: 2 × layers × hidden size numbers per token, at the chosen precision. A step then pushes only the new token through the weights, but that token still attends to the whole context, so the step also reads the whole cache, at 2 FLOPs per cached number.</p>
+    <p>Models with grouped-query attention keep narrower keys and values. For those, enter hidden size × KV heads ÷ attention heads as the hidden size.</p>
+    <p><strong>Speculative decoding.</strong> A small draft model makes <em>k</em> tokens, then the model checks them in one pass over <em>k</em> + 1 tokens. The drafter has one set of weights, and each of its passes reads them once. A sequential drafter makes one token for each pass, so a cycle has <em>k</em> draft passes. A drafter with parallel heads makes all <em>k</em> tokens in one pass, so a cycle has one. Count the heads in the draft model parameters. If each draft token is accepted with the same chance <em>a</em>, a cycle yields (1 − a<sup>k+1</sup>) ÷ (1 − a) tokens on average (<a href="https://arxiv.org/abs/2211.17192">Leviathan et al., 2023</a>). The draft model's weights count towards memory. Its own KV cache is left out.</p>
+    <p>Select a GPU to see its sums.</p>
     <p>The specs come from <a href="gpu_specs.csv">gpu_specs.csv</a>. Compute is the figure at the chosen precision that does not assume sparsity. A GPU with no such figure in the file gets no tokens/s figure. int8 and int4 use the FP8 and FP4 figures, because the file has no integer figures. 1 GB is 10⁹ bytes.</p>
   </details>
   </section>
@@ -258,6 +307,8 @@ tr.sums { border-top: 0; }
 </main>
 
 <script type="module">
+import { DRAFTERS, estimate, memoryRequired } from './estimate.js';
+
 const SPECS_URL = 'gpu_specs.csv';
 
 /**
@@ -299,6 +350,9 @@ setUpTabs();
 /** Draws one row for each GPU from the current form values. */
 function render() {
   results.replaceChildren();
+  for (const group of form.querySelectorAll('[data-decoding]')) {
+    group.hidden = !group.dataset.decoding.split(' ').includes(form.decoding.value);
+  }
   let model;
   try {
     model = readModel();
@@ -306,11 +360,14 @@ function render() {
     showError(error.message);
     return;
   }
-  const weightsGb = (model.parameters * model.precision.bytesPerParameter) / 1e9;
+  const memory = memoryRequired(model);
+  const parts = [`${gb(memory.weightsGb)} GB of weights`];
+  if (model.cache) parts.push(`${gb(memory.cacheGb)} GB of KV cache`);
+  if (model.draft) parts.push(`${gb(memory.draftGb)} GB of draft model weights`);
   summary.className = '';
-  summary.replaceChildren(
-    element('strong', {}, `The model needs about ${gb(weightsGb)} GB of memory for its weights.`),
-  );
+  summary.replaceChildren(element('strong', {}, parts.length === 1
+    ? `The model needs about ${gb(memory.requiredGb)} GB of memory for its weights.`
+    : `The model needs about ${gb(memory.requiredGb)} GB of memory: ${parts.join(' + ')}.`));
 
   let segment;
   for (const gpu of gpus) {
@@ -320,30 +377,6 @@ function render() {
     }
     results.append(...gpuRows(model, gpu, estimate(model, gpu)));
   }
-}
-
-/**
- * The napkin maths for one model on one GPU. Times are in milliseconds.
- * `compute`, `computeMs`, `stepMs`, `ceiling` and `crossover` are null when
- * the specs file has no compute figure for the GPU at the model's precision.
- */
-function estimate(model, gpu) {
-  const { parameters, context, batch, precision } = model;
-  const weightsGb = (parameters * precision.bytesPerParameter) / 1e9;
-  const compute = precision.columns.map((column) => gpu.compute.get(column)).find(Boolean) ?? null;
-  const memoryMs = (weightsGb / gpu.bandwidthGbPerS) * 1e3;
-  const computeMs = compute && (batch * context * 2 * parameters) / (compute.tflops * 1e12) * 1e3;
-  const stepMs = compute && Math.max(memoryMs, computeMs);
-  return {
-    weightsGb,
-    memoryLeftGb: gpu.memoryGb - weightsGb,
-    memoryMs,
-    compute,
-    computeMs,
-    stepMs,
-    ceiling: compute && batch / (stepMs / 1e3),
-    crossover: compute && (precision.bytesPerParameter * compute.tflops * 1e12) / (2 * gpu.bandwidthGbPerS * 1e9),
-  };
 }
 
 /** Table rows for one GPU: the result row and, when the row is open, the sums behind it. */
@@ -383,20 +416,61 @@ function gpuRows(model, gpu, result) {
 
 /** The sums for one GPU as aligned text, in the order of the worked example. */
 function sums(model, gpu, result) {
-  const { context, batch, precision } = model;
-  const parameters = `${count(model.parameters / 1e6)}e6`;
-  const lines = [
-    ['memory required', '=', `${parameters} × ${precision.bytesPerParameter} bytes`, '=', `${gb(result.weightsGb)} GB`],
-    ['memory left', '=', `${gb(gpu.memoryGb)} − ${gb(result.weightsGb)}`, '=', `${gb(result.memoryLeftGb)} GB`],
-    ['time_memory', '=', `${gb(result.weightsGb)} GB ÷ ${count(gpu.bandwidthGbPerS)} GB/s`, '=', `${ms(result.memoryMs)} ms`],
-  ];
-  if (result.compute) {
-    const tflops = count(result.compute.tflops);
+  const { context, batch, precision, cache, draft } = model;
+  const millions = (value) => `${count(value / 1e6)}e6`;
+  const bytes = `${precision.bytesPerParameter} bytes`;
+  const bandwidth = `${count(gpu.bandwidthGbPerS)} GB/s`;
+  const parameters = millions(model.parameters);
+  const lines = [];
+
+  if (!cache) {
+    lines.push(['memory required', '=', `${parameters} × ${bytes}`, '=', `${gb(result.requiredGb)} GB`]);
+  } else {
+    const parts = [gb(result.weightsGb), gb(result.cacheGb)];
     lines.push(
-      ['time_compute', '=', `${count(batch)} × ${count(context)} × 2 × ${parameters} ÷ ${tflops}e12`, '=', `${ms(result.computeMs)} ms`],
-      ['tokens/s', '≤', `${count(batch)} ÷ ${ms(result.stepMs)} ms`, '≈', rate(result.ceiling)],
-      ['crossover', '=', `${precision.bytesPerParameter} × ${tflops}e12 ÷ (2 × ${count(gpu.bandwidthGbPerS)}e9)`, '≈', `${count(Math.round(result.crossover))} tokens per step`],
+      ['weights', '=', `${parameters} × ${bytes}`, '=', `${gb(result.weightsGb)} GB`],
+      ['kv cache', '=', `2 × ${count(model.layers)} × ${count(model.hidden)} × ${count(context)} × ${count(batch)} × ${bytes}`, '=', `${gb(result.cacheGb)} GB`],
     );
+    if (draft) {
+      parts.push(gb(result.draftGb));
+      lines.push(['draft weights', '=', `${millions(draft.parameters)} × ${bytes}`, '=', `${gb(result.draftGb)} GB`]);
+    }
+    lines.push(['memory required', '=', parts.join(' + '), '=', `${gb(result.requiredGb)} GB`]);
+  }
+  lines.push(['memory left', '=', `${gb(gpu.memoryGb)} − ${gb(result.requiredGb)}`, '=', `${gb(result.memoryLeftGb)} GB`]);
+
+  const tflops = result.compute && `${count(result.compute.tflops)}e12`;
+  const prefix = draft ? 'verify ' : '';
+  if (draft) {
+    lines.push(['draft time_memory', '=', `${gb(result.draftGb)} GB ÷ ${bandwidth}`, '=', `${ms(result.draftStep.memoryMs)} ms`]);
+    if (result.compute) {
+      lines.push(['draft time_compute', '=', `2 × ${count(batch)} × ${millions(draft.parameters)} ÷ ${tflops}`, '=', `${ms(result.draftStep.computeMs)} ms`]);
+    }
+  }
+  lines.push([`${prefix}time_memory`, '=',
+    cache ? `(${gb(result.weightsGb)} + ${gb(result.cacheGb)}) GB ÷ ${bandwidth}` : `${gb(result.weightsGb)} GB ÷ ${bandwidth}`,
+    '=', `${ms(result.target.memoryMs)} ms`]);
+  if (result.compute) {
+    const passes = draft ? `${count(draft.length + 1)} × ` : '';
+    lines.push([`${prefix}time_compute`, '=',
+      cache
+        ? `2 × ${passes}(${count(batch)} × ${parameters} + ${millions(result.keyValues)}) ÷ ${tflops}`
+        : `2 × ${count(context)} × (${count(batch)} × ${parameters} + ${millions(result.keyValues)}) ÷ ${tflops}`,
+      '=', `${ms(result.target.computeMs)} ms`]);
+    if (draft) {
+      const tokens = format(result.tokensPerCycle, { maximumFractionDigits: 2 });
+      const chance = count(draft.acceptance);
+      lines.push(
+        ['tokens per cycle', '=', draft.acceptance === 1 ? `${count(draft.length)} + 1` : `(1 − ${chance}^${count(draft.length + 1)}) ÷ (1 − ${chance})`, '≈', tokens],
+        ['cycle', '=', `${count(result.draftPasses)} × ${ms(result.draftStep.ms)} ms + ${ms(result.target.ms)} ms`, '=', `${ms(result.cycleMs)} ms`],
+        ['tokens/s', '≤', `${count(batch)} × ${tokens} ÷ ${ms(result.cycleMs)} ms`, '≈', rate(result.ceiling)],
+      );
+    } else {
+      lines.push(['tokens/s', '≤', `${count(batch)} ÷ ${ms(result.cycleMs)} ms`, '≈', rate(result.ceiling)]);
+    }
+    if (result.crossover !== null) {
+      lines.push(['crossover', '=', `${precision.bytesPerParameter} × ${parameters} × ${tflops} ÷ (${count(gpu.bandwidthGbPerS)}e9 × 2 × (${parameters} + ${millions(result.keyValues / batch)}))`, '≈', `${count(Math.round(result.crossover))} tokens per step`]);
+    }
   }
   const nameWidth = Math.max(...lines.map(([name]) => name.length));
   const sumWidth = Math.max(...lines.map(([, , sum]) => sum.length));
@@ -426,7 +500,11 @@ function sources(model, gpu, result) {
   return `From gpu_specs.csv: ${parts.join('; ')}.`;
 }
 
-/** The model that the form describes. Throws when a field does not hold a usable number. */
+/**
+ * The model that the form describes. `cache` is true with a KV cache.
+ * `draft` is null without speculative decoding, and its `acceptance` is a
+ * fraction from 0 to 1. estimate.js gives the full shape. Throws when a field does not hold a usable number.
+ */
 function readModel() {
   const positive = (field, label, wholeNumber) => {
     const value = Number(field.value);
@@ -435,11 +513,38 @@ function readModel() {
     }
     return value;
   };
+  const acceptance = () => {
+    const percent = Number(form.acceptance.value);
+    if (form.acceptance.value.trim() === '' || !Number.isFinite(percent) || percent < 0 || percent > 100) {
+      throw new Error(`Acceptance rate must be a number from 0 to 100; got ${JSON.stringify(form.acceptance.value)}.`);
+    }
+    return percent / 100;
+  };
+  const decoding = form.decoding.value;
+  if (!['none', 'cache', 'speculative'].includes(decoding)) {
+    throw new Error(`Unknown decoding ${JSON.stringify(decoding)}; supported: none, cache, speculative.`);
+  }
+  const draft = () => {
+    const drafter = form.drafter.value;
+    if (!(drafter in DRAFTERS)) {
+      throw new Error(`Unknown drafter ${JSON.stringify(drafter)}; supported: ${Object.keys(DRAFTERS).join(', ')}.`);
+    }
+    return {
+      drafter,
+      parameters: positive(form.draftMillions, 'Draft model parameters', false) * 1e6,
+      length: positive(form.draftLength, 'Draft length', true),
+      acceptance: acceptance(),
+    };
+  };
   return {
     parameters: positive(form.millions, 'Parameters', false) * 1e6,
     context: positive(form.context, 'Context length', true),
     batch: positive(form.batch, 'Batch size', true),
     precision: PRECISIONS.find(({ columns }) => columns[0] === form.precision.value),
+    layers: positive(form.layers, 'Layers', true),
+    hidden: positive(form.hidden, 'Hidden size', true),
+    cache: decoding !== 'none',
+    draft: decoding === 'speculative' ? draft() : null,
   };
 }
 
